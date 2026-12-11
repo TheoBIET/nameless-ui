@@ -2,7 +2,7 @@
   <h1>nothing</h1>
   <p><strong>Accessible React components whose whole look lives in one CSS file.</strong></p>
   <p>Headless primitives, styled components, 1,512 icons and themes made of plain CSS custom properties.<br />Change a dozen values in <code>:root</code> and every button, dialog and menu follows.</p>
-  <p><a href="https://getnothing.github.io/ui/">Website</a> · <a href="https://getnothing.github.io/storybook/">Storybook</a> · <a href="docs/ROADMAP.md">Roadmap</a></p>
+  <p><a href="https://getnothing.github.io/ui/">Website</a> · <a href="https://getnothing.github.io/ui/storybook/">Storybook</a> · <a href="https://getnothing.github.io/ui/changelog/">Changelog</a> · <a href="docs/ROADMAP.md">Roadmap</a></p>
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-0e5a85)](LICENSE)
 [![CI](https://github.com/getnothing/ui/actions/workflows/ci.yml/badge.svg)](https://github.com/getnothing/ui/actions/workflows/ci.yml)
