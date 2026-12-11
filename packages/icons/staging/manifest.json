@@ -1,0 +1,22 @@
+[
+  {
+    "name": "brain-circuit",
+    "file": "lucide-brain-circuit.svg",
+    "source": "lucide@0.468.0",
+    "url": "https://github.com/lucide-icons/lucide/blob/0.468.0/icons/brain-circuit.svg",
+    "license": "ISC",
+    "category": "technology",
+    "status": "staging",
+    "reason": "Only an outline exists. Needs six optically matched Phosphor-family drawings, including independently designed fill and duotone geometry."
+  },
+  {
+    "name": "brand-bluesky",
+    "file": "tabler-brand-bluesky.svg",
+    "source": "@tabler/icons@3.26.0",
+    "url": "https://github.com/tabler/tabler-icons/blob/v3.26.0/icons/outline/brand-bluesky.svg",
+    "license": "MIT",
+    "category": "brand",
+    "status": "staging",
+    "reason": "Only an outline exists. Needs six coherent weights that preserve the brand silhouette. No generic butterfly alias is substituted."
+  }
+]
