@@ -4,6 +4,7 @@ import { createRef, useState } from 'react';
 import { renderToString } from 'react-dom/server';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
+import { DialogContent, DialogPortal, DialogRoot } from '../dialog/dialog.tsx';
 import { FeedArticle, FeedDescription, FeedLabel, FeedRoot, type FeedRootPrimitiveProps } from './feed.tsx';
 
 interface Item {
@@ -386,6 +387,30 @@ describe('Feed primitive: keyboard', () => {
     act(() => articles()[2]?.focus());
     await user.keyboard('{Control>}{Home}{/Control}');
     expect(screen.getByRole('link', { name: 'Before link' })).toHaveFocus();
+  });
+
+  it('Ctrl+End and Ctrl+Home stay inside a modal, skipping the hidden page', async () => {
+    render(
+      <>
+        <button type="button">Page</button>
+        <DialogRoot defaultOpen>
+          <DialogPortal>
+            <DialogContent aria-label="History">
+              <Feed />
+              <button type="button">Reply</button>
+            </DialogContent>
+          </DialogPortal>
+        </DialogRoot>
+      </>,
+    );
+    await act(async () => {});
+    // The modal hides the page with aria-hidden: nothing before the feed is reachable.
+    expect(screen.getByRole('button', { name: 'Page', hidden: true }).closest('[aria-hidden="true"]')).not.toBeNull();
+    act(() => articles()[1]?.focus());
+    expect(fireEvent.keyDown(articles()[1] as HTMLElement, { key: 'Home', ctrlKey: true })).toBe(true);
+    expect(screen.getByTestId('b')).toHaveFocus();
+    expect(fireEvent.keyDown(articles()[1] as HTMLElement, { key: 'End', ctrlKey: true })).toBe(false);
+    expect(screen.getByRole('button', { name: 'Reply' })).toHaveFocus();
   });
 
   it('Ctrl+End and Ctrl+Home do nothing when there is nothing to reach', () => {
