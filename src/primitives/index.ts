@@ -44,6 +44,9 @@ export * as PopoverPrimitive from './popover/index.ts';
 // Headless parts of the public components, as namespaces: `<DialogPrimitive.Root>`, `<DialogPrimitive.Content>`…
 export * as DialogPrimitive from './dialog/index.ts';
 
+// Headless parts of the public components, as namespaces: `<AvatarPrimitive.Root>`, `<AvatarPrimitive.Image>`…
+export * as AvatarPrimitive from './avatar/index.ts';
+
 // Hooks and helpers primitives are built from, public for custom components.
 export { BubbleInput } from '../utils/bubble-input.tsx';
 export type { BubbleInputProps } from '../utils/bubble-input.tsx';

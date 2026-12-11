@@ -9,6 +9,10 @@ pick up the thread.
   `CardFooter`), each with `asChild`; `outline`, `elevated` and `filled` variants, three sizes. `CardLink` makes the
   whole card clickable with one stretched link (no nested interactive elements, short link name), the focus ring drawn
   around the card and other actions lifted above the hit area.
+- Avatar and AvatarGroup (0.14.0): image loaded off-screen and shown once loaded, initials or an icon meanwhile
+  (named after `alt`), optional fallback delay, six sizes, circle or square, a presence dot with one shape per status;
+  the group overlaps avatars and counts the rest ("+N", named "N more"). Headless parts as `AvatarPrimitive`
+  (Radix model; the first render is always `idle`, so SSR hydrates without a mismatch).
 - The site moved to @getnothing/docs: Getting started, Installation, Theming (the four themes live), Tokens (from
   `tokens.json`), Primitives, and one page per component generated from its `*.meta.ts` and stories; changelog,
   registry and Storybook at the same URLs. Found on the way: an overflowing `DialogBody` is now focusable (0.11.1), and
