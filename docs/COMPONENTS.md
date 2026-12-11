@@ -102,6 +102,12 @@ Charts ship in a separate package, `@getnothing/charts` (ADR-022); `ui` owns the
 
 ## AI (experimental)
 
-StreamingText · Conversation and ChatMessage · ThinkingIndicator · Reasoning · ToolCall · ToolApproval · Citation and
+Category `ai`: `meta.status: 'experimental'`, listed apart in `llms.txt` and the docs sidebar.
+
+| Component     | Primitives | Phase | Status                          |
+| ------------- | ---------- | ----- | ------------------------------- |
+| StreamingText | —          | 5     | released (0.20.0), experimental |
+
+Conversation and ChatMessage · ThinkingIndicator · Reasoning · ToolCall · ToolApproval · Citation and
 SourceList · ContextMeter · PromptInput — Phase 5, planned, `meta.status: 'experimental'`. Scope, announcement policy
 and dependencies: [research/ai-interface-components.md](./research/ai-interface-components.md) (UIL-149, epic UIL-161).

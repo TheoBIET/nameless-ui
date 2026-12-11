@@ -1,0 +1,60 @@
+@layer nothing.components {
+  .nt-streaming-text {
+    /* Component tokens: override on any ancestor, a class, or inline style. */
+    --nt-streaming-text-gap: var(--nt-space-3);
+    --nt-streaming-text-caret-color: var(--nt-text-muted);
+    --nt-streaming-text-caret-width: 0.5em;
+    --nt-streaming-text-caret-blink: 1.1s;
+
+    display: flow-root;
+    min-inline-size: 0;
+    line-height: var(--nt-leading-relaxed);
+    overflow-wrap: anywhere;
+  }
+
+  .nt-streaming-text-paragraph {
+    margin: 0;
+    /* Plain text keeps its own line breaks and indentation. */
+    white-space: pre-wrap;
+  }
+
+  .nt-streaming-text-paragraph + .nt-streaming-text-paragraph {
+    margin-block-start: var(--nt-streaming-text-gap);
+  }
+
+  /*
+   * New text appears as it is: no per-token fade, blur or typewriter. The caret moves at every token, so it is never
+   * a scroll anchor: a scroller keeps its place on the text instead of following the caret.
+   */
+  .nt-streaming-text-caret {
+    display: inline-block;
+    inline-size: var(--nt-streaming-text-caret-width);
+    block-size: 1em;
+    margin-inline-start: 0.125em;
+    vertical-align: -0.125em;
+    border-radius: 1px;
+    background: var(--nt-streaming-text-caret-color);
+    overflow-anchor: none;
+    animation: nt-streaming-text-blink var(--nt-streaming-text-caret-blink) steps(1, end) infinite;
+  }
+
+  @keyframes nt-streaming-text-blink {
+    50% {
+      opacity: 0;
+    }
+  }
+
+  /* Reduced motion: the caret stays, solid. */
+  @media (prefers-reduced-motion: reduce) {
+    .nt-streaming-text-caret {
+      animation: none;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .nt-streaming-text-caret {
+      forced-color-adjust: none;
+      background: CanvasText;
+    }
+  }
+}

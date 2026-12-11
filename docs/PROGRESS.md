@@ -5,6 +5,14 @@ pick up the thread.
 
 ## 2026-12-11
 
+- StreamingText (0.22.0, experimental), first component of the new `ai` category (UIL-166, scope in
+  research/ai-interface-components.md): `text` grows, `streaming` sets `aria-busy` and an `aria-hidden` caret; never a
+  live region. Plain paragraphs (`pre-wrap`, stable nodes) or `render(text, { streaming })` for an injected Markdown
+  renderer. `onBlock` reports each completed paragraph, heading, list item or closed code fence once, in plain text
+  (code as "Code block, N lines", `getCodeBlockLabel` to translate), only while streaming and at its end, never for
+  history; a text that does not continue the previous one starts over. Caret: `overflow-anchor: none`, no blink under
+  reduced motion, `CanvasText` in forced colors. `ai` joins `ComponentCategory`, the metadata check (which keeps `ai`
+  components experimental), its own llms.txt section and its own docs sidebar group.
 - EmptyState (0.21.0): icon tile, title, one line of text, up to two actions; `inline` (table, list, chart plot area)
   and `page` variants. `EmptyStateTitle` takes `level` (default 2) or `asChild` with a `<p>` out of the outline. No live
   region: the consumer announces an emptied result with `announce()`. Server-safe parts, no context. Feeds UIL-101's
