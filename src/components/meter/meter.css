@@ -1,0 +1,190 @@
+@layer nothing.components {
+  /* Segment palette, derived from the accent: one hue, four steps of weight. The legend lives outside the meter. */
+  .nt-meter,
+  .nt-meter-legend {
+    --nt-meter-segment-1: var(--nt-primary);
+    --nt-meter-segment-2: color-mix(in oklab, var(--nt-primary) 68%, var(--nt-background));
+    --nt-meter-segment-3: color-mix(in oklab, var(--nt-primary) 44%, var(--nt-background));
+    --nt-meter-segment-4: color-mix(in oklab, var(--nt-primary) 26%, var(--nt-background));
+  }
+
+  .nt-meter {
+    /* Component tokens: override on any ancestor, a class, or inline style. */
+    --nt-meter-height: 0.5rem;
+    --nt-meter-radius: var(--nt-radius-full);
+    --nt-meter-gap: var(--nt-space-1-5);
+    --nt-meter-track: var(--nt-surface-active);
+    --nt-meter-optimum: var(--nt-primary);
+    --nt-meter-suboptimal: var(--nt-warning);
+    --nt-meter-critical: var(--nt-danger);
+    --nt-meter-font-size: var(--nt-text-sm);
+    --nt-meter-label-color: var(--nt-text);
+    --nt-meter-value-color: var(--nt-text-muted);
+    --nt-meter-segment-gap: 2px;
+
+    /* Resolved by the state. */
+    --nt-meter-indicator: var(--nt-meter-optimum);
+    --nt-meter-state-color: var(--nt-meter-value-color);
+
+    display: flex;
+    flex-direction: column;
+    gap: var(--nt-meter-gap);
+    inline-size: 100%;
+    min-inline-size: 0;
+    font-size: var(--nt-meter-font-size);
+    line-height: var(--nt-leading-snug);
+  }
+
+  .nt-meter[data-state='suboptimal'] {
+    --nt-meter-indicator: var(--nt-meter-suboptimal);
+    --nt-meter-state-color: var(--nt-warning-text);
+  }
+
+  .nt-meter[data-state='critical'] {
+    --nt-meter-indicator: var(--nt-meter-critical);
+    --nt-meter-state-color: var(--nt-danger-text);
+  }
+
+  .nt-meter[data-size='sm'] {
+    --nt-meter-height: 0.25rem;
+  }
+
+  .nt-meter[data-size='lg'] {
+    --nt-meter-height: 0.75rem;
+  }
+
+  .nt-meter-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0 var(--nt-space-3);
+  }
+
+  .nt-meter-label {
+    min-inline-size: 0;
+    color: var(--nt-meter-label-color);
+    font-weight: var(--nt-weight-medium);
+    overflow-wrap: anywhere;
+  }
+
+  .nt-meter-value {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--nt-space-1);
+    margin-inline-start: auto;
+    color: var(--nt-meter-state-color);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .nt-meter-icon {
+    flex-shrink: 0;
+    inline-size: 1em;
+    block-size: 1em;
+    align-self: center;
+  }
+
+  .nt-meter-track {
+    display: flex;
+    gap: var(--nt-meter-segment-gap);
+    inline-size: 100%;
+    block-size: var(--nt-meter-height);
+    overflow: hidden;
+    border-radius: var(--nt-meter-radius);
+    background-color: var(--nt-meter-track);
+  }
+
+  .nt-meter-indicator,
+  .nt-meter-segment {
+    flex-shrink: 0;
+    block-size: 100%;
+    /* Logical size: the bar fills from the inline start, so from the right in right-to-left text. */
+    transition: inline-size var(--nt-duration-slow) var(--nt-ease-out);
+  }
+
+  .nt-meter-indicator {
+    border-radius: inherit;
+    background-color: var(--nt-meter-indicator);
+  }
+
+  /* An empty segment takes no room, so it does not add a gap. */
+  .nt-meter-segment[data-empty] {
+    display: none;
+  }
+
+  .nt-meter-segment,
+  .nt-meter-legend-item {
+    --nt-meter-segment-color: var(--nt-meter-segment-1);
+  }
+
+  .nt-meter-segment {
+    background-color: var(--nt-meter-segment-color);
+  }
+
+  :is(.nt-meter-segment, .nt-meter-legend-item)[data-index='2'] {
+    --nt-meter-segment-color: var(--nt-meter-segment-2);
+  }
+
+  :is(.nt-meter-segment, .nt-meter-legend-item)[data-index='3'] {
+    --nt-meter-segment-color: var(--nt-meter-segment-3);
+  }
+
+  :is(.nt-meter-segment, .nt-meter-legend-item)[data-index='4'] {
+    --nt-meter-segment-color: var(--nt-meter-segment-4);
+  }
+
+  .nt-meter-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--nt-space-1-5) var(--nt-space-4);
+    margin: 0;
+    padding: 0;
+    font-size: var(--nt-text-sm);
+    line-height: var(--nt-leading-snug);
+    list-style: none;
+  }
+
+  .nt-meter-legend-item {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--nt-space-1-5);
+    min-inline-size: 0;
+  }
+
+  .nt-meter-swatch {
+    flex-shrink: 0;
+    inline-size: 0.625rem;
+    block-size: 0.625rem;
+    border-radius: 2px;
+    background-color: var(--nt-meter-segment-color);
+  }
+
+  .nt-meter-legend-label {
+    color: var(--nt-text);
+    overflow-wrap: anywhere;
+  }
+
+  .nt-meter-legend-value {
+    color: var(--nt-text-muted);
+    font-variant-numeric: tabular-nums;
+  }
+
+  @media (forced-colors: active) {
+    .nt-meter-track {
+      border: 1px solid CanvasText;
+    }
+
+    /* Segments share one system colour: the Canvas gaps between them keep them apart. */
+    .nt-meter-indicator,
+    .nt-meter-segment {
+      background-color: Highlight;
+      forced-color-adjust: none;
+    }
+
+    .nt-meter-swatch {
+      border: 1px solid CanvasText;
+      background-color: Highlight;
+      forced-color-adjust: none;
+    }
+  }
+}
