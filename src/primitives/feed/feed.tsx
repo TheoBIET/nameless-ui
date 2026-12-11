@@ -6,6 +6,7 @@ import { queryCollection } from '../../utils/collection.ts';
 import { composeEventHandlers } from '../../utils/compose-event-handlers.ts';
 import { useComposedRefs } from '../../utils/compose-refs.ts';
 import { createContext } from '../../utils/create-context.ts';
+import { devError } from '../../utils/deprecation.ts';
 import { getTabbables } from '../../utils/tabbable.ts';
 import { useIsomorphicLayoutEffect } from '../../utils/use-isomorphic-layout-effect.ts';
 import { Primitive, type PrimitiveProps } from '../primitive/primitive.tsx';
@@ -171,7 +172,7 @@ export function FeedRoot({
 
   useEffect(() => {
     if (!node || named) return;
-    console.error(
+    devError(
       'Feed has no accessible name: pass aria-label, or aria-labelledby pointing at a visible heading. ' +
         'https://www.w3.org/WAI/ARIA/apg/patterns/feed/',
     );

@@ -1,5 +1,5 @@
 // Deprecation of a public contract (ADR-020): the shape every source of truth uses, and its dev-only warning. Other
-// dev-only warnings (a missing accessible name…) share `warnOnce`.
+// dev-only warnings share `warnOnce`; dev-only errors (a missing accessible name…) go through `devError`.
 
 /** Marks a component, part, prop, data attribute or token as deprecated. Lives in `*.meta.ts` and token definitions. */
 export interface Deprecation {
@@ -36,6 +36,15 @@ export function warnOnce(key: string, message: string): void {
   if (isProduction() || warned.has(key)) return;
   warned.add(key);
   console.warn(`[@getnothing/ui] ${message}`);
+}
+
+/**
+ * Logs an error outside production only, with the library prefix: a misuse that breaks accessibility, reported on
+ * every occurrence. `message` says what is wrong and what to do about it.
+ */
+export function devError(message: string): void {
+  if (isProduction()) return;
+  console.error(`[@getnothing/ui] ${message}`);
 }
 
 /**

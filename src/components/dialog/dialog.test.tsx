@@ -52,7 +52,10 @@ function Example({ contentProps, ...props }: Partial<DialogProps> & { contentPro
 const trigger = () => screen.getByRole('button', { name: 'Edit profile', hidden: true });
 const overlay = () => document.querySelector<HTMLElement>('.nt-dialog-overlay');
 
-afterEach(() => vi.restoreAllMocks());
+afterEach(() => {
+  vi.unstubAllEnvs();
+  vi.restoreAllMocks();
+});
 
 describe('Dialog', () => {
   it('opens from the trigger, named and described by its title and description', async () => {
@@ -282,6 +285,18 @@ describe('Dialog', () => {
     await tick();
     expect(error).not.toHaveBeenCalled();
     expect(screen.getByRole('dialog', { name: 'Named' })).not.toHaveAttribute('aria-describedby');
+  });
+
+  it('stays silent about a missing name in production', async () => {
+    vi.stubEnv('NODE_ENV', 'production');
+    const error = vi.spyOn(console, 'error').mockImplementation(() => {});
+    render(
+      <Dialog defaultOpen>
+        <DialogContent>Untitled</DialogContent>
+      </Dialog>,
+    );
+    await tick();
+    expect(error).not.toHaveBeenCalled();
   });
 
   it('is non-modal on demand: no backdrop, page interactive, closes on outside click', async () => {

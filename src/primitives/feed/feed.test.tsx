@@ -48,6 +48,7 @@ function Page(props: Partial<FeedRootPrimitiveProps> & { items?: Item[] }) {
 const articles = () => screen.getAllByRole('article');
 
 afterEach(() => {
+  vi.unstubAllEnvs();
   vi.restoreAllMocks();
 });
 
@@ -137,6 +138,17 @@ describe('Feed primitive: roles and attributes', () => {
       </FeedRoot>,
     );
     expect(error).toHaveBeenCalledWith(expect.stringContaining('Feed has no accessible name'));
+  });
+
+  it('stays silent about a missing name in production', () => {
+    vi.stubEnv('NODE_ENV', 'production');
+    const error = vi.spyOn(console, 'error').mockImplementation(() => {});
+    render(
+      <FeedRoot>
+        <FeedArticle position={1} />
+      </FeedRoot>,
+    );
+    expect(error).not.toHaveBeenCalled();
   });
 
   it('passes the ref and props through, with asChild', () => {
