@@ -122,3 +122,15 @@ settled with the project owner in the founding session of 2026-12-11.
   inside the monorepo (it resolves the monorepo as its root), so changesets are written by the monorepo's
   `pnpm changeset` script and applied by CI in a standalone checkout. Until npm publishing is enabled, a repository
   cloned alone cannot install its `@getnothing/*` dependencies; develop in the monorepo.
+
+## ADR-018 — Gitmoji commits, shared agent skills
+
+- **Context:** the maintainer's other projects use gitmoji commit messages and a common set of agent skills; this
+  organisation started with Conventional Commits and no skills checked in.
+- **Decision:** every getnothing repository uses the `gitmoji` skill's convention for commits and pull request titles
+  (emoji + lowercase English subject of at most 50 characters, no AI attribution). Existing history was rewritten to
+  the convention on 2026-12-11 (messages only; trees, authors and dates unchanged; release tags moved to the rewritten
+  commits). Agent skills are checked in under `.agents/skills` with `.claude/skills` links and a `skills-lock.json`;
+  the organisation's own skills are published in [getnothing/skills](https://github.com/getnothing/skills).
+- **Consequences:** Changesets' version commits are written as `🔖 version packages` by the shared release workflow.
+  Commit SHAs before 2026-12-11 changed; old clones must be re-cloned or hard-reset.
