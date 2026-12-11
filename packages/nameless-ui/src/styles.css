@@ -3,3 +3,4 @@
 
 @import './tokens/tokens.css';
 @import './styles/base.css';
+@import './components/button/button.css';

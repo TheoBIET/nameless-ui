@@ -1,0 +1,223 @@
+@layer nameless.components {
+  .nl-button {
+    /* Component tokens: override on any ancestor, a class, or inline style. */
+    --nl-button-height: var(--nl-control-height-md);
+    --nl-button-padding-x: var(--nl-control-padding-md);
+    --nl-button-gap: var(--nl-space-2);
+    --nl-button-radius: var(--nl-radius-control);
+    --nl-button-font-size: var(--nl-text-md);
+    --nl-button-font-weight: var(--nl-weight-medium);
+    --nl-button-border-width: var(--nl-border-width);
+    --nl-button-shadow: none;
+    --nl-button-press-transform: translateY(0.5px);
+    --nl-button-icon-size: 1.15em;
+
+    /* Tone palette, set per data-tone below. */
+    --nl-button-solid: var(--nl-primary);
+    --nl-button-on-solid: var(--nl-primary-foreground);
+    --nl-button-solid-hover: var(--nl-primary-hover);
+    --nl-button-solid-active: var(--nl-primary-active);
+    --nl-button-soft: var(--nl-primary-soft);
+    --nl-button-soft-hover: var(--nl-primary-soft-hover);
+    --nl-button-text: var(--nl-primary-text);
+    --nl-button-outline: var(--nl-primary-border);
+
+    /* Resolved by the variant. */
+    --nl-button-bg: var(--nl-button-solid);
+    --nl-button-bg-hover: var(--nl-button-solid-hover);
+    --nl-button-bg-active: var(--nl-button-solid-active);
+    --nl-button-fg: var(--nl-button-on-solid);
+    --nl-button-border-color: transparent;
+
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--nl-button-gap);
+    min-height: var(--nl-button-height);
+    padding: 0 var(--nl-button-padding-x);
+    margin: 0;
+    border: var(--nl-button-border-width) solid var(--nl-button-border-color);
+    border-radius: var(--nl-button-radius);
+    background-color: var(--nl-button-bg);
+    color: var(--nl-button-fg);
+    box-shadow: var(--nl-button-shadow);
+    font-family: inherit;
+    font-size: var(--nl-button-font-size);
+    font-weight: var(--nl-button-font-weight);
+    line-height: var(--nl-leading-snug);
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+    transition-property: background-color, border-color, color, box-shadow, transform;
+    transition-duration: var(--nl-duration-fast);
+    transition-timing-function: var(--nl-ease-standard);
+  }
+
+  .nl-button[data-tone='neutral'] {
+    --nl-button-solid: var(--nl-neutral);
+    --nl-button-on-solid: var(--nl-neutral-foreground);
+    --nl-button-solid-hover: var(--nl-neutral-hover);
+    --nl-button-solid-active: var(--nl-neutral-active);
+    --nl-button-soft: var(--nl-surface-muted);
+    --nl-button-soft-hover: var(--nl-surface-active);
+    --nl-button-text: var(--nl-text);
+    --nl-button-outline: var(--nl-border-control);
+  }
+
+  .nl-button[data-tone='danger'] {
+    --nl-button-solid: var(--nl-danger);
+    --nl-button-on-solid: var(--nl-danger-foreground);
+    --nl-button-solid-hover: var(--nl-danger-hover);
+    --nl-button-solid-active: var(--nl-danger-active);
+    --nl-button-soft: var(--nl-danger-soft);
+    --nl-button-soft-hover: var(--nl-danger-soft-hover);
+    --nl-button-text: var(--nl-danger-text);
+    --nl-button-outline: var(--nl-danger-border);
+  }
+
+  .nl-button[data-variant='solid'] {
+    --nl-button-shadow: var(--nl-shadow-control);
+  }
+
+  .nl-button[data-variant='soft'] {
+    --nl-button-bg: var(--nl-button-soft);
+    --nl-button-bg-hover: var(--nl-button-soft-hover);
+    --nl-button-bg-active: var(--nl-button-soft-hover);
+    --nl-button-fg: var(--nl-button-text);
+  }
+
+  .nl-button[data-variant='outline'] {
+    --nl-button-bg: transparent;
+    --nl-button-bg-hover: var(--nl-button-soft);
+    --nl-button-bg-active: var(--nl-button-soft-hover);
+    --nl-button-fg: var(--nl-button-text);
+    --nl-button-border-color: var(--nl-button-outline);
+  }
+
+  .nl-button[data-variant='ghost'] {
+    --nl-button-bg: transparent;
+    --nl-button-bg-hover: var(--nl-button-soft);
+    --nl-button-bg-active: var(--nl-button-soft-hover);
+    --nl-button-fg: var(--nl-button-text);
+  }
+
+  .nl-button[data-variant='link'] {
+    --nl-button-bg: transparent;
+    --nl-button-bg-hover: transparent;
+    --nl-button-bg-active: transparent;
+    --nl-button-fg: var(--nl-button-text);
+    --nl-button-height: auto;
+    --nl-button-padding-x: 0;
+    --nl-button-press-transform: none;
+    text-decoration-line: underline;
+    text-decoration-thickness: from-font;
+    text-underline-offset: 0.2em;
+  }
+
+  .nl-button[data-size='sm'] {
+    --nl-button-height: var(--nl-control-height-sm);
+    --nl-button-padding-x: var(--nl-control-padding-sm);
+    --nl-button-gap: var(--nl-space-1-5);
+    --nl-button-font-size: var(--nl-text-sm);
+  }
+
+  .nl-button[data-size='lg'] {
+    --nl-button-height: var(--nl-control-height-lg);
+    --nl-button-padding-x: var(--nl-control-padding-lg);
+    --nl-button-gap: var(--nl-space-2);
+    --nl-button-font-size: var(--nl-text-lg);
+  }
+
+  .nl-button[data-full-width] {
+    width: 100%;
+  }
+
+  @media (hover: hover) {
+    .nl-button:hover:not([data-disabled], [data-loading]) {
+      background-color: var(--nl-button-bg-hover);
+    }
+
+    .nl-button[data-variant='link']:hover:not([data-disabled], [data-loading]) {
+      text-decoration-thickness: 2px;
+    }
+  }
+
+  .nl-button:active:not([data-disabled], [data-loading]) {
+    background-color: var(--nl-button-bg-active);
+    transform: var(--nl-button-press-transform);
+  }
+
+  .nl-button:focus-visible {
+    outline: var(--nl-focus-ring);
+    outline-offset: var(--nl-focus-ring-offset);
+  }
+
+  .nl-button[data-disabled] {
+    opacity: 0.5;
+    cursor: not-allowed;
+    box-shadow: none;
+  }
+
+  .nl-button[data-loading] {
+    cursor: progress;
+    /* Hides the label and icons but keeps their width and the accessible name. */
+    color: transparent;
+  }
+
+  .nl-button-icon {
+    display: inline-flex;
+    flex-shrink: 0;
+  }
+
+  .nl-button-icon > svg {
+    width: var(--nl-button-icon-size);
+    height: var(--nl-button-icon-size);
+  }
+
+  .nl-button-spinner {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    color: var(--nl-button-fg);
+  }
+
+  .nl-button-spinner::before {
+    content: '';
+    width: 1.1em;
+    height: 1.1em;
+    border: 2px solid currentColor;
+    border-right-color: transparent;
+    border-radius: 9999px;
+    animation: nl-button-spin 700ms linear infinite;
+  }
+
+  /* Loading feedback must not disappear with reduced motion: slow it down instead. */
+  @media (prefers-reduced-motion: reduce) {
+    .nl-button-spinner::before {
+      animation-duration: 1600ms;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .nl-button {
+      border-color: ButtonText;
+    }
+
+    .nl-button[data-disabled] {
+      border-color: GrayText;
+      color: GrayText;
+      opacity: 1;
+    }
+  }
+
+  @keyframes nl-button-spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+}
