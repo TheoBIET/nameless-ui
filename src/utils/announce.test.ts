@@ -277,6 +277,32 @@ describe('clearAnnouncer', () => {
     expect(region('polite')).toHaveTextContent('Polite');
   });
 
+  it('drops only the unspoken messages with an id, queued or between the clear and the set', async () => {
+    mountAnnouncer();
+    await vi.advanceTimersByTimeAsync(FIRST_MESSAGE_DELAY);
+    const log = record();
+    announce('Invalid email', { id: 'email' });
+    announce('Saved');
+    announce('Invalid email again', { id: 'email' });
+    announce('Too short', { id: 'password' });
+    // "Invalid email" was cleared and waits for its set; "Saved" and "Too short" stay queued.
+    clearAnnouncer({ id: 'email' });
+    await vi.advanceTimersByTimeAsync(5000);
+    expect(log.messages).toEqual(['Saved', 'Too short']);
+    // The dropped text was never spoken: it is not caught by the dedupe window.
+    announce('Invalid email', { id: 'email' });
+    await vi.advanceTimersByTimeAsync(1000 + CLEAR_TO_SET_DELAY);
+    expect(log.messages).toEqual(['Saved', 'Too short', 'Invalid email']);
+    log.stop();
+  });
+
+  it('leaves a message with that id alone once it is spoken', async () => {
+    announce('Invalid email', { id: 'email' });
+    await vi.advanceTimersByTimeAsync(FIRST_MESSAGE_DELAY + CLEAR_TO_SET_DELAY);
+    clearAnnouncer({ id: 'email' });
+    expect(region('polite')).toHaveTextContent('Invalid email');
+  });
+
   it('does nothing before the regions exist', () => {
     expect(() => clearAnnouncer()).not.toThrow();
     expect(containers()).toHaveLength(0);

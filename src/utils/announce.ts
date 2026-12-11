@@ -40,6 +40,12 @@ export interface AnnounceOptions {
 export interface ClearAnnouncerOptions {
   /** Only clear this region. Both by default. */
   politeness?: AnnouncePoliteness | undefined;
+  /**
+   * Only drop the messages with this id that are not spoken yet, queued or between the clear and the set of their
+   * region: a message that no longer holds, such as the error of a field the user just fixed. The other messages, the
+   * text a region shows and the interval stay as they are.
+   */
+  id?: string | undefined;
   document?: Document | undefined;
 }
 
@@ -245,18 +251,47 @@ export function announce(message: string, options: AnnounceOptions = {}): void {
   pump(region);
 }
 
+/** Drops the unspoken messages with `id`, and forgets their text so it can be announced again at once. */
+function dropById(region: Region, id: string): void {
+  const dropped: string[] = [];
+  if (region.pending?.id === id) {
+    clearTimeout(region.set);
+    dropped.push(region.pending.message);
+    region.set = region.pending = undefined;
+  }
+  for (let index = region.queue.length - 1; index >= 0; index--) {
+    const item = region.queue[index];
+    if (item?.id !== id) continue;
+    dropped.push(item.message);
+    region.queue.splice(index, 1);
+  }
+  for (const text of dropped) {
+    clearTimeout(region.recent.get(text));
+    region.recent.delete(text);
+  }
+}
+
 /**
  * Drops the queued messages and empties the regions (both, or one with `politeness`). The regions stay mounted, and
- * the next message is spoken without waiting for the interval. A no-op on the server.
+ * the next message is spoken without waiting for the interval. With `id`, only drops the unspoken messages with that
+ * id. A no-op on the server.
  */
 export function clearAnnouncer(options: ClearAnnouncerOptions = {}): void {
   assertPoliteness(options.politeness, 'clearAnnouncer');
+  const { id } = options;
+  if (id !== undefined && typeof id !== 'string') {
+    throw new TypeError(`clearAnnouncer: id must be a string, got ${typeof id}. Pass the id given to announce().`);
+  }
   const doc = options.document ?? defaultDocument();
   if (!doc) return;
   const announcer = announcers.get(doc);
   if (!announcer) return;
   for (const politeness of options.politeness ? [options.politeness] : POLITENESS) {
     const region = announcer.regions[politeness];
+    if (id !== undefined) {
+      dropById(region, id);
+      continue;
+    }
     resetRegion(region, false);
     region.node.textContent = '';
   }

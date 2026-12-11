@@ -14,6 +14,7 @@ import {
 import { composeEventHandlers } from '../../utils/compose-event-handlers.ts';
 import { useComposedRefs } from '../../utils/compose-refs.ts';
 import { createContext } from '../../utils/create-context.ts';
+import { devError } from '../../utils/deprecation.ts';
 import { hideOthers } from '../../utils/hide-others.ts';
 import { useScrollLock } from '../../utils/scroll-lock.ts';
 import { focusElement, getTabbables } from '../../utils/tabbable.ts';
@@ -337,7 +338,7 @@ function DialogContentImpl({
     if (!node || named) return;
     // Queried inside the content: the title belongs there, and a shadow-root container has no getElementById.
     if (!node.querySelector(`[id="${context.titleId}"]`)) {
-      console.error(
+      devError(
         'DialogContent has no accessible name: render a DialogTitle inside it (hide it with VisuallyHidden if it ' +
           'must not show), or pass aria-label / aria-labelledby. https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/',
       );

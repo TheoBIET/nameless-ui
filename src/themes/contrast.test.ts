@@ -15,6 +15,7 @@ import {
   deltaE2000,
   inSrgbGamut,
   type Mode,
+  type Oklch,
   oklchToRgb,
   parseColor,
   parseOklch,
@@ -66,6 +67,13 @@ function smallestDeltaE(pairs: Array<[Rgb, Rgb]>): number[] {
 const allPairs = <T>(items: T[]): Array<[T, T]> =>
   items.flatMap((a, i) => items.slice(i + 1).map((b): [T, T] => [a, b]));
 const adjacent = <T>(items: T[]): Array<[T, T]> => items.slice(1).map((b, i): [T, T] => [items[i]!, b]);
+
+/** Lowers chroma until the colour is inside sRGB, as a theme builder's colour picker would. */
+function fitInGamut(color: Oklch): Oklch {
+  let { c } = color;
+  while (c > 0 && !inSrgbGamut({ ...color, c })) c = Math.max(0, c - 0.002);
+  return { ...color, c };
+}
 
 describe.each(shipped)('contrast of the $name theme', (theme) => {
   describe.each(MODES)('%s mode', (mode) => {
@@ -127,6 +135,9 @@ describe.each(MODES)('chart palette over every hue, %s mode', (mode) => {
   const hues = Array.from({ length: 72 }, (_, i) => i * 5);
   const anchors: Array<[string, (hue: number) => Rgb]> = [
     ['an accent of that hue', (h) => oklchToRgb(mode === 'light' ? { l: 0.55, c: 0.15, h } : { l: 0.78, c: 0.12, h })],
+    // A custom accent can sit at either end of the lightness range, under 3:1 on one of the modes.
+    ['a pale accent of that hue', (h) => oklchToRgb(fitInGamut({ l: 0.93, c: 0.06, h }))],
+    ['a very dark accent of that hue', (h) => oklchToRgb(fitInGamut({ l: 0.22, c: 0.08, h }))],
     ['grey ink seeded with that hue', () => ink],
   ];
 

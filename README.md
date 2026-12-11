@@ -178,9 +178,9 @@ share of it. Each component's page on the site repeats its numbers, and the full
 | [button](https://ui.getnothing.dev/components/button/)                 |          2.6 kB |           1.3 kB |
 | [card](https://ui.getnothing.dev/components/card/)                     |          0.8 kB |           1.0 kB |
 | [checkbox](https://ui.getnothing.dev/components/checkbox/)             |          2.7 kB |           1.0 kB |
-| [dialog](https://ui.getnothing.dev/components/dialog/)                 |          5.7 kB |           1.1 kB |
+| [dialog](https://ui.getnothing.dev/components/dialog/)                 |          5.8 kB |           1.1 kB |
 | [empty-state](https://ui.getnothing.dev/components/empty-state/)       |          0.9 kB |           0.7 kB |
-| [field](https://ui.getnothing.dev/components/field/)                   |          2.4 kB |           0.4 kB |
+| [field](https://ui.getnothing.dev/components/field/)                   |          2.7 kB |           0.4 kB |
 | [heading](https://ui.getnothing.dev/components/heading/)               |          0.9 kB |           0.5 kB |
 | [icon-button](https://ui.getnothing.dev/components/icon-button/)       |          2.6 kB |           0.2 kB |
 | [input](https://ui.getnothing.dev/components/input/)                   |          1.1 kB |           0.9 kB |
@@ -198,8 +198,8 @@ share of it. Each component's page on the site repeats its numbers, and the full
 | [text](https://ui.getnothing.dev/components/text/)                     |          0.9 kB |           0.5 kB |
 | [textarea](https://ui.getnothing.dev/components/textarea/)             |          3.5 kB |           1.0 kB |
 | [tooltip](https://ui.getnothing.dev/components/tooltip/)               |         13.5 kB |           0.7 kB |
-| `@getnothing/ui` (every export)                                        |         31.1 kB |                — |
-| `@getnothing/ui/primitives` (every export)                             |         23.1 kB |                — |
+| `@getnothing/ui` (every export)                                        |         31.4 kB |                — |
+| `@getnothing/ui/primitives` (every export)                             |         23.5 kB |                — |
 | `@getnothing/ui/tokens` (every export)                                 |          6.8 kB |                — |
 | `@getnothing/ui/styles.css`                                            |               — |          13.8 kB |
 | `@getnothing/ui/tailwind.css`                                          |               — |          14.6 kB |

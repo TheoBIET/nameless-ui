@@ -13,8 +13,14 @@ const CANDIDATES = [
   '[tabindex]',
 ].join(',');
 
+/**
+ * Subtrees out of reach: not rendered, `inert`, or hidden from assistive technology the way a modal hides the page
+ * around it (`hideOthers`). Content inside them only counts when the container itself is inside one.
+ */
+const OUT_OF_REACH = '[hidden], [inert], [aria-hidden="true"]';
+
 function isHidden(element: HTMLElement, container: HTMLElement): boolean {
-  if (element.closest('[hidden], [inert]') && !container.closest('[hidden], [inert]')) return true;
+  if (element.closest(OUT_OF_REACH) && !container.closest(OUT_OF_REACH)) return true;
   for (let node: HTMLElement | null = element; node && node !== container.parentElement; node = node.parentElement) {
     const style = getComputedStyle(node);
     if (style.display === 'none' || style.visibility === 'hidden') return true;
@@ -22,7 +28,7 @@ function isHidden(element: HTMLElement, container: HTMLElement): boolean {
   return false;
 }
 
-/** Elements inside `container` reachable with Tab, in DOM order. */
+/** Elements inside `container` reachable with Tab, in DOM order. Skips `inert` and `aria-hidden` subtrees. */
 export function getTabbables(container: HTMLElement): HTMLElement[] {
   return [...container.querySelectorAll<HTMLElement>(CANDIDATES)].filter(
     (element) =>

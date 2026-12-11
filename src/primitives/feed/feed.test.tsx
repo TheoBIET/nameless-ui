@@ -4,6 +4,7 @@ import { createRef, useState } from 'react';
 import { renderToString } from 'react-dom/server';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
+import { DialogClose, DialogContent, DialogPortal, DialogRoot, DialogTrigger } from '../dialog/dialog.tsx';
 import { FeedArticle, FeedDescription, FeedLabel, FeedRoot, type FeedRootPrimitiveProps } from './feed.tsx';
 
 interface Item {
@@ -48,6 +49,7 @@ function Page(props: Partial<FeedRootPrimitiveProps> & { items?: Item[] }) {
 const articles = () => screen.getAllByRole('article');
 
 afterEach(() => {
+  vi.unstubAllEnvs();
   vi.restoreAllMocks();
 });
 
@@ -137,6 +139,17 @@ describe('Feed primitive: roles and attributes', () => {
       </FeedRoot>,
     );
     expect(error).toHaveBeenCalledWith(expect.stringContaining('Feed has no accessible name'));
+  });
+
+  it('stays silent about a missing name in production', () => {
+    vi.stubEnv('NODE_ENV', 'production');
+    const error = vi.spyOn(console, 'error').mockImplementation(() => {});
+    render(
+      <FeedRoot>
+        <FeedArticle position={1} />
+      </FeedRoot>,
+    );
+    expect(error).not.toHaveBeenCalled();
   });
 
   it('passes the ref and props through, with asChild', () => {
@@ -288,6 +301,75 @@ describe('Feed primitive: focus repair', () => {
     expect(screen.getByTestId('b').tabIndex).toBe(0);
   });
 
+  it('moves focus to the article that took the place of one a dialog opened from it deleted', async () => {
+    function Inbox() {
+      const [items, setItems] = useState(ITEMS);
+      return (
+        <FeedRoot aria-label="Inbox">
+          {items.map((item, index) => (
+            <FeedArticle key={item.id} position={index + 1} data-testid={item.id}>
+              <FeedLabel>{item.author}</FeedLabel>
+              <DialogRoot>
+                <DialogTrigger>Delete {item.id}</DialogTrigger>
+                <DialogPortal>
+                  <DialogContent aria-label={`Delete ${item.id}?`}>
+                    <button type="button" onClick={() => setItems((all) => all.filter(({ id }) => id !== item.id))}>
+                      Confirm
+                    </button>
+                  </DialogContent>
+                </DialogPortal>
+              </DialogRoot>
+            </FeedArticle>
+          ))}
+        </FeedRoot>
+      );
+    }
+    const user = userEvent.setup();
+    render(<Inbox />);
+    await user.click(screen.getByRole('button', { name: 'Delete b' }));
+    await user.click(await screen.findByRole('button', { name: 'Confirm' }));
+    await act(async () => new Promise((resolve) => setTimeout(resolve, 10)));
+    expect(screen.queryByRole('dialog')).toBeNull();
+    expect(screen.getByTestId('c')).toHaveFocus();
+  });
+
+  it('repairs focus when the dialog closes after deleting the article it was opened from', async () => {
+    function Inbox() {
+      const [items, setItems] = useState(ITEMS);
+      const [target, setTarget] = useState<string | null>(null);
+      return (
+        <>
+          <Feed items={items} />
+          <DialogRoot open={target !== null} onOpenChange={(open) => !open && setTarget(null)}>
+            <DialogPortal>
+              <DialogContent aria-label="Delete?">
+                <button type="button" onClick={() => setItems((all) => all.filter(({ id }) => id !== target))}>
+                  Confirm
+                </button>
+                <DialogClose>Done</DialogClose>
+              </DialogContent>
+            </DialogPortal>
+          </DialogRoot>
+          <button type="button" onClick={() => setTarget('c')}>
+            Open for c
+          </button>
+        </>
+      );
+    }
+    const user = userEvent.setup();
+    render(<Inbox />);
+    // Open from the last article's button, as a menu item inside it would.
+    act(() => screen.getByRole('button', { name: 'Copy c' }).focus());
+    act(() => screen.getByRole('button', { name: 'Open for c' }).click());
+    await user.click(await screen.findByRole('button', { name: 'Confirm' }));
+    expect(screen.queryByTestId('c')).toBeNull();
+    // Focus is still in the dialog: nothing to repair yet.
+    expect(screen.getByRole('button', { name: 'Confirm' })).toHaveFocus();
+    await user.click(screen.getByRole('button', { name: 'Done' }));
+    await act(async () => new Promise((resolve) => setTimeout(resolve, 10)));
+    expect(screen.getByTestId('b')).toHaveFocus();
+  });
+
   it('does not pull focus back when the user had left the feed', async () => {
     const user = userEvent.setup();
     const { rerender } = render(<Page />);
@@ -374,6 +456,30 @@ describe('Feed primitive: keyboard', () => {
     act(() => articles()[2]?.focus());
     await user.keyboard('{Control>}{Home}{/Control}');
     expect(screen.getByRole('link', { name: 'Before link' })).toHaveFocus();
+  });
+
+  it('Ctrl+End and Ctrl+Home stay inside a modal, skipping the hidden page', async () => {
+    render(
+      <>
+        <button type="button">Page</button>
+        <DialogRoot defaultOpen>
+          <DialogPortal>
+            <DialogContent aria-label="History">
+              <Feed />
+              <button type="button">Reply</button>
+            </DialogContent>
+          </DialogPortal>
+        </DialogRoot>
+      </>,
+    );
+    await act(async () => {});
+    // The modal hides the page with aria-hidden: nothing before the feed is reachable.
+    expect(screen.getByRole('button', { name: 'Page', hidden: true }).closest('[aria-hidden="true"]')).not.toBeNull();
+    act(() => articles()[1]?.focus());
+    expect(fireEvent.keyDown(articles()[1] as HTMLElement, { key: 'Home', ctrlKey: true })).toBe(true);
+    expect(screen.getByTestId('b')).toHaveFocus();
+    expect(fireEvent.keyDown(articles()[1] as HTMLElement, { key: 'End', ctrlKey: true })).toBe(false);
+    expect(screen.getByRole('button', { name: 'Reply' })).toHaveFocus();
   });
 
   it('Ctrl+End and Ctrl+Home do nothing when there is nothing to reach', () => {

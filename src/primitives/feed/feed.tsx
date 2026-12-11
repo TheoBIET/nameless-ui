@@ -6,6 +6,7 @@ import { queryCollection } from '../../utils/collection.ts';
 import { composeEventHandlers } from '../../utils/compose-event-handlers.ts';
 import { useComposedRefs } from '../../utils/compose-refs.ts';
 import { createContext } from '../../utils/create-context.ts';
+import { devError } from '../../utils/deprecation.ts';
 import { getTabbables } from '../../utils/tabbable.ts';
 import { useIsomorphicLayoutEffect } from '../../utils/use-isomorphic-layout-effect.ts';
 import { Primitive, type PrimitiveProps } from '../primitive/primitive.tsx';
@@ -28,6 +29,15 @@ function isTextField(target: EventTarget): boolean {
   if (target instanceof HTMLInputElement) return !NON_TEXT_INPUTS.has(target.type);
   if (target instanceof HTMLTextAreaElement || target instanceof HTMLSelectElement) return true;
   return target.closest('[contenteditable]:not([contenteditable="false"])') !== null;
+}
+
+/** Layers opened on top of the page: focus that moves into one comes back where it left. */
+const LAYER = '[role="dialog"], [role="alertdialog"], dialog, [role="menu"]';
+
+/** Whether `element` is inside a layer that does not hold `feed` (a dialog opened from an article, a menu). */
+function inLayerOutside(element: Element, feed: HTMLElement): boolean {
+  const layer = element.closest(LAYER);
+  return layer !== null && !layer.contains(feed);
 }
 
 /** The first element reachable with Tab after `feed` (`after`), or the last one before it. */
@@ -114,12 +124,29 @@ export function FeedRoot({
   });
 
   // Focus never stays on a removed node: when the focused element leaves the DOM (its article was removed, or a
-  // button inside one was replaced), focus moves to its article, or to the article that took its place.
+  // button inside one was replaced), focus moves to its article, or to the article that took its place. The same
+  // holds when focus had moved into a dialog or a menu opened from the article, which then deleted it: the layer
+  // cannot give focus back to a removed node, so the feed takes it once focus is lost.
   useEffect(() => {
     if (!node) return;
     const document = node.ownerDocument;
     let focused: HTMLElement | null = null;
     let blurTimer: ReturnType<typeof setTimeout> | undefined;
+    /** The element of the feed focus left for a layer, while focus stays in layers. */
+    let returnTo: HTMLElement | null = null;
+
+    // Watches the page while focus is in a layer: the layer closing (removed from the DOM) is when focus is lost.
+    const pageObserver = new MutationObserver(() => {
+      if (!returnTo || returnTo.isConnected) return;
+      const active = document.activeElement;
+      if (active && active !== document.body) return;
+      leaveLayer();
+      syncRef.current(node)?.focus();
+    });
+    const leaveLayer = () => {
+      returnTo = null;
+      pageObserver.disconnect();
+    };
 
     const onFocusIn = (event: FocusEvent) => {
       const target = event.target as HTMLElement;
@@ -129,15 +156,29 @@ export function FeedRoot({
       const id = article ? articleId(article) : null;
       if (!article || !id) return;
       clearTimeout(blurTimer);
+      leaveLayer();
       focused = target;
       chosen.current = { id, index };
       setTabStopId(id);
     };
 
+    // Focus that moves on to the page, outside every layer, will not come back: forget where it left.
+    const onDocumentFocusIn = (event: FocusEvent) => {
+      const target = event.target;
+      if (returnTo && target instanceof Element && !node.contains(target) && !inLayerOutside(target, node)) {
+        leaveLayer();
+      }
+    };
+
     const onFocusOut = (event: FocusEvent) => {
       const next = event.relatedTarget;
       if (next instanceof Node) {
-        if (!node.contains(next)) focused = null;
+        if (node.contains(next)) return;
+        if (focused && next instanceof Element && inLayerOutside(next, node)) {
+          returnTo = focused;
+          pageObserver.observe(document.body, { childList: true, subtree: true });
+        }
+        focused = null;
         return;
       }
       // Focus went nowhere: a click on the page, a window switch, or the element was removed. Only a removal is
@@ -160,18 +201,21 @@ export function FeedRoot({
 
     node.addEventListener('focusin', onFocusIn);
     node.addEventListener('focusout', onFocusOut);
+    document.addEventListener('focusin', onDocumentFocusIn);
     observer.observe(node, { childList: true, subtree: true });
     return () => {
       node.removeEventListener('focusin', onFocusIn);
       node.removeEventListener('focusout', onFocusOut);
+      document.removeEventListener('focusin', onDocumentFocusIn);
       observer.disconnect();
+      pageObserver.disconnect();
       clearTimeout(blurTimer);
     };
   }, [node]);
 
   useEffect(() => {
     if (!node || named) return;
-    console.error(
+    devError(
       'Feed has no accessible name: pass aria-label, or aria-labelledby pointing at a visible heading. ' +
         'https://www.w3.org/WAI/ARIA/apg/patterns/feed/',
     );

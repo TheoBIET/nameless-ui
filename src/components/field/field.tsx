@@ -12,7 +12,7 @@ import {
   type RefObject,
 } from 'react';
 
-import { announce } from '../../utils/announce.ts';
+import { announce, clearAnnouncer } from '../../utils/announce.ts';
 import { useComposedRefs } from '../../utils/compose-refs.ts';
 import { createContext } from '../../utils/create-context.ts';
 import { cx } from '../../utils/cx.ts';
@@ -169,8 +169,22 @@ function FieldErrorMessage({
   // which reaches the user even while a modal hides the page. An error present from the field's first render
   // (server-rendered validation) is read with the control instead. The text is read from the DOM: `children` may be
   // any React node.
+  // A message still waiting in the announcer's queue is dropped once it no longer holds: the field became valid (this
+  // part unmounts) or the error's text cleared.
+  const announceId = `nt-field-error-${errorId}`;
   const silentFirst = useRef(!mountedRef.current);
   const spoken = useRef<string | undefined>(undefined);
+  const announcedIn = useRef<Document | undefined>(undefined);
+  useEffect(
+    () => () => {
+      const doc = announcedIn.current;
+      if (!doc) return;
+      clearAnnouncer({ id: announceId, document: doc });
+      // Mounted again (Strict Mode, a reused part): the error is still pending, so it is announced again.
+      announcedIn.current = spoken.current = undefined;
+    },
+    [announceId],
+  );
   useEffect(() => {
     const node = nodeRef.current;
     if (!node) return;
@@ -181,7 +195,13 @@ function FieldErrorMessage({
       silentFirst.current = false;
       return;
     }
-    announce(text, { id: `nt-field-error-${errorId}`, document: node.ownerDocument });
+    const doc = node.ownerDocument;
+    if (text === '') {
+      clearAnnouncer({ id: announceId, document: doc });
+      return;
+    }
+    announce(text, { id: announceId, document: doc });
+    announcedIn.current = doc;
   });
 
   return (
