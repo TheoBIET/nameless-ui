@@ -1,0 +1,93 @@
+---
+title: Thèmes
+description: Un thème est un fichier CSS de propriétés personnalisées. La bibliothèque en fournit quatre ; le vôtre tient en une douzaine de valeurs.
+order: 3
+---
+
+import '../../../dist/themes/neutral.css';
+import '../../../dist/themes/neo-brutalist.css';
+import '../../../dist/themes/editorial.css';
+import '../_site.css';
+
+Un thème est un fichier CSS qui redéclare certains tokens de fondation, appliqué par un attribut sur n’importe quel
+élément. Plusieurs thèmes peuvent cohabiter sur la même page, et le clair comme le sombre viennent de `light-dark()` dans
+la même déclaration.
+
+```tsx
+import '@getnothing/ui/themes/editorial.css';
+
+<html data-nt-theme="editorial">…</html>;
+```
+
+## Les quatre thèmes
+
+Le même balisage, quatre fichiers CSS :
+
+<div className="site-themes">
+  {['neutral', 'neo-brutalist', 'editorial', 'site'].map((theme) => (
+    <div key={theme} data-nt-theme={theme} className="site-theme">
+      <p className="site-theme-name">{theme}</p>
+      <div className="site-theme-row">
+        <Button>Enregistrer</Button>
+        <Button variant="outline">Annuler</Button>
+        <Badge>Nouveau</Badge>
+      </div>
+      <Switch aria-label={`Notifications (${theme})`} defaultChecked />
+    </div>
+  ))}
+</div>
+
+| Thème           | Caractère                                                                                                         |
+| --------------- | ----------------------------------------------------------------------------------------------------------------- |
+| `neutral`       | Le thème par défaut, appliqué sur `:root` : une encre sobre sur papier, les polices système, des arrondis doux.   |
+| `neo-brutalist` | Angles droits, épaisses bordures d’encre, ombres portées nettes et décalées, et une couleur primaire vermillon.   |
+| `editorial`     | Une typographie à empattements sur papier chaud, des filets fins, une densité généreuse et des animations calmes. |
+| `site`          | Le thème de ce site : gris d’apprêt, encre graphite et un accent bleu non-photo.                                  |
+
+Chaque thème passe un test de contraste WCAG en mode clair et en mode sombre dans la CI.
+
+## Votre propre thème
+
+Redéclarez les tokens de fondation sur `:root`, ou sur n’importe quel élément portant `data-nt-scope` pour appliquer un
+thème à un sous-arbre :
+
+```css
+[data-nt-scope='checkout'] {
+  --nt-primary: light-dark(#5b2bd6, #c4b1ff);
+  --nt-radius: 0;
+}
+```
+
+Les tokens sémantiques sont redéclarés sur `:root`, `[data-nt-theme]` et `[data-nt-scope]` : une propriété
+personnalisée résout ses `var()` là où elle est déclarée, donc une surcharge de fondation n’atteint les tokens
+sémantiques que sur ces portées. Chaque fichier de thème déclare l’ensemble des tokens de fondation, si bien que les
+thèmes s’imbriquent : `data-nt-theme="neutral"` à l’intérieur d’un autre thème réinitialise le sous-arbre.
+
+## Modes
+
+Le mode suit `color-scheme` : celui du système par défaut, forcé avec `data-nt-mode="light"` ou `"dark"` sur n’importe
+quel élément.
+
+<div className="site-themes">
+  {['light', 'dark'].map((mode) => (
+    <div key={mode} data-nt-mode={mode} className="site-theme">
+      <p className="site-theme-name">{mode}</p>
+      <div className="site-theme-row">
+        <Button>Enregistrer</Button>
+        <Button variant="outline">Annuler</Button>
+      </div>
+    </div>
+  ))}
+</div>
+
+## Couches de cascade
+
+Chaque règle de la bibliothèque vit dans une couche :
+
+```css
+@layer nothing.reset, nothing.tokens, nothing.theme, nothing.base, nothing.components;
+```
+
+Le CSS hors couche, y compris les utilitaires Tailwind, l’emporte toujours sur la bibliothèque sans `!important`. Les
+variantes et les états sont des attributs data (`data-variant`, `data-size`, `data-state`) : n’importe quel outil de
+style peut les cibler. La liste complète des tokens est sur la page [Tokens](./tokens.mdx).

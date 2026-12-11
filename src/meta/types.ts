@@ -95,3 +95,34 @@ export interface ComponentMeta {
     npm: string[];
   };
 }
+
+/**
+ * A component's prose in another language, for its docs page only: `<slug>.meta.<locale>.ts` next to the meta,
+ * exporting `translation`. Names, types, code and keys stay those of the meta; lists follow the meta's order and
+ * length (a test checks both).
+ */
+export interface MetaTranslation {
+  description: string;
+  whenToUse: string[];
+  whenNotToUse: string[];
+  /** By part name. */
+  parts: Record<
+    string,
+    {
+      description: string;
+      /** By prop name. */
+      props?: Record<string, string>;
+      /** By attribute name: its description, and its values when they are words rather than code. */
+      dataAttributes?: Record<string, string | { values: string; description: string }>;
+    }
+  >;
+  /** In the order of `meta.examples`. */
+  examples: Array<{ title: string; description?: string }>;
+  accessibility: {
+    /** In the order of `accessibility.keyboard`: each entry's description. */
+    keyboard: string[];
+    notes: string[];
+  };
+  /** By token name. */
+  tokens?: Record<string, string>;
+}

@@ -1,0 +1,56 @@
+---
+title: Instalación
+description: El paquete y sus puntos de entrada, Tailwind v4, el renderizado en servidor y cómo instalar componentes como código fuente.
+order: 2
+---
+
+## El paquete
+
+<PackageManagerTabs command="add" args="@getnothing/ui" />
+
+React 19 es la única peer dependency. La única dependencia en tiempo de ejecución es
+[`@floating-ui/dom`](https://floating-ui.com), para posicionar popovers y tooltips.
+
+| Punto de entrada              | Qué contiene                                                              |
+| ----------------------------- | ------------------------------------------------------------------------- |
+| `@getnothing/ui`              | Componentes con estilos: `Button`, `Dialog`, `Tabs`…                      |
+| `@getnothing/ui/primitives`   | Primitivas sin estilos: `FocusScope`, `DismissableLayer`, `Popper`…       |
+| `@getnothing/ui/styles.css`   | Los tokens, los estilos base y todos los componentes, en capas de cascada |
+| `@getnothing/ui/themes/*.css` | Un archivo por tema                                                       |
+| `@getnothing/ui/tailwind.css` | El puente con Tailwind v4, en lugar de `styles.css`                       |
+| `@getnothing/ui/tokens.json`  | Cada token con su nivel, categoría, valor y descripción                   |
+
+## Tailwind v4
+
+Importa el puente **después** de Tailwind y **en lugar de** `styles.css`:
+
+```css
+@import 'tailwindcss';
+@import '@getnothing/ui/tailwind.css';
+```
+
+Carga la biblioteca dentro de la capa `components` de Tailwind, así que las utilidades siempre ganan, y expone los
+tokens como utilidades: `bg-nt-primary`, `text-nt-primary-foreground`, `rounded-nt-md`, `shadow-nt-lg`.
+
+## Renderizado en servidor
+
+Todos los componentes se renderizan en el servidor. Los archivos que usan estado, efectos o manejadores de eventos
+llevan `'use client'`; las partes sin estado siguen siendo compatibles con el servidor, así que funcionan tal cual en
+React Server Components.
+
+## Componentes como código fuente
+
+La [CLI `nothing`](https://github.com/getnothing/cli) copia el código fuente de un componente en tu proyecto, con su
+CSS y las primitivas que necesita, y lo actualiza más adelante sin perder tus cambios:
+
+```sh
+pnpm dlx @getnothing/cli add dialog
+```
+
+Lee el [registro](/r/index.json): un `r/<slug>.json` por componente, con sus metadatos, fuentes y dependencias. El
+[servidor MCP](https://github.com/getnothing/mcp) sirve el mismo registro a los agentes de programación.
+
+## Iconos
+
+Los iconos vienen de [`@getnothing/icons`](https://github.com/getnothing/icons): 1500 iconos en seis estilos, como
+componentes de React.

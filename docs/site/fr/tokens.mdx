@@ -1,0 +1,57 @@
+---
+title: Tokens
+description: Tous les tokens de design de nothing ui, en deux niveaux, tirés du fichier tokens.json généré.
+order: 4
+---
+
+import tokenFile from '../../../src/tokens/tokens.json';
+
+export const tiers = [
+  {
+    id: 'foundation',
+    title: 'Fondation',
+    lead: 'Les réglages : un thème en redéclare certains, et tout le reste suit.',
+  },
+  {
+    id: 'semantic',
+    title: 'Sémantique',
+    lead: 'Dérivés de la fondation avec calc(), color-mix() et light-dark(). Les composants ne lisent que ceux-là.',
+  },
+];
+
+Les tokens sont des propriétés personnalisées CSS préfixées par `--nt-`, répartis en trois niveaux. Les deux niveaux
+globaux sont listés ici, d’après [`tokens.json`](https://github.com/getnothing/ui/blob/main/src/tokens/tokens.json)
+(publié aussi sous `@getnothing/ui/tokens.json`). Le troisième niveau, les tokens de composant, figure sur la page de
+chaque composant.
+
+{tiers.map((tier) => (
+
+  <div key={tier.id}>
+    <h2 id={tier.id}>{tier.title}</h2>
+    <p>{tier.lead}</p>
+    <TableScroll label={`Tokens du niveau ${tier.title}`}>
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Token</th>
+            <th scope="col">Catégorie</th>
+            <th scope="col">Par défaut</th>
+            <th scope="col">Description</th>
+          </tr>
+        </thead>
+        <tbody>
+          {tokenFile.tokens
+            .filter((token) => token.tier === tier.id)
+            .map((token) => (
+              <tr key={token.name}>
+                <td><code>{token.cssVar}</code></td>
+                <td>{token.category}</td>
+                <td><code>{token.value}</code></td>
+                <td>{token.description}</td>
+              </tr>
+            ))}
+        </tbody>
+      </table>
+    </TableScroll>
+  </div>
+))}

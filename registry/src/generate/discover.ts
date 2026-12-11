@@ -11,8 +11,8 @@ export const REPO_ROOT = join(REGISTRY_ROOT, '..');
 export const RUNTIME_ROOT = REPO_ROOT;
 export const SRC = join(RUNTIME_ROOT, 'src');
 
-/** Files that are never installed: tests, stories, the metadata itself. */
-export const EXCLUDED_FILE = /\.(?:test|spec|stories)\.[cm]?[jt]sx?$|\.meta\.ts$/;
+/** Files that are never installed: tests, stories, the metadata itself and its translations (`*.meta.fr.ts`). */
+export const EXCLUDED_FILE = /\.(?:test|spec|stories)\.[cm]?[jt]sx?$|\.meta(?:\.[a-z]{2})?\.ts$/;
 
 async function directories(path: string): Promise<string[]> {
   const entries = await readdir(path, { withFileTypes: true }).catch(() => []);
