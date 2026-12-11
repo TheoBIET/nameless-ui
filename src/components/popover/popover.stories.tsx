@@ -27,7 +27,8 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-const page = within(document.body);
+// A function: stories are also rendered on the server (docs site), where there is no document.
+const page = () => within(document.body);
 
 /** Portals open popovers into the story (inside its theme scope) so the accessibility checks see them. */
 function Scope({ children, style }: { children: (container: HTMLElement | null) => ReactNode; style?: CSSProperties }) {
@@ -122,9 +123,9 @@ export const Default: Story = {
   play: async ({ canvasElement, args }) => {
     const trigger = within(canvasElement).getByRole('button', { name: 'Dimensions' });
     await userEvent.click(trigger);
-    const dialog = await page.findByRole('dialog', { name: 'Dimensions' });
+    const dialog = await page().findByRole('dialog', { name: 'Dimensions' });
     await expect(trigger).toHaveAttribute('aria-expanded', 'true');
-    await expect(page.getByRole('textbox', { name: 'Width' })).toHaveFocus();
+    await expect(page().getByRole('textbox', { name: 'Width' })).toHaveFocus();
     await expect(args.onOpenChange).toHaveBeenCalledWith(true);
     await userEvent.keyboard('{Escape}');
     await waitFor(() => expect(dialog).not.toBeInTheDocument());
@@ -234,7 +235,7 @@ export const Disabled: Story = {
     const trigger = within(canvasElement).getByRole('button', { name: 'Unavailable' });
     await expect(trigger).toBeDisabled();
     await userEvent.click(trigger, { pointerEventsCheck: 0 });
-    await expect(page.queryByRole('dialog')).toBeNull();
+    await expect(page().queryByRole('dialog')).toBeNull();
     await expect(args.onOpenChange).not.toHaveBeenCalled();
   },
 };
@@ -289,13 +290,13 @@ export const Accessibility: Story = {
     await expect(trigger).toHaveFocus();
     await expect(trigger).toHaveAttribute('aria-haspopup', 'dialog');
     await userEvent.keyboard('{Enter}');
-    const dialog = await page.findByRole('dialog', { name: 'Dimensions' });
+    const dialog = await page().findByRole('dialog', { name: 'Dimensions' });
     await expect(trigger).toHaveAttribute('aria-controls', dialog.id);
-    await expect(page.getByRole('textbox', { name: 'Width' })).toHaveFocus();
+    await expect(page().getByRole('textbox', { name: 'Width' })).toHaveFocus();
     await userEvent.tab({ shift: true });
-    await expect(page.getByRole('button', { name: 'Apply' })).toHaveFocus();
+    await expect(page().getByRole('button', { name: 'Apply' })).toHaveFocus();
     await userEvent.tab();
-    await expect(page.getByRole('textbox', { name: 'Width' })).toHaveFocus();
+    await expect(page().getByRole('textbox', { name: 'Width' })).toHaveFocus();
     await userEvent.keyboard('{Escape}');
     await waitFor(() => expect(trigger).toHaveFocus());
     await expect(trigger).toHaveAttribute('aria-expanded', 'false');
@@ -314,11 +315,11 @@ export const Modal: Story = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     await userEvent.click(canvas.getByRole('button', { name: 'Dimensions' }));
-    await page.findByRole('dialog');
+    await page().findByRole('dialog');
     await waitFor(() => expect(canvas.getByText('A link outside').closest('[aria-hidden="true"]')).not.toBeNull());
     await expect(document.body.style.pointerEvents).toBe('none');
-    await userEvent.click(page.getByRole('button', { name: 'Apply' }));
-    await waitFor(() => expect(page.queryByRole('dialog')).toBeNull());
+    await userEvent.click(page().getByRole('button', { name: 'Apply' }));
+    await waitFor(() => expect(page().queryByRole('dialog')).toBeNull());
     await expect(document.body.style.pointerEvents).toBe('');
     await waitFor(() => expect(canvas.getByRole('button', { name: 'Dimensions' })).toHaveFocus());
   },
@@ -370,8 +371,8 @@ export const Composition: Story = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     await userEvent.click(canvas.getByRole('button', { name: 'Settings' }));
-    await userEvent.click(await page.findByRole('button', { name: 'Save' }));
-    await waitFor(() => expect(page.queryByRole('dialog')).toBeNull());
+    await userEvent.click(await page().findByRole('button', { name: 'Save' }));
+    await waitFor(() => expect(page().queryByRole('dialog')).toBeNull());
     await expect(canvas.getByRole('status')).toHaveTextContent('Saved 1 times');
   },
 };
@@ -436,11 +437,11 @@ export const EdgeCases: Story = {
     const canvas = within(canvasElement);
     const trigger = canvas.getByRole('button', { name: 'Nothing focusable inside' });
     await userEvent.click(trigger);
-    const dialog = await page.findByRole('dialog', { name: 'Read only' });
+    const dialog = await page().findByRole('dialog', { name: 'Read only' });
     await waitFor(() => expect(dialog).toHaveFocus());
     // Clicking the trigger again closes it instead of closing and reopening.
     await userEvent.click(trigger);
-    await waitFor(() => expect(page.queryByRole('dialog')).toBeNull());
+    await waitFor(() => expect(page().queryByRole('dialog')).toBeNull());
   },
 };
 

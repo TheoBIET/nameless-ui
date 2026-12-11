@@ -1,0 +1,56 @@
+---
+title: Primitives
+description: The headless building blocks under every component, exported from @getnothing/ui/primitives.
+order: 5
+---
+
+Primitives carry the behaviour: focus, keyboard, ARIA and positioning. They render no styles and import no CSS, so you
+can keep the behaviour of a component and drop its look. They follow the WAI-ARIA Authoring Practices.
+
+```tsx
+import { DismissableLayer, FocusScope } from '@getnothing/ui/primitives';
+```
+
+## Building blocks
+
+| Primitive          | What it does                                                                             |
+| ------------------ | ---------------------------------------------------------------------------------------- |
+| `Slot`             | `asChild`: renders the single child, merging props, refs and event handlers onto it.     |
+| `Primitive`        | A DOM element with `asChild` support; the base of every part.                            |
+| `VisuallyHidden`   | Hides content visually and keeps it available to assistive technology.                   |
+| `Separator`        | A horizontal or vertical divider, decorative or semantic.                                |
+| `Portal`           | Renders children into `document.body` or another container.                              |
+| `Presence`         | Keeps an element mounted until its exit animation ends.                                  |
+| `FocusScope`       | Traps and loops focus, moves it in on mount and restores it on unmount.                  |
+| `DismissableLayer` | Escape and outside interactions dismiss the layer; nested layers dismiss from the top.   |
+| `RovingFocusGroup` | One tab stop for a group, arrow keys between items, with orientation and looping.        |
+| `Popper`           | Positions content next to an anchor (Floating UI), with collision handling and an arrow. |
+
+## Component primitives
+
+The headless parts of some components, for when you want their behaviour with your own markup and styles:
+
+| Primitive          | Pattern                                                                                |
+| ------------------ | -------------------------------------------------------------------------------------- |
+| `Checkbox`         | [Checkbox](https://www.w3.org/WAI/ARIA/apg/patterns/checkbox/), with a mixed state     |
+| `Switch`           | [Switch](https://www.w3.org/WAI/ARIA/apg/patterns/switch/)                             |
+| `TabsPrimitive`    | [Tabs](https://www.w3.org/WAI/ARIA/apg/patterns/tabs/), automatic or manual activation |
+| `TooltipPrimitive` | [Tooltip](https://www.w3.org/WAI/ARIA/apg/patterns/tooltip/), one open at a time       |
+
+```tsx
+import { TabsPrimitive } from '@getnothing/ui/primitives';
+
+<TabsPrimitive.Root defaultValue="account">
+  <TabsPrimitive.List aria-label="Settings">
+    <TabsPrimitive.Trigger value="account">Account</TabsPrimitive.Trigger>
+    <TabsPrimitive.Trigger value="security">Security</TabsPrimitive.Trigger>
+  </TabsPrimitive.List>
+  <TabsPrimitive.Content value="account">…</TabsPrimitive.Content>
+  <TabsPrimitive.Content value="security">…</TabsPrimitive.Content>
+</TabsPrimitive.Root>;
+```
+
+## The layering rule
+
+Primitives never import CSS or tokens; components compose primitives and own their CSS. The only third-party runtime
+dependency, `@floating-ui/dom`, is wrapped by `Popper` so it can be replaced.
