@@ -25,7 +25,8 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - run: pnpm format:check
-      - run: pnpm lint
+      # Build first: type-aware lint and type checks read generated files (tokens, icon catalog).
       - run: pnpm build
+      - run: pnpm lint
       - run: pnpm check-types
       - run: pnpm test
