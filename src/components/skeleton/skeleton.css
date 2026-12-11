@@ -1,0 +1,85 @@
+@layer nothing.components {
+  .nt-skeleton {
+    /* Component tokens: override on any ancestor, a class, or inline style. */
+    --nt-skeleton-bg: var(--nt-surface-active);
+    --nt-skeleton-radius: var(--nt-radius-sm);
+    --nt-skeleton-width: 100%;
+    --nt-skeleton-height: 1rem;
+    --nt-skeleton-circle-size: 2.5rem;
+    --nt-skeleton-duration: 1.6s;
+
+    border-radius: var(--nt-skeleton-radius);
+    background-color: var(--nt-skeleton-bg);
+    cursor: default;
+    user-select: none;
+    animation: nt-skeleton-pulse var(--nt-skeleton-duration) ease-in-out infinite alternate;
+  }
+
+  /* Standalone shapes. A skeleton that wraps content keeps that content's own display and size instead. */
+  .nt-skeleton[data-shape] {
+    display: block;
+    inline-size: var(--nt-skeleton-width);
+    block-size: var(--nt-skeleton-height);
+  }
+
+  /* One line of text: as tall as the font, centred in the line box so stacked lines keep the text rhythm. */
+  .nt-skeleton[data-shape='text'] {
+    --nt-skeleton-height: 0.8em;
+
+    margin-block: calc((1lh - var(--nt-skeleton-height)) / 2);
+  }
+
+  .nt-skeleton[data-shape='circle'] {
+    --nt-skeleton-radius: var(--nt-radius-full);
+    --nt-skeleton-width: var(--nt-skeleton-circle-size);
+    --nt-skeleton-height: var(--nt-skeleton-circle-size);
+  }
+
+  /*
+   * Wrapped content takes the skeleton look and nothing else shows through. The !important beats the wrapped
+   * component's own colours, which are usually more specific.
+   */
+  .nt-skeleton[data-content] {
+    border-color: transparent !important;
+    background-color: var(--nt-skeleton-bg) !important;
+    background-image: none !important;
+    box-shadow: none !important;
+    color: transparent !important;
+    outline: none !important;
+    pointer-events: none;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+  }
+
+  .nt-skeleton[data-content] > *,
+  .nt-skeleton[data-content]::before,
+  .nt-skeleton[data-content]::after {
+    visibility: hidden;
+  }
+
+  @keyframes nt-skeleton-pulse {
+    from {
+      opacity: 1;
+    }
+
+    to {
+      opacity: 0.45;
+    }
+  }
+
+  /* The skeleton is decorative: under reduced motion it holds still. */
+  @media (prefers-reduced-motion: reduce) {
+    .nt-skeleton {
+      animation: none;
+    }
+  }
+
+  /* Forced colours drop backgrounds: draw the placeholder in GrayText so its shape stays visible. */
+  @media (forced-colors: active) {
+    .nt-skeleton,
+    .nt-skeleton[data-content] {
+      background-color: GrayText !important;
+      forced-color-adjust: none;
+    }
+  }
+}

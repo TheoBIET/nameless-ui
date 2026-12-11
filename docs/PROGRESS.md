@@ -5,6 +5,11 @@ pick up the thread.
 
 ## 2026-12-11
 
+- Progress, Spinner and Skeleton (0.12.0), all server-safe. Progress: linear `role="progressbar"`, determinate or
+  indeterminate (no `value`), `getValueLabel` for `aria-valuetext`, `data-state` loading/complete/indeterminate, six
+  tones, fills from the inline start. Spinner: `role="status"` with a visually hidden label (`null` = decorative).
+  Skeleton: `aria-hidden` rect, text and circle shapes, or wraps the real content (inert) to take its exact box.
+  Reduced motion: the indeterminate bar fades in place, the spinner turns slowly, the skeleton holds still.
 - The site moved to @getnothing/docs: Getting started, Installation, Theming (the four themes live), Tokens (from
   `tokens.json`), Primitives, and one page per component generated from its `*.meta.ts` and stories; changelog,
   registry and Storybook at the same URLs. Found on the way: an overflowing `DialogBody` is now focusable (0.11.1), and

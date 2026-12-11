@@ -1,0 +1,59 @@
+@layer nothing.components {
+  .nt-spinner {
+    /* Component tokens: override on any ancestor, a class, or inline style. */
+    --nt-spinner-size: 1.25rem;
+    --nt-spinner-thickness: 2px;
+    --nt-spinner-color: currentColor;
+    --nt-spinner-track: color-mix(in oklab, currentColor 20%, transparent);
+    --nt-spinner-duration: 700ms;
+
+    position: relative;
+    display: inline-block;
+    flex-shrink: 0;
+    inline-size: var(--nt-spinner-size);
+    block-size: var(--nt-spinner-size);
+    vertical-align: middle;
+  }
+
+  .nt-spinner[data-size='sm'] {
+    --nt-spinner-size: 1rem;
+  }
+
+  .nt-spinner[data-size='lg'] {
+    --nt-spinner-size: 2rem;
+    --nt-spinner-thickness: 3px;
+  }
+
+  .nt-spinner-ring {
+    display: block;
+    box-sizing: border-box;
+    inline-size: 100%;
+    block-size: 100%;
+    border: var(--nt-spinner-thickness) solid var(--nt-spinner-track);
+    border-block-start-color: var(--nt-spinner-color);
+    border-radius: 9999px;
+    animation: nt-spinner-spin var(--nt-spinner-duration) linear infinite;
+  }
+
+  @keyframes nt-spinner-spin {
+    to {
+      transform: rotate(1turn);
+    }
+  }
+
+  /* Loading feedback must not disappear with reduced motion: the ring turns slowly instead of stopping. */
+  @media (prefers-reduced-motion: reduce) {
+    .nt-spinner-ring {
+      animation-duration: 2.4s;
+    }
+  }
+
+  /* Forced colours would paint every border side the same and hide the turning arc: GrayText track, CanvasText arc. */
+  @media (forced-colors: active) {
+    .nt-spinner-ring {
+      border-color: GrayText;
+      border-block-start-color: CanvasText;
+      forced-color-adjust: none;
+    }
+  }
+}
