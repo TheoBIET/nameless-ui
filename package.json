@@ -17,7 +17,7 @@
     "test": "turbo run test",
     "format": "oxfmt",
     "format:check": "oxfmt --check",
-    "check": "pnpm format:check && pnpm lint && pnpm check-types && pnpm test && pnpm build",
+    "check": "pnpm format:check && pnpm build && pnpm lint && pnpm check-types && pnpm test",
     "changeset": "changeset",
     "prepare": "husky"
   },
