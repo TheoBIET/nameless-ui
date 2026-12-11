@@ -1,8 +1,10 @@
-import { fireEvent, render, screen } from '@testing-library/react';
+import { act, fireEvent, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { useState } from 'react';
 import { renderToString } from 'react-dom/server';
-import { describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+
+import { ANNOUNCER_ATTRIBUTE, clearAnnouncer } from '../../utils/announce.ts';
 
 import {
   Field,
@@ -79,35 +81,6 @@ describe('Field', () => {
     expect(input.getAttribute('aria-describedby')?.split(' ')).toHaveLength(2);
   });
 
-  it('announces an error that appears after mount through a polite live region, once filled', async () => {
-    function Form() {
-      const [invalid, setInvalid] = useState(false);
-      return (
-        <>
-          <Field invalid={invalid}>
-            <FieldLabel>Email</FieldLabel>
-            <Control />
-            <FieldError>Enter a valid email.</FieldError>
-          </Field>
-          <button type="button" onClick={() => setInvalid(true)}>
-            Validate
-          </button>
-        </>
-      );
-    }
-    render(<Form />);
-    // Synchronous click: no animation frame can run before the empty-region assertion below.
-    fireEvent.click(screen.getByRole('button', { name: 'Validate' }));
-    const input = screen.getByRole('textbox', { name: 'Email' });
-    const region = document.getElementById(input.getAttribute('aria-describedby') ?? '');
-    expect(region).toHaveAttribute('aria-live', 'polite');
-    expect(region).not.toHaveAttribute('role');
-    // The region exists empty first, then receives the message.
-    expect(region).toBeEmptyDOMElement();
-    expect(await screen.findByText('Enter a valid email.')).toBe(region);
-    expect(input).toHaveAccessibleDescription('Enter a valid email.');
-  });
-
   it('keeps the label pointing at a control rendered with its own id', () => {
     render(
       <Field>
@@ -169,5 +142,72 @@ describe('Label', () => {
     expect(label).toHaveClass('nt-label');
     await user.click(label);
     expect(screen.getByRole('textbox', { name: 'Name' })).toHaveFocus();
+  });
+});
+
+describe('FieldError announcements', () => {
+  const polite = () => document.querySelector(`[${ANNOUNCER_ATTRIBUTE}] [aria-live="polite"]`)?.textContent ?? '';
+  // Long enough for the announcer's first-message delay and its clear-to-set gap.
+  const settle = () => act(() => vi.advanceTimersByTimeAsync(200));
+
+  // A fresh announcer per test: earlier tests announced with real timers, and their dedupe memory would drop ours.
+  beforeEach(() => {
+    for (const container of document.querySelectorAll(`[${ANNOUNCER_ATTRIBUTE}]`)) container.remove();
+  });
+
+  afterEach(() => {
+    clearAnnouncer();
+    vi.useRealTimers();
+  });
+
+  function Form({ initial = false, message = 'Enter a valid email.' }: { initial?: boolean; message?: string }) {
+    const [invalid, setInvalid] = useState(initial);
+    return (
+      <>
+        <Field invalid={invalid}>
+          <FieldLabel>Email</FieldLabel>
+          <Control />
+          <FieldError>
+            <strong>Error:</strong> {message}
+          </FieldError>
+        </Field>
+        <button type="button" onClick={() => setInvalid(true)}>
+          Validate
+        </button>
+      </>
+    );
+  }
+
+  it('announces an error that appears after mount politely, through the shared announcer', async () => {
+    vi.useFakeTimers();
+    render(<Form />);
+    fireEvent.click(screen.getByRole('button', { name: 'Validate' }));
+    const input = screen.getByRole('textbox', { name: 'Email' });
+    const error = document.getElementById(input.getAttribute('aria-describedby') ?? '');
+    // Shown at once, with no live region of its own, and never an alert.
+    expect(error).toHaveTextContent('Error: Enter a valid email.');
+    expect(error).not.toHaveAttribute('aria-live');
+    expect(error).not.toHaveAttribute('role');
+    expect(input).toHaveAccessibleDescription('Error: Enter a valid email.');
+    await settle();
+    expect(polite()).toBe('Error: Enter a valid email.');
+  });
+
+  it('announces the new text when the error changes', async () => {
+    vi.useFakeTimers();
+    const { rerender } = render(<Form />);
+    fireEvent.click(screen.getByRole('button', { name: 'Validate' }));
+    await act(() => vi.advanceTimersByTimeAsync(2000));
+    rerender(<Form message="Use your work address." />);
+    await act(() => vi.advanceTimersByTimeAsync(2000));
+    expect(polite()).toBe('Error: Use your work address.');
+  });
+
+  it('does not announce an error present on the first render: it is read with the control', async () => {
+    vi.useFakeTimers();
+    render(<Form initial />);
+    expect(screen.getByRole('textbox', { name: 'Email' })).toHaveAccessibleDescription('Error: Enter a valid email.');
+    await settle();
+    expect(document.querySelector(`[${ANNOUNCER_ATTRIBUTE}]`)).toBeNull();
   });
 });
