@@ -3,7 +3,7 @@
   <h1>nothing ui</h1>
   <p><strong>Accessible React components whose whole look lives in one CSS file.</strong></p>
   <p>Headless primitives, styled components and themes made of plain CSS custom properties.<br />Change a dozen values in <code>:root</code> and every button, dialog and menu follows.</p>
-  <p><a href="https://getnothing.github.io/ui/">Website</a> · <a href="https://getnothing.github.io/ui/storybook/">Storybook</a> · <a href="https://getnothing.github.io/ui/changelog/">Changelog</a> · <a href="docs/ROADMAP.md">Roadmap</a></p>
+  <p><a href="https://getnothing.github.io/ui/">Website</a> · <a href="https://getnothing.github.io/ui/getting-started/">Docs</a> · <a href="https://getnothing.github.io/ui/storybook/">Storybook</a> · <a href="https://getnothing.github.io/ui/changelog/">Changelog</a> · <a href="docs/ROADMAP.md">Roadmap</a></p>
 
 [![Release](https://img.shields.io/github/v/release/getnothing/ui?color=0e5a85)](https://github.com/getnothing/ui/releases)
 [![License: MIT](https://img.shields.io/badge/license-MIT-44474a)](LICENSE)
@@ -67,7 +67,7 @@ What it stands for:
   </tr>
 </table>
 
-Every component, state and theme is in the [Storybook](https://getnothing.github.io/ui/storybook/).
+Every component has a page with live examples, props and keyboard support on [the website](https://getnothing.github.io/ui/components/button/); every state and theme is in the [Storybook](https://getnothing.github.io/ui/storybook/).
 
 ## ⚙️ How it works
 

@@ -16,11 +16,8 @@ jobs:
     with:
       path: packages/ui
       filter: '@getnothing/ui'
-      # Home: this README with the released version; changelog/, registry (r/, llms.txt) and the full Storybook.
-      command: |
-        pnpm build
-        PAGES_BASE_PATH="$PAGES_BASE_PATH/storybook" pnpm --filter @getnothing/storybook build
-        SITE_LINKS="Storybook=storybook/;Registry=r/index.json;llms.txt=llms.txt" node "$GITHUB_WORKSPACE/monorepo/packages/config/scripts/readme-site.ts" README.md dist/site
-        cp -R registry/dist/public/. dist/site/
-        cp -R ../../apps/storybook/storybook-static dist/site/storybook
+      # The site is built by @getnothing/docs from docs.config.ts: docs/site, one page per component, the changelog,
+      # the registry (r/, llms.txt) and the full Storybook under storybook/. Turbo has already built ui and docs.
+      docs: true
+      command: PAGES_BASE_PATH="$PAGES_BASE_PATH/storybook" pnpm --filter @getnothing/storybook build
       output: dist/site

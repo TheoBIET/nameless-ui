@@ -5,6 +5,10 @@ pick up the thread.
 
 ## 2026-12-11
 
+- The site moved to @getnothing/docs: Getting started, Installation, Theming (the four themes live), Tokens (from
+  `tokens.json`), Primitives, and one page per component generated from its `*.meta.ts` and stories; changelog,
+  registry and Storybook at the same URLs. Found on the way: an overflowing `DialogBody` is now focusable (0.11.1), and
+  focus and layer stacks are shared by every copy of the library on a page.
 - Every getnothing README rewritten from the [getnothing/readme](https://github.com/getnothing/readme) template.
 - [@getnothing/docs](https://github.com/getnothing/docs) 0.1.0: the generator for every getnothing Pages site, built
   on this library (ADR-019 supersedes the Next.js site of ADR-010).
