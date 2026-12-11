@@ -151,7 +151,9 @@ export const meta: ComponentMeta = {
   examples: [
     {
       title: 'Basic',
-      code: `<Tooltip content="Save">
+      code: `import { FloppyDiskIcon } from '@getnothing/icons';
+
+<Tooltip content="Save">
   <IconButton aria-label="Save">
     <FloppyDiskIcon />
   </IconButton>
@@ -166,8 +168,15 @@ export const meta: ComponentMeta = {
     {
       title: 'Shared delays',
       description: 'Once a tooltip is open, the next trigger shows its tooltip without waiting.',
-      code: `<TooltipProvider delayDuration={400}>
-  <Toolbar>…</Toolbar>
+      code: `import { ArrowClockwiseIcon, ArrowCounterClockwiseIcon } from '@getnothing/icons';
+
+<TooltipProvider delayDuration={400}>
+  <Tooltip content="Undo">
+    <IconButton aria-label="Undo" variant="ghost"><ArrowCounterClockwiseIcon /></IconButton>
+  </Tooltip>
+  <Tooltip content="Redo">
+    <IconButton aria-label="Redo" variant="ghost"><ArrowClockwiseIcon /></IconButton>
+  </Tooltip>
 </TooltipProvider>`,
     },
     {

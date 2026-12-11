@@ -54,7 +54,11 @@ export interface PartMeta {
 export interface ExampleMeta {
   title: string;
   description?: string;
-  /** Minimal, copy-pasteable TSX. Imports from `@getnothing/ui`. */
+  /**
+   * Minimal, copy-pasteable TSX, type-checked against the sources by `check-types` and the registry build.
+   * `@getnothing/ui` imports are implied; anything else (icons, React hooks, the snippet's own state) is imported or
+   * declared in the snippet. Leading lines before the first top-level JSX line are statements of a component body.
+   */
   code: string;
 }
 

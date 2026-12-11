@@ -1,5 +1,17 @@
 # @getnothing/ui
 
+## 0.11.4
+
+### Patch Changes
+
+- dadd26e: The site, registry, `llms.txt` and Storybook links move to `https://ui.getnothing.dev/`; the `homepage` and the `nothing-ui` skill follow.
+
+## 0.11.3
+
+### Patch Changes
+
+- a3640ae: Fix the documented examples that did not compile (missing icon and `useState` imports, undeclared state, an undefined `Toolbar`) and type-check every example in `check-types` and the registry build
+
 ## 0.11.2
 
 ### Patch Changes

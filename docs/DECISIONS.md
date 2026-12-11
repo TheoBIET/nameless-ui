@@ -105,7 +105,7 @@ settled with the project owner in the founding session of 2026-12-11.
 - **Consequences:** fixed versioning continues from 0.4.0 under the new package name. "Nothing" is also a consumer
   electronics brand; acceptable for an open-source UI library, kept in mind if the project ever ships a product.
 
-## ADR-017 — One repository per project, a monorepo of submodules for development
+## ADR-017 — One repository per project, a monorepo of submodules for development (amended by ADR-021)
 
 - **Context:** getnothing will publish many independent libraries. Each must be clonable, versioned, tested and
   released on its own, while day-to-day work spans several of them with live reload.
@@ -349,3 +349,21 @@ Markers: `**Breaking:**`, `**Deprecated:**`. `Migration:` is required after eith
   project CSS (separate task in `getnothing/cli`).
 - The snapshot diff shows reviewers every contract change in one file, the way API Extractor's report does.
 - 1.0 needs its own decision: from that release `major` changesets become the only way to break.
+
+## ADR-021 — Version ranges between getnothing packages, Node at the current LTS (amends ADR-017)
+
+- **Context:** ADR-017 asked for "plain semver ranges" between projects, and repositories wrote `^0.x.y`. Before 1.0
+  a caret only accepts patches (`^0.11.2` refuses `0.12.0`), so every minor of a dependency broke the monorepo install
+  of its dependents: five projects asked for `@getnothing/docs@^0.1.4` while docs was at 0.2.4, and
+  `@getnothing/ui` would have refused `@getnothing/icons@0.2.0`. `@getnothing/docs` also used `workspace:^`, which
+  cannot resolve in a repository cloned alone, and `engines.node` varied from `>=22` to `>=26` (found by the L7
+  audit, UIL-51; decided by the maintainer on 2026-12-11).
+- **Decision:** between getnothing packages, before 1.0, depend on `>=X.Y.Z <1`: `X.Y.Z` is the lowest version the
+  dependent really needs (the release that added what it uses), up to the next major. From 1.0 on, `^X.Y.Z`. Never
+  `workspace:` across repositories. `*` only in private apps. A 0.x minor is not treated as breaking between our own
+  packages; real breaking changes go through the deprecation policy (ADR-020): a `minor` changeset marked
+  `**Breaking:**` before 1.0, a `major` from 1.0.
+  `engines.node` of every package that declares it is `>=` the current Node LTS: `>=26` today.
+- **Consequences:** a dependency's minor release no longer requires a pull request in each dependent. Raising the
+  floor is a deliberate change made when a dependent starts using something newer. When the Node LTS moves, every
+  `engines.node` moves with it, with a changeset for published packages.

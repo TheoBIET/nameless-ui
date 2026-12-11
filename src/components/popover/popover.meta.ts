@@ -169,7 +169,9 @@ export const meta: ComponentMeta = {
     },
     {
       title: 'Controlled',
-      code: `const [open, setOpen] = useState(false);
+      code: `import { useState } from 'react';
+
+const [open, setOpen] = useState(false);
 
 <Popover open={open} onOpenChange={setOpen}>…</Popover>`,
     },

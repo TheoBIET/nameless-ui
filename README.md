@@ -3,7 +3,7 @@
   <h1>nothing ui</h1>
   <p><strong>Accessible React components whose whole look lives in one CSS file.</strong></p>
   <p>Headless primitives, styled components and themes made of plain CSS custom properties.<br />Change a dozen values in <code>:root</code> and every button, dialog and menu follows.</p>
-  <p><a href="https://getnothing.github.io/ui/">Website</a> · <a href="https://getnothing.github.io/ui/getting-started/">Docs</a> · <a href="https://getnothing.github.io/ui/storybook/">Storybook</a> · <a href="https://getnothing.github.io/ui/changelog/">Changelog</a> · <a href="docs/ROADMAP.md">Roadmap</a></p>
+  <p><a href="https://ui.getnothing.dev/">Website</a> · <a href="https://ui.getnothing.dev/getting-started/">Docs</a> · <a href="https://ui.getnothing.dev/storybook/">Storybook</a> · <a href="https://ui.getnothing.dev/changelog/">Changelog</a> · <a href="docs/ROADMAP.md">Roadmap</a></p>
 
 [![Release](https://img.shields.io/github/v/release/getnothing/ui?color=0e5a85)](https://github.com/getnothing/ui/releases)
 [![License: MIT](https://img.shields.io/badge/license-MIT-44474a)](LICENSE)
@@ -67,7 +67,7 @@ What it stands for:
   </tr>
 </table>
 
-Every component has a page with live examples, props and keyboard support on [the website](https://getnothing.github.io/ui/components/button/); every state and theme is in the [Storybook](https://getnothing.github.io/ui/storybook/).
+Every component has a page with live examples, props and keyboard support on [the website](https://ui.getnothing.dev/components/button/); every state and theme is in the [Storybook](https://ui.getnothing.dev/storybook/).
 
 ## ⚙️ How it works
 
@@ -161,9 +161,9 @@ Every theme passes a WCAG contrast test in light and dark mode in CI.
 ## 🧠 For agents and tools
 
 Every component's metadata is validated against its code and published as a registry:
-[`r/index.json`](https://getnothing.github.io/ui/r/index.json), one `r/<slug>.json` per component (metadata, sources,
-dependencies), tokens, themes and icons, plus [`llms.txt`](https://getnothing.github.io/ui/llms.txt) and
-[`llms-full.txt`](https://getnothing.github.io/ui/llms-full.txt). The [`nothing` CLI](https://github.com/getnothing/cli)
+[`r/index.json`](https://ui.getnothing.dev/r/index.json), one `r/<slug>.json` per component (metadata, sources,
+dependencies), tokens, themes and icons, plus [`llms.txt`](https://ui.getnothing.dev/llms.txt) and
+[`llms-full.txt`](https://ui.getnothing.dev/llms-full.txt). The [`nothing` CLI](https://github.com/getnothing/cli)
 installs components as source from it, and the [MCP server](https://github.com/getnothing/mcp) serves it to coding
 agents. An installable agent skill lives in [`skills/nothing-ui`](skills/nothing-ui/SKILL.md).
 
