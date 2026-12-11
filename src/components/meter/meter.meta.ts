@@ -119,7 +119,10 @@ export const meta: ComponentMeta = {
     { name: '--nt-meter-font-size', description: 'Header text size.' },
     { name: '--nt-meter-label-color', description: 'Label colour.' },
     { name: '--nt-meter-value-color', description: 'Value colour of an optimum value.' },
-    { name: '--nt-meter-segment-gap', description: 'Gap between segments, taken out of the filled length.' },
+    {
+      name: '--nt-meter-segment-gap',
+      description: 'Gap between segments, taken out of the filled length: at most half of it in all.',
+    },
     { name: '--nt-meter-segment-1', description: 'Segment palette, 1 to 4, derived from the accent.' },
     { name: '--nt-meter-segment-2', description: 'Second segment colour.' },
     { name: '--nt-meter-segment-3', description: 'Third segment colour.' },

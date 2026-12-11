@@ -21,24 +21,37 @@ const SEGMENTS: MeterSegment[] = [
 ];
 
 /**
- * The width, in px, each segment would take in a track `track` px wide with `gap` px between segments: what a browser
- * resolves from the inline `inline-size` (jsdom does no layout).
+ * What a browser lays out from the inline styles, in px, for a track `track` px wide with `gap` px between segments
+ * (jsdom does no layout): the fill is as long as the value, its gaps are capped by its inline `column-gap`, and the
+ * visible segments share the rest by `flex-grow`. Empty segments are `display: none` and take nothing.
  */
-function segmentWidths(meter: HTMLElement, track = 400, gap = 2) {
-  return [...meter.querySelectorAll<HTMLElement>('.nt-meter-segment')].map((segment) => {
-    const size = segment.style.inlineSize;
-    const plain = /^([\d.]+)%$/.exec(size);
-    if (plain) return (Number(plain[1]) / 100) * track;
-    const shared = /^calc\(\(([\d.]+)% - (\d+) \* var\(--nt-meter-segment-gap\)\) \* ([\d.]+)\)$/.exec(size);
-    if (!shared) throw new Error(`Unexpected segment size: ${size}`);
-    return ((Number(shared[1]) / 100) * track - Number(shared[2]) * gap) * Number(shared[3]);
-  });
+function segmentLayout(meter: HTMLElement, track = 400, gap = 2) {
+  const fill = meter.querySelector<HTMLElement>('.nt-meter-fill');
+  if (!fill) throw new Error('No .nt-meter-fill');
+  const length = (Number(/^([\d.]+)%$/.exec(fill.style.inlineSize)?.[1]) / 100) * track;
+  const segments = [...fill.querySelectorAll<HTMLElement>('.nt-meter-segment')];
+  const visible = segments.filter((segment) => !segment.hasAttribute('data-empty'));
+  let columnGap = 0;
+  if (visible.length > 1) {
+    const cap = /^min\(var\(--nt-meter-segment-gap\), ([\d.]+)%\)$/.exec(fill.style.columnGap);
+    if (!cap) throw new Error(`Unexpected column-gap: ${fill.style.columnGap}`);
+    columnGap = Math.min(gap, (Number(cap[1]) / 100) * length);
+  }
+  const free = length - (visible.length - 1) * columnGap;
+  const grow = visible.reduce((sum, segment) => sum + Number(segment.style.flexGrow), 0);
+  const widths = segments.map((segment) =>
+    segment.hasAttribute('data-empty') ? 0 : (free * Number(segment.style.flexGrow)) / Math.max(grow, 1),
+  );
+  return { length, columnGap, widths };
 }
+
+const segmentWidths = (meter: HTMLElement, track = 400, gap = 2) => segmentLayout(meter, track, gap).widths;
 
 /** The length the drawn segments and the gaps between them cover, in px. */
 function drawnLength(meter: HTMLElement, track = 400, gap = 2) {
-  const drawn = segmentWidths(meter, track, gap).filter((width) => width > 0);
-  return drawn.reduce((sum, width) => sum + width, 0) + Math.max(drawn.length - 1, 0) * gap;
+  const { widths, columnGap } = segmentLayout(meter, track, gap);
+  const drawn = widths.filter((width) => width > 0);
+  return drawn.reduce((sum, width) => sum + width, 0) + Math.max(drawn.length - 1, 0) * columnGap;
 }
 
 function indicatorWidth(meter: HTMLElement) {
@@ -274,8 +287,37 @@ describe('Meter', () => {
         ]}
       />,
     );
-    const segments = [...screen.getByRole('meter').querySelectorAll<HTMLElement>('.nt-meter-segment')];
-    expect(segments.map((segment) => segment.style.inlineSize)).toEqual(['0%', '40%']);
+    const meter = screen.getByRole('meter');
+    expect(meter.querySelector<HTMLElement>('.nt-meter-fill')?.style.inlineSize).toBe('40%');
+    expect(segmentWidths(meter)).toEqual([0, 160]);
+    expect(drawnLength(meter)).toBe(160);
+  });
+
+  it('never draws past a tiny value: the gaps shrink to at most half of it, and every segment shows', () => {
+    render(
+      <Meter
+        aria-label="Tiny"
+        max={1000}
+        segments={[
+          { label: 'A', value: 2 },
+          { label: 'B', value: 1 },
+          { label: 'C', value: 1 },
+        ]}
+      />,
+    );
+    const meter = screen.getByRole('meter');
+    // 0.4 % of a 400 px track is 1.6 px: two full 2 px gaps would end the bar at 4 px.
+    for (const [track, gap] of [
+      [400, 2],
+      [120, 2],
+      [400, 6],
+    ] as const) {
+      const { length, columnGap, widths } = segmentLayout(meter, track, gap);
+      expect(drawnLength(meter, track, gap)).toBeCloseTo(length, 6);
+      expect(2 * columnGap).toBeLessThanOrEqual(length / 2 + 1e-9);
+      for (const width of widths) expect(width).toBeGreaterThan(0);
+      expect(widths[0]! / widths[1]!).toBeCloseTo(2, 6);
+    }
   });
 
   it('cuts segments past the value or the maximum, and ignores negative ones', () => {

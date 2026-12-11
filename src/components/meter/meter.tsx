@@ -180,6 +180,12 @@ interface MeterSegmentsProps {
   range: number;
 }
 
+/**
+ * The segments sit in a fill as long as the value (`.nt-meter-fill`), which they share in proportion through
+ * `flex-grow`. The gaps between the visible segments (empty ones are not drawn) come out of that length and never take
+ * more than half of it, so the bar ends exactly at the value: at 100 % the last segment is not pushed past the track,
+ * and at a value of a few pixels the gaps do not push the segments past it. The fill also clips what it holds.
+ */
 function MeterSegments({ segments, filled, range }: MeterSegmentsProps) {
   // The bar never shows more than the value: a segment past it is cut, the ones after it are empty.
   let used = 0;
@@ -189,32 +195,28 @@ function MeterSegments({ segments, filled, range }: MeterSegmentsProps) {
     return size;
   });
   const visible = sizes.filter((size) => size > 0).length;
-  const fill = (used / range) * 100;
-  return segments.map((segment, index) => {
-    const size = sizes[index] ?? 0;
-    return (
-      <div
-        // Segments are a fixed, ordered breakdown: the index is their identity.
-        // oxlint-disable-next-line react/no-array-index-key
-        key={index}
-        className="nt-meter-segment"
-        data-index={(index % 4) + 1}
-        data-empty={size > 0 ? undefined : ''}
-        style={segmentStyle(segment, segmentSize(size, used, fill, visible))}
-      />
-    );
-  });
-}
-
-/**
- * The width of a segment. The gaps between the visible segments (empty ones are not drawn) come out of the filled
- * length, shared in proportion to each segment, so the bar ends exactly at the value: at 100 % the last segment is
- * not pushed past the track and clipped.
- */
-function segmentSize(size: number, used: number, fill: number, visible: number): string {
-  if (size <= 0) return '0%';
-  if (visible <= 1) return `${round(fill)}%`;
-  return `calc((${round(fill)}% - ${visible - 1} * var(--nt-meter-segment-gap)) * ${round(size / used)})`;
+  const fillStyle: CSSProperties = { inlineSize: `${round((used / range) * 100)}%` };
+  if (visible > 1) {
+    fillStyle.columnGap = `min(var(--nt-meter-segment-gap), ${round(50 / (visible - 1))}%)`;
+  }
+  return (
+    <div className="nt-meter-fill" style={fillStyle}>
+      {segments.map((segment, index) => {
+        const size = sizes[index] ?? 0;
+        return (
+          <div
+            // Segments are a fixed, ordered breakdown: the index is their identity.
+            // oxlint-disable-next-line react/no-array-index-key
+            key={index}
+            className="nt-meter-segment"
+            data-index={(index % 4) + 1}
+            data-empty={size > 0 ? undefined : ''}
+            style={segmentStyle(segment, size > 0 ? round(size / used) : undefined)}
+          />
+        );
+      })}
+    </div>
+  );
 }
 
 function round(value: number) {
@@ -226,9 +228,9 @@ interface SegmentStyle extends CSSProperties {
 }
 
 /** A custom segment colour, set on both the bar segment and its legend item so they stay in step. */
-function segmentStyle(segment: MeterSegment, inlineSize?: string): SegmentStyle | undefined {
+function segmentStyle(segment: MeterSegment, share?: number): SegmentStyle | undefined {
   const style: SegmentStyle = {};
-  if (inlineSize !== undefined) style.inlineSize = inlineSize;
+  if (share !== undefined) style.flexGrow = share;
   if (segment.color) style['--nt-meter-segment-color'] = segment.color;
   return Object.keys(style).length > 0 ? style : undefined;
 }

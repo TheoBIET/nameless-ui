@@ -313,6 +313,15 @@ export const EdgeCases: Story = {
           { label: 'D', value: 25 },
         ]}
       />
+      <Meter
+        label="Segments at a tiny value"
+        max={1000}
+        segments={[
+          { label: 'A', value: 2 },
+          { label: 'B', value: 1 },
+          { label: 'C', value: 1 },
+        ]}
+      />
     </Stack>
   ),
   play: async ({ canvasElement }) => {
@@ -331,6 +340,10 @@ export const EdgeCases: Story = {
     for (const width of full.widths) await expect(width).toBeCloseTo(full.widths[0]!, 0);
     const cut = filledEnd('Segments past the value are cut');
     await expect(cut.end).toBeCloseTo(cut.track.left + cut.track.width * 0.7, 0);
+    // Under a few pixels the gaps shrink instead of pushing the segments past the value, and each still shows.
+    const tiny = filledEnd('Segments at a tiny value');
+    await expect(tiny.end).toBeCloseTo(tiny.track.left + tiny.track.width * 0.004, 0);
+    for (const width of tiny.widths) await expect(width).toBeGreaterThan(0);
     await expect(canvas.getByRole('meter', { name: 'Over the maximum' })).toHaveAttribute('aria-valuenow', '100');
     await expect(canvas.getByRole('meter', { name: 'Below the minimum' })).toHaveAttribute('aria-valuenow', '0');
     const hidden = canvas.getByRole('meter', { name: 'No visible text' });

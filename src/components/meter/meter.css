@@ -20,7 +20,7 @@
     --nt-meter-font-size: var(--nt-text-sm);
     --nt-meter-label-color: var(--nt-text);
     --nt-meter-value-color: var(--nt-text-muted);
-    /* Also read by each segment's inline width, which takes the gaps out of the filled length. */
+    /* Also read by the fill's inline column-gap, which caps it so the gaps take at most half the filled length. */
     --nt-meter-segment-gap: 2px;
 
     /* Resolved by the state. */
@@ -87,7 +87,6 @@
 
   .nt-meter-track {
     display: flex;
-    gap: var(--nt-meter-segment-gap);
     inline-size: 100%;
     block-size: var(--nt-meter-height);
     overflow: hidden;
@@ -96,11 +95,26 @@
   }
 
   .nt-meter-indicator,
-  .nt-meter-segment {
+  .nt-meter-fill {
     flex-shrink: 0;
     block-size: 100%;
     /* Logical size: the bar fills from the inline start, so from the right in right-to-left text. */
     transition: inline-size var(--nt-duration-slow) var(--nt-ease-out);
+  }
+
+  /* As long as the value. Its inline column-gap caps the gaps at half its length; it clips anything past it. */
+  .nt-meter-fill {
+    display: flex;
+    column-gap: var(--nt-meter-segment-gap);
+    overflow: hidden;
+  }
+
+  /* Each segment's inline flex-grow is its share of the fill, once the gaps are taken out. */
+  .nt-meter-segment {
+    flex: 0 1 0;
+    min-inline-size: 0;
+    block-size: 100%;
+    transition: flex-grow var(--nt-duration-slow) var(--nt-ease-out);
   }
 
   .nt-meter-indicator {
