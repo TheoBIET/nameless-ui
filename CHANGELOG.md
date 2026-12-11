@@ -1,5 +1,63 @@
 # @getnothing/ui
 
+## 0.16.0
+
+### Minor Changes
+
+- 0bf110b: Add Avatar and AvatarGroup. Avatar loads its image off-screen and shows it only once loaded; until then, or when it fails, it shows the initials of `alt` (named after it, not spelled out) or a person icon, optionally after `delayMs`. Six sizes (24 to 64 px), circle or square, and a presence dot (`online`, `away`, `busy`, `offline`) drawn with one shape per status and labelled for assistive technology. AvatarGroup overlaps avatars and shows a "+N" count past `max` (or `total`), named "N more" (`countLabel` to translate). The headless parts are exported as `AvatarPrimitive` (Root, Image, Fallback, useImageLoadingStatus); the server renders the fallback and hydration never mismatches.
+
+## 0.15.0
+
+### Minor Changes
+
+- 9a468d6: Add Text, Heading and Link: server-safe typography on the type-scale tokens. Text takes a size, a weight and a tone that inherit until set, and truncates to one line or clamps to a number of lines. Heading keeps its level (`<h1>`…`<h6>`) apart from its visual size. Link is underlined by default, renders a router link with `asChild`, and with `external` opens a new tab, shows an arrow that never wraps alone and adds a hidden "(opens in a new tab)" to its accessible name.
+
+## 0.14.0
+
+### Minor Changes
+
+- d50d7d2: Add Breadcrumb and Pagination, server-safe and link-agnostic through `asChild`. Breadcrumb is a `nav` landmark with an ordered trail, the current page marked `aria-current="page"`, decorative separators (a chevron or your own) and an ellipsis for collapsed steps. Pagination is a `nav` landmark with previous and next links that keep a visible label, page links with `current` and `disabled` states, ellipses and three sizes; `getPaginationRange` computes a page window of stable length with boundary and sibling pages.
+
+### Patch Changes
+
+- 2d5b7db: Publish the bundle size of every component import, JS entry point and CSS file in the README, and on each component's page
+
+## 0.13.0
+
+### Minor Changes
+
+- 941556c: Public contracts can be deprecated (ADR-020): components take `status: 'deprecated'` and a `deprecated` field, parts, props, data attributes and tokens take a `deprecated` field, and a renamed token keeps overrides of its old name working through a generated alias. `TokenDefinition` gains `deprecated`, `@getnothing/ui/tokens` exports the `Deprecation` type, and `registry/contract.json` records the public contract so CI refuses a breaking change without a `**Breaking:**` changeset
+
+## 0.12.2
+
+### Patch Changes
+
+- 0e7f199: Card's stories fit a 320 px viewport at 200 % and 400 % zoom.
+
+## 0.12.1
+
+### Patch Changes
+
+- cb3b294: Stories fit a 320 px viewport, assert Dialog's full-screen layout under 40rem, and tag the stories that fail at zoom levels for known bugs (UIL-136 to UIL-139).
+
+## 0.12.0
+
+### Minor Changes
+
+- 00a5c1a: Add Card: a surface for the content and actions about one subject, with server-safe parts (Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter) that all take `asChild`, three variants (outline, elevated, filled) and three sizes. `CardLink` makes the whole card clickable with one stretched link: no interactive element nested in a link, a short accessible name, the focus ring drawn around the card and other actions kept as their own targets.
+
+## 0.11.4
+
+### Patch Changes
+
+- dadd26e: The site, registry, `llms.txt` and Storybook links move to `https://ui.getnothing.dev/`; the `homepage` and the `nothing-ui` skill follow.
+
+## 0.11.3
+
+### Patch Changes
+
+- a3640ae: Fix the documented examples that did not compile (missing icon and `useState` imports, undeclared state, an undefined `Toolbar`) and type-check every example in `check-types` and the registry build
+
 ## 0.11.2
 
 ### Patch Changes

@@ -1,5 +1,5 @@
 // Renders llms.txt (llmstxt.org index) and llms-full.txt (everything an agent needs, token-lean, no source code).
-import type { ComponentMeta, RegistryIndex } from '../types.ts';
+import type { ComponentMeta, Deprecation, RegistryIndex } from '../types.ts';
 
 type PartMeta = ComponentMeta['parts'][number];
 
@@ -51,7 +51,8 @@ export function renderLlmsTxt({ index, packageName }: LlmsInput): string {
     '## Components',
     '',
     ...index.components.map(
-      (component) => `- [${component.name}](${base}r/${component.slug}.json): ${component.description}`,
+      (component) =>
+        `- [${component.name}](${base}r/${component.slug}.json): ${component.deprecated ? `**Deprecated**${component.deprecated.replacement ? `, use \`${component.deprecated.replacement}\`` : ''}. ` : ''}${component.description}`,
     ),
     '',
     '## Docs',
@@ -72,24 +73,43 @@ export function renderLlmsTxt({ index, packageName }: LlmsInput): string {
 }
 
 function renderPart(part: PartMeta): string[] {
-  const lines = [`#### ${part.name} (\`${part.element}\`)`, '', part.description, ''];
+  const lines = [
+    `#### ${part.name} (\`${part.element}\`)`,
+    '',
+    part.description,
+    '',
+    ...deprecationNote(part.deprecated),
+  ];
   if (part.props.length > 0) {
     lines.push('| Prop | Type | Default | Description |', '| --- | --- | --- | --- |');
     for (const prop of part.props) {
       const name = prop.required ? `${prop.name} (required)` : prop.name;
+      const description = prop.deprecated
+        ? `**Deprecated**${prop.deprecated.replacement ? `, use \`${prop.deprecated.replacement}\`` : ''}. ${prop.description}`
+        : prop.description;
       lines.push(
-        `| \`${name}\` | \`${cell(prop.type)}\` | ${prop.default ? `\`${cell(prop.default)}\`` : ''} | ${cell(prop.description)} |`,
+        `| \`${name}\` | \`${cell(prop.type)}\` | ${prop.default ? `\`${cell(prop.default)}\`` : ''} | ${cell(description)} |`,
       );
     }
     lines.push('');
   }
   if (part.dataAttributes && part.dataAttributes.length > 0) {
     lines.push(
-      `Data attributes: ${part.dataAttributes.map((attr) => `\`${attr.name}\` (${attr.values})`).join(', ')}.`,
+      `Data attributes: ${part.dataAttributes.map((attr) => `\`${attr.name}\` (${attr.values}${attr.deprecated ? ', deprecated' : ''})`).join(', ')}.`,
       '',
     );
   }
   return lines;
+}
+
+/** One line telling agents to stop generating a deprecated name, or nothing. */
+function deprecationNote(deprecation: Deprecation | undefined): string[] {
+  if (!deprecation) return [];
+  const instead = deprecation.replacement ? ` Use \`${deprecation.replacement}\` instead.` : '';
+  return [
+    `**Deprecated** since ${deprecation.since}, removed in ${deprecation.removeIn}: ${deprecation.reason}${instead}`,
+    '',
+  ];
 }
 
 function renderComponent(meta: ComponentMeta): string[] {
@@ -100,6 +120,7 @@ function renderComponent(meta: ComponentMeta): string[] {
     '',
     meta.description,
     '',
+    ...deprecationNote(meta.deprecated),
     `Import: \`import { ${meta.parts.map((part) => part.name).join(', ')} } from '@getnothing/ui'\`. Source install: \`nothing add ${meta.slug}\` (CLI coming soon).`,
     '',
   ];

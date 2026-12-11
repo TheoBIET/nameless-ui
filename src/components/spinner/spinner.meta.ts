@@ -5,7 +5,7 @@ export const meta: ComponentMeta = {
   slug: 'spinner',
   category: 'feedback',
   status: 'stable',
-  since: '0.12.0',
+  since: '0.14.0',
   description:
     'A small rotating ring for a short wait of unknown length, with a label for assistive technology. Takes the current text colour. Three sizes.',
   whenToUse: [

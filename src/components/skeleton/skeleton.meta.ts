@@ -5,7 +5,7 @@ export const meta: ComponentMeta = {
   slug: 'skeleton',
   category: 'feedback',
   status: 'stable',
-  since: '0.12.0',
+  since: '0.14.0',
   description:
     'A placeholder shaped like content that is still loading: a block, a line of text or a circle, or the exact box of the content it wraps. Hidden from assistive technology.',
   whenToUse: [

@@ -87,7 +87,11 @@ export const meta: ComponentMeta = {
     },
     {
       title: 'Select all',
-      code: `const all = selected.length === items.length;
+      code: `import { useState } from 'react';
+
+const items = ['mail', 'calendar', 'files'];
+const [selected, setSelected] = useState<string[]>([]);
+const all = selected.length === items.length;
 const some = selected.length > 0 && !all;
 <Checkbox
   aria-label="Select all"

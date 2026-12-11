@@ -5,7 +5,7 @@ export const meta: ComponentMeta = {
   slug: 'progress',
   category: 'feedback',
   status: 'stable',
-  since: '0.12.0',
+  since: '0.14.0',
   description:
     'A linear progress bar for a task under way: determinate when the amount done is known, indeterminate when it is not. Three sizes, six tones.',
   whenToUse: [

@@ -23,7 +23,7 @@ RovingFocusGroup, Popper) rather than from scratch.
 
 The authoritative list is generated from the code: fetch `llms.txt` (index) or `llms-full.txt` (props, keyboard,
 examples, theming in one file), or `r/<slug>.json` for one component.
-Base URL: https://getnothing.github.io/ui/
+Base URL: https://ui.getnothing.dev/
 
 ## Install
 
@@ -80,6 +80,6 @@ Not built yet; do not rely on them, use the registry JSON and `llms-full.txt` in
 
 ## References
 
-- Full reference for agents: https://getnothing.github.io/ui/llms-full.txt
-- Registry index: https://getnothing.github.io/ui/r/index.json
-- Live examples: https://getnothing.github.io/ui/storybook/
+- Full reference for agents: https://ui.getnothing.dev/llms-full.txt
+- Registry index: https://ui.getnothing.dev/r/index.json
+- Live examples: https://ui.getnothing.dev/storybook/
