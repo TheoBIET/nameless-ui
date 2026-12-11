@@ -1,6 +1,7 @@
 {
   "$comment": "Maximum min+gzip bytes per entry point, measured by scripts/size.ts and enforced by scripts/size.test.ts. Raise a number only on purpose, in the pull request that needs it.",
   "components": {
+    "avatar": 2500,
     "badge": 900,
     "breadcrumb": 1500,
     "button": 1200,
@@ -21,7 +22,7 @@
     "tooltip": 14900
   },
   "entries": {
-    "@getnothing/ui": 24900,
+    "@getnothing/ui": 28000,
     "@getnothing/ui/primitives": 22000,
     "@getnothing/ui/tokens": 3800
   },

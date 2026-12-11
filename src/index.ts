@@ -37,6 +37,14 @@ export type {
 } from './components/heading/index.ts';
 export { Link } from './components/link/index.ts';
 export type { LinkProps, LinkTone, LinkUnderline } from './components/link/index.ts';
+export { Avatar, AvatarGroup } from './components/avatar/index.ts';
+export type {
+  AvatarGroupProps,
+  AvatarProps,
+  AvatarShape,
+  AvatarSize,
+  AvatarStatus,
+} from './components/avatar/index.ts';
 export { Separator } from './components/separator/index.ts';
 export type { SeparatorOrientation, SeparatorProps } from './components/separator/index.ts';
 export { Field, FieldDescription, FieldError, FieldLabel, Label } from './components/field/index.ts';

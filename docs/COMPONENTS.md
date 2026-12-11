@@ -16,7 +16,7 @@ Status: `planned` · `in progress` · `released (version)`.
 | Text           | Slot                       | 5     | released (0.14.0) |
 | Heading        | Slot                       | 5     | released (0.14.0) |
 | Link           | Slot, VisuallyHidden       | 5     | released (0.14.0) |
-| Avatar         | Primitive                  | 5     | planned           |
+| Avatar         | Avatar                     | 5     | released (0.14.0) |
 | Spinner        | —                          | 5     | planned           |
 | Skeleton       | —                          | 5     | planned           |
 | Kbd            | —                          | 5     | planned           |
