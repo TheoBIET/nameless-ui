@@ -1,6 +1,7 @@
 import type { ComponentProps, CSSProperties, ReactNode } from 'react';
 
 import { cx } from '../../utils/cx.ts';
+import { warnOnce } from '../../utils/dev-warning.ts';
 
 // Every part is server-safe: no hooks, no state, no effects, no event handlers, no `'use client'`.
 
@@ -68,6 +69,10 @@ function clamp(value: number, min: number, max: number) {
   return Math.min(Math.max(value, min), max);
 }
 
+function hasText(value: string | undefined) {
+  return typeof value === 'string' && value.trim() !== '';
+}
+
 function segmentValue(segment: MeterSegment) {
   return Math.max(finite(segment.value, 0), 0);
 }
@@ -126,6 +131,14 @@ export function Meter({
   const percent = ((value - min) / (max - min)) * 100;
   const state = getMeterState(value, { low, high, optimum });
   const valueText = getValueLabel(value, { min, max, percent, state });
+
+  if (!hasText(label) && !hasText(ariaLabel) && !hasText(ariaLabelledBy)) {
+    warnOnce(
+      'Meter.accessibleName',
+      'Meter has no accessible name: pass `label`, or `aria-label` / `aria-labelledby` when the name is shown ' +
+        'elsewhere. Screen readers otherwise say only "meter" and the value. https://www.w3.org/WAI/ARIA/apg/patterns/meter/',
+    );
+  }
 
   const showHeader = label !== undefined || showValue || state !== 'optimum';
 

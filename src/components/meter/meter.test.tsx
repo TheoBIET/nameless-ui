@@ -5,8 +5,9 @@ import { fileURLToPath } from 'node:url';
 import { render, screen } from '@testing-library/react';
 import { createRef } from 'react';
 import { renderToString } from 'react-dom/server';
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 
+import { resetDevWarnings } from '../../utils/dev-warning.ts';
 import { getMeterState, Meter, MeterLegend } from './meter.tsx';
 import type { MeterSegment } from './meter.tsx';
 
@@ -380,5 +381,45 @@ describe('meter.css', () => {
 
   it('has a forced-colors style', () => {
     expect(css).toContain('@media (forced-colors: active)');
+  });
+});
+
+describe('Meter without an accessible name', () => {
+  afterEach(() => {
+    resetDevWarnings();
+    vi.unstubAllEnvs();
+    vi.restoreAllMocks();
+  });
+
+  it('warns once in development when it has no label, aria-label or aria-labelledby', () => {
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    render(
+      <>
+        <Meter value={40} />
+        <Meter value={60} label="  " />
+      </>,
+    );
+    expect(warn).toHaveBeenCalledTimes(1);
+    expect(warn.mock.calls[0]?.[0]).toMatch(/^\[@getnothing\/ui\] Meter has no accessible name: pass `label`/);
+  });
+
+  it('stays silent when it is named, by label, aria-label or aria-labelledby', () => {
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    render(
+      <>
+        <Meter value={40} label="Storage" />
+        <Meter value={40} aria-label="Storage" />
+        <span id="quota">Quota</span>
+        <Meter value={40} aria-labelledby="quota" />
+      </>,
+    );
+    expect(warn).not.toHaveBeenCalled();
+  });
+
+  it('stays silent in production', () => {
+    vi.stubEnv('NODE_ENV', 'production');
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    render(<Meter value={40} />);
+    expect(warn).not.toHaveBeenCalled();
   });
 });
