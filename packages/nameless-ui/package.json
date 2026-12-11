@@ -1,0 +1,65 @@
+{
+  "name": "@theobiet/nameless-ui",
+  "version": "0.0.0",
+  "description": "Accessible, themeable React components and headless primitives, styled with plain CSS custom properties",
+  "keywords": [
+    "accessibility",
+    "components",
+    "css-variables",
+    "design-system",
+    "headless",
+    "primitives",
+    "react"
+  ],
+  "homepage": "https://theobiet.github.io/nameless-ui/",
+  "license": "MIT",
+  "author": "Théo BIET",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/TheoBIET/nameless-ui.git",
+    "directory": "packages/nameless-ui"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    "THIRD_PARTY_NOTICES.md"
+  ],
+  "type": "module",
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "rm -rf dist && tsc -p tsconfig.build.json && node scripts/copy-assets.ts",
+    "check-types": "tsc -p tsconfig.json",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "devDependencies": {
+    "@nameless-ui/typescript": "workspace:*",
+    "@testing-library/jest-dom": "^8.0.0",
+    "@testing-library/react": "^16.3.3",
+    "@testing-library/user-event": "^14.6.15",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "jsdom": "^31.1.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "vitest": "^5.1.2"
+  },
+  "peerDependencies": {
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  }
+}

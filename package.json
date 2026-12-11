@@ -1,0 +1,37 @@
+{
+  "name": "nameless-ui-monorepo",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Nameless UI — an open-source, AI-first, primitive-first React design system",
+  "license": "MIT",
+  "author": "Théo BIET",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/TheoBIET/nameless-ui.git"
+  },
+  "type": "module",
+  "scripts": {
+    "build": "turbo run build",
+    "check-types": "turbo run check-types",
+    "lint": "oxlint",
+    "test": "turbo run test",
+    "format": "oxfmt",
+    "format:check": "oxfmt --check",
+    "check": "pnpm format:check && pnpm lint && pnpm check-types && pnpm test && pnpm build",
+    "changeset": "changeset",
+    "prepare": "husky"
+  },
+  "devDependencies": {
+    "@changesets/cli": "^3.1.0",
+    "husky": "^9.1.7",
+    "oxfmt": "0.82.0",
+    "oxlint": "1.97.0",
+    "oxlint-tsgolint": "^7.0.2009",
+    "turbo": "^2.11.14",
+    "typescript": "^7.0.2"
+  },
+  "engines": {
+    "node": ">=26.13.0"
+  },
+  "packageManager": "pnpm@12.16.1"
+}
