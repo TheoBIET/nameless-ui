@@ -76,6 +76,53 @@ describe('scanBlocks', () => {
     ]);
   });
 
+  it('finds a fence inside a list item indented by 4 spaces', () => {
+    const text = '- Install it:\n    ```sh\n    npm install nothing\n    ```\n- Done\n';
+    expect(scanBlocks(text, 0, false).blocks).toEqual([
+      { kind: 'list-item', raw: '- Install it:' },
+      { kind: 'code', raw: '    ```sh\n    npm install nothing\n    ```', lines: 1, language: 'sh' },
+    ]);
+  });
+
+  it('finds a fence inside a list item indented by a tab', () => {
+    const text = '- Install it:\n\t```sh\n\tnpm install nothing\n\t```\n- Done\n';
+    expect(scanBlocks(text, 0, false).blocks).toEqual([
+      { kind: 'list-item', raw: '- Install it:' },
+      { kind: 'code', raw: '\t```sh\n\tnpm install nothing\n\t```', lines: 1, language: 'sh' },
+    ]);
+  });
+
+  it('finds a fence in a nested list item, after a blank line and across scans', () => {
+    const text =
+      '1. Setup\n   - Install it:\n\n       ```sh\n       npm install nothing\n\n       npm test\n       ```\n';
+    expect(kinds(text)).toEqual([
+      ['list-item', '1. Setup'],
+      ['list-item', '   - Install it:'],
+      ['code', '       ```sh\n       npm install nothing\n\n       npm test\n       ```'],
+    ]);
+    // Streamed line by line: each scan resumes from the previous `consumed`, with no list context to carry.
+    const raws: string[] = [];
+    let consumed = 0;
+    for (let end = 1; end <= text.length; end += 1) {
+      const result = scanBlocks(text.slice(0, end), consumed, false);
+      raws.push(...result.blocks.map((block) => block.raw));
+      consumed = result.consumed;
+    }
+    expect(raws).toEqual(kinds(text).map(([, raw]) => raw));
+  });
+
+  it('closes an indented fence only on a fence indented like it, and goes on after it', () => {
+    // Inside a top-level code block, an indented fence is code: it does not close the block.
+    expect(kinds('```md\n- a\n    ```\n    b\n    ```\n```\n')).toEqual([
+      ['code', '```md\n- a\n    ```\n    b\n    ```\n```'],
+    ]);
+    expect(kinds('- a\n    ```\n    b\n    ```\nAfter the list\n\n')).toEqual([
+      ['list-item', '- a'],
+      ['code', '    ```\n    b\n    ```'],
+      ['paragraph', 'After the list'],
+    ]);
+  });
+
   it('reports an unclosed code block when the text is final', () => {
     expect(scanBlocks('```\na\nb', 0, true).blocks).toEqual([
       { kind: 'code', raw: '```\na\nb', lines: 2, language: undefined },

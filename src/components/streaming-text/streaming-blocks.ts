@@ -21,7 +21,9 @@ export interface ScanResult {
 }
 
 const BLANK = /^\s*$/;
-const FENCE = /^ {0,3}(`{3,}|~{3,})(.*)$/;
+// A fence at any indentation, by spaces or tabs: in a list item, often nested in LLM output, it sits 4 or more columns
+// in. Outside a list, a fence indented that far is an indented code block holding a fence, still code to a listener.
+const FENCE = /^[ \t]*(`{3,}|~{3,})(.*)$/;
 const HEADING = /^ {0,3}#{1,6}(?:\s|$)/;
 const THEMATIC_BREAK = /^ {0,3}([-*_])(?:[ \t]*\1){2,}[ \t]*$/;
 const LIST_ITEM = /^\s*(?:[-*+]|\d{1,9}[.)])(?:\s|$)/;
@@ -31,6 +33,8 @@ interface Open {
   start: number;
   end: number;
   fence?: string;
+  /** Code blocks only: the opening fence's indentation, in columns. */
+  indent?: number;
   language?: string | undefined;
 }
 
@@ -48,7 +52,7 @@ export function scanBlocks(text: string, from: number, final: boolean): ScanResu
     const raw = text.slice(block.start, end).replace(/\r?\n$/, '');
     if (block.kind === 'code') {
       const lines = raw.split(/\r?\n/);
-      const closed = lines.length > 1 && isClosingFence(lines.at(-1) ?? '', block.fence ?? '');
+      const closed = lines.length > 1 && isClosingFence(lines.at(-1) ?? '', block.fence ?? '', block.indent ?? 0);
       blocks.push({ kind: 'code', raw, lines: lines.length - (closed ? 2 : 1), language: block.language });
     } else {
       blocks.push({ kind: block.kind, raw });
@@ -64,7 +68,7 @@ export function scanBlocks(text: string, from: number, final: boolean): ScanResu
 
     if (open?.kind === 'code') {
       open.end = lineEnd;
-      if (isClosingFence(line, open.fence ?? '')) {
+      if (isClosingFence(line, open.fence ?? '', open.indent ?? 0)) {
         close(open, lineEnd);
         open = null;
         consumed = lineEnd;
@@ -81,6 +85,7 @@ export function scanBlocks(text: string, from: number, final: boolean): ScanResu
         start: lineStart,
         end: lineEnd,
         fence,
+        indent: indentWidth(line),
         language: info.trim().split(/\s+/)[0] || undefined,
       };
       consumed = lineStart;
@@ -110,10 +115,30 @@ export function scanBlocks(text: string, from: number, final: boolean): ScanResu
   return { blocks, consumed };
 }
 
-function isClosingFence(line: string, fence: string): boolean {
-  const match = /^ {0,3}(`{3,}|~{3,})[ \t]*$/.exec(line);
+/**
+ * A closing fence: the same character, at least as long, and at most 3 columns deeper than the opening fence (as
+ * CommonMark measures from the fence's container). A more indented fence is a line of code, as in a Markdown sample.
+ */
+function isClosingFence(line: string, fence: string, indent: number): boolean {
+  const match = /^[ \t]*(`{3,}|~{3,})[ \t]*$/.exec(line);
   const closing = match?.[1];
-  return closing !== undefined && closing[0] === fence[0] && closing.length >= fence.length;
+  return (
+    closing !== undefined &&
+    closing[0] === fence[0] &&
+    closing.length >= fence.length &&
+    indentWidth(line) <= indent + 3
+  );
+}
+
+/** The width of a line's leading spaces and tabs, in columns, with a tab stop every 4 columns. */
+function indentWidth(line: string): number {
+  let columns = 0;
+  for (const char of line) {
+    if (char === ' ') columns += 1;
+    else if (char === '\t') columns += 4 - (columns % 4);
+    else break;
+  }
+  return columns;
 }
 
 /** A backtick fence's info string may not contain a backtick (CommonMark): "```js`" is inline code, not a fence. */

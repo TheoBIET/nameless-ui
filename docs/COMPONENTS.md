@@ -106,7 +106,7 @@ Category `ai`: `meta.status: 'experimental'`, listed apart in `llms.txt` and the
 
 | Component     | Primitives | Phase | Status                          |
 | ------------- | ---------- | ----- | ------------------------------- |
-| StreamingText | —          | 5     | released (0.20.0), experimental |
+| StreamingText | —          | 5     | released (0.22.0), experimental |
 
 Conversation and ChatMessage · ThinkingIndicator · Reasoning · ToolCall · ToolApproval · Citation and
 SourceList · ContextMeter · PromptInput — Phase 5, planned, `meta.status: 'experimental'`. Scope, announcement policy

@@ -129,6 +129,15 @@ describe('StreamingText', () => {
       );
     });
 
+    it('never reads out a code block indented in a nested list, by spaces or a tab', () => {
+      for (const indent of ['    ', '\t']) {
+        const text = `1. Setup\n   - Install it:\n\n${indent}\`\`\`sh\n${indent}npm install nothing\n${indent}\`\`\`\n2. Done\n`;
+        const { said, unmount } = stream([...text]);
+        expect(said()).toEqual(['1. Setup', 'Install it:', 'Code block, 1 line', '2. Done']);
+        unmount();
+      }
+    });
+
     it('says code blocks with getCodeBlockLabel', () => {
       const { said } = stream(['```\nx\n```\n'], {
         getCodeBlockLabel: (lines, language) => `Bloc de code ${language ?? '?'}, ${lines} ligne`,

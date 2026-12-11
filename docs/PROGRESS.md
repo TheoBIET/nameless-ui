@@ -8,7 +8,7 @@ pick up the thread.
 - StreamingText (0.22.0, experimental), first component of the new `ai` category (UIL-166, scope in
   research/ai-interface-components.md): `text` grows, `streaming` sets `aria-busy` and an `aria-hidden` caret; never a
   live region. Plain paragraphs (`pre-wrap`, stable nodes) or `render(text, { streaming })` for an injected Markdown
-  renderer. `onBlock` reports each completed paragraph, heading, list item or closed code fence once, in plain text
+  renderer. `onBlock` reports each completed paragraph, heading, list item or closed code fence (at any indentation, as in nested lists) once, in plain text
   (code as "Code block, N lines", `getCodeBlockLabel` to translate), only while streaming and at its end, never for
   history; a text that does not continue the previous one starts over. Caret: `overflow-anchor: none`, no blink under
   reduced motion, `CanvasText` in forced colors. `ai` joins `ComponentCategory`, the metadata check (which keeps `ai`

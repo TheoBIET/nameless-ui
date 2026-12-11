@@ -22,7 +22,11 @@ const PAGE_WORDS = {
   en: {
     group: 'Components',
     aiGroup: 'AI components',
-    usage: 'Usage', examples: 'Examples', accessibility: 'Accessibility', size: 'Size' },
+    usage: 'Usage',
+    examples: 'Examples',
+    accessibility: 'Accessibility',
+    size: 'Size',
+  },
   fr: {
     group: 'Composants',
     aiGroup: 'Composants IA',
@@ -34,7 +38,11 @@ const PAGE_WORDS = {
   es: {
     group: 'Componentes',
     aiGroup: 'Componentes de IA',
-    usage: 'Uso', examples: 'Ejemplos', accessibility: 'Accesibilidad', size: 'Peso' },
+    usage: 'Uso',
+    examples: 'Ejemplos',
+    accessibility: 'Accesibilidad',
+    size: 'Peso',
+  },
 } satisfies Record<Locale, Record<string, string>>;
 
 /**
