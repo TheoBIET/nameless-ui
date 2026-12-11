@@ -122,7 +122,8 @@ export function Textarea({
   const sync = useCallbackRef(() => {
     const textarea = textareaRef.current;
     if (!textarea) return;
-    if (!controlled) setUncontrolledLength(textarea.value.length);
+    if (controlled) return;
+    setUncontrolledLength(textarea.value.length);
     if (measure) fitContent(textarea);
   });
 
@@ -142,6 +143,8 @@ export function Textarea({
   }, [sync]);
 
   // Script fallback of auto-resize: fit on mount, on every value change and when the width (so the wrapping) changes.
+  // A controlled textarea is measured here only, once React has committed the value: measuring in the change handler
+  // would size it to a change the parent may still reject or filter.
   useIsomorphicLayoutEffect(() => {
     const textarea = textareaRef.current;
     if (!measure || !textarea) return;

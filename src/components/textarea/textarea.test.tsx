@@ -2,7 +2,7 @@ import { act, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { createRef, useState } from 'react';
 import { renderToString } from 'react-dom/server';
-import { afterEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { Field, FieldDescription, FieldError, FieldLabel } from '../field/field.tsx';
 import { Textarea } from './textarea.tsx';
@@ -273,6 +273,54 @@ describe('Textarea', () => {
       expect(textarea.style.height).toBe('');
       scrollHeight.mockRestore();
       supports.mockRestore();
+    });
+
+    describe('script fallback with a controlled value', () => {
+      // jsdom has no layout: the content height is stubbed at 24px per line of the current value.
+      beforeEach(() => {
+        vi.spyOn(CSS, 'supports').mockReturnValue(false);
+        vi.spyOn(HTMLTextAreaElement.prototype, 'scrollHeight', 'get').mockImplementation(function (
+          this: HTMLTextAreaElement,
+        ) {
+          return this.value.split('\n').length * 24;
+        });
+      });
+      afterEach(() => {
+        vi.restoreAllMocks();
+      });
+
+      it('re-measures when the parent changes the value, e.g. clears it after sending', () => {
+        const { rerender } = render(<Textarea aria-label="Message" autoResize value="a" onChange={() => {}} />);
+        const textarea = screen.getByRole('textbox');
+        expect(textarea.style.height).toBe('24px');
+        rerender(<Textarea aria-label="Message" autoResize value={'a\nb\nc'} onChange={() => {}} />);
+        expect(textarea.style.height).toBe('72px');
+        rerender(<Textarea aria-label="Message" autoResize value="" onChange={() => {}} />);
+        expect(textarea.style.height).toBe('24px');
+      });
+
+      it('keeps the height of the committed value when the parent rejects a change', async () => {
+        const user = userEvent.setup();
+        function SingleLine() {
+          const [value, setValue] = useState('a');
+          return (
+            <Textarea
+              aria-label="Title"
+              autoResize
+              value={value}
+              onChange={(event) => setValue(event.target.value.replace(/\n/g, ''))}
+            />
+          );
+        }
+        render(<SingleLine />);
+        const textarea = screen.getByRole('textbox');
+        await user.type(textarea, '{Enter}');
+        expect(textarea).toHaveValue('a');
+        expect(textarea.style.height).toBe('24px');
+        await user.type(textarea, 'b');
+        expect(textarea).toHaveValue('ab');
+        expect(textarea.style.height).toBe('24px');
+      });
     });
 
     it('leaves the sizing to CSS where field-sizing is supported', () => {
