@@ -3,6 +3,7 @@
 import { useEffect, useId, useRef, useState, type ChangeEvent, type ComponentProps, type CSSProperties } from 'react';
 
 import { VisuallyHidden } from '../../primitives/visually-hidden/visually-hidden.tsx';
+import { announce } from '../../utils/announce.ts';
 import { useComposedRefs } from '../../utils/compose-refs.ts';
 import { cx } from '../../utils/cx.ts';
 import { useCallbackRef } from '../../utils/use-callback-ref.ts';
@@ -113,7 +114,6 @@ export function Textarea({
   const controlled = value !== undefined;
   const [uncontrolledLength, setUncontrolledLength] = useState(() => lengthOf(defaultValue));
   const length = controlled ? lengthOf(value) : uncontrolledLength;
-  const [announcement, setAnnouncement] = useState('');
   const announceTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
 
   // Only the script fallback needs to know: with `field-sizing`, CSS does everything.
@@ -176,11 +176,14 @@ export function Textarea({
     onChange?.(event);
     sync();
     if (!showCount || maxLength === undefined) return;
-    // Announce what is left once typing pauses, never on every keystroke.
+    // Announce what is left once typing pauses, never on every keystroke. The id replaces a count not spoken yet.
     const textarea = event.currentTarget;
     clearTimeout(announceTimer.current);
     announceTimer.current = setTimeout(() => {
-      setAnnouncement(formatCount(textarea.value.length, maxLength));
+      announce(formatCount(textarea.value.length, maxLength), {
+        id: `nt-textarea-count-${countId}`,
+        document: textarea.ownerDocument,
+      });
     }, ANNOUNCE_DELAY);
   };
 
@@ -221,11 +224,6 @@ export function Textarea({
         <p className="nt-textarea-count" data-state={countState}>
           <span aria-hidden="true">{maxLength === undefined ? length : `${length}/${maxLength}`}</span>
           <VisuallyHidden id={countId}>{formatCount(length, maxLength)}</VisuallyHidden>
-          {maxLength !== undefined && (
-            <VisuallyHidden aria-live="polite" aria-atomic="true">
-              {announcement}
-            </VisuallyHidden>
-          )}
         </p>
       )}
     </div>
