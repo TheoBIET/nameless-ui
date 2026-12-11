@@ -1,0 +1,120 @@
+@layer nothing.components {
+  .nt-popover-content {
+    /* Component tokens: override on any ancestor, a class, or inline style. */
+    --nt-popover-bg: var(--nt-surface-raised);
+    --nt-popover-fg: var(--nt-text);
+    --nt-popover-border-color: var(--nt-border);
+    --nt-popover-border-width: var(--nt-border-width);
+    --nt-popover-radius: var(--nt-radius-surface);
+    --nt-popover-shadow: var(--nt-shadow-popover);
+    --nt-popover-padding: var(--nt-space-4);
+    --nt-popover-width: auto;
+    --nt-popover-max-width: 24rem;
+    --nt-popover-z-index: var(--nt-z-popover);
+    --nt-popover-enter-duration: var(--nt-duration-normal);
+    --nt-popover-exit-duration: var(--nt-duration-fast);
+    --nt-popover-slide: 6px;
+
+    /* Direction of the enter slide, set per side below: from the anchor outwards. */
+    --nt-popover-slide-x: 0px;
+    --nt-popover-slide-y: 0px;
+
+    z-index: var(--nt-popover-z-index);
+    box-sizing: border-box;
+    width: var(--nt-popover-width);
+    /* Never larger than the room the popper measured between the anchor and the viewport. */
+    max-width: min(var(--nt-popover-max-width), var(--nt-popper-available-width, 100vw));
+    max-height: var(--nt-popper-available-height, 100vh);
+    overflow: auto;
+    overscroll-behavior: contain;
+    padding: var(--nt-popover-padding);
+    border: var(--nt-popover-border-width) solid var(--nt-popover-border-color);
+    border-radius: var(--nt-popover-radius);
+    background-color: var(--nt-popover-bg);
+    color: var(--nt-popover-fg);
+    box-shadow: var(--nt-popover-shadow);
+    font-size: var(--nt-text-md);
+    line-height: var(--nt-leading-normal);
+    transform-origin: var(--nt-popper-transform-origin);
+  }
+
+  /* The arrow sits outside the box: scrolling would clip it. */
+  .nt-popover-content:has(.nt-popover-arrow) {
+    overflow: visible;
+  }
+
+  .nt-popover-content:focus-visible {
+    outline: var(--nt-focus-ring);
+    outline-offset: var(--nt-focus-ring-offset);
+  }
+
+  .nt-popover-content[data-side='top'] {
+    --nt-popover-slide-y: var(--nt-popover-slide);
+  }
+
+  .nt-popover-content[data-side='bottom'] {
+    --nt-popover-slide-y: calc(var(--nt-popover-slide) * -1);
+  }
+
+  .nt-popover-content[data-side='left'] {
+    --nt-popover-slide-x: var(--nt-popover-slide);
+  }
+
+  .nt-popover-content[data-side='right'] {
+    --nt-popover-slide-x: calc(var(--nt-popover-slide) * -1);
+  }
+
+  /* Durations come from motion tokens: reduced motion removes both animations (and the exit wait). */
+  .nt-popover-content[data-state='open'] {
+    animation: nt-popover-in var(--nt-popover-enter-duration) var(--nt-ease-out);
+  }
+
+  .nt-popover-content[data-state='closed'] {
+    animation: nt-popover-out var(--nt-popover-exit-duration) var(--nt-ease-in) forwards;
+  }
+
+  /* Pulled over the panel border so the fill hides the border under the arrow base. */
+  .nt-popover-arrow {
+    overflow: visible;
+    transform: translateY(calc(var(--nt-popover-border-width) * -1));
+  }
+
+  .nt-popover-arrow-fill {
+    fill: var(--nt-popover-bg);
+  }
+
+  .nt-popover-arrow-stroke {
+    fill: none;
+    stroke: var(--nt-popover-border-color);
+    stroke-width: var(--nt-popover-border-width);
+    vector-effect: non-scaling-stroke;
+  }
+
+  @media (forced-colors: active) {
+    .nt-popover-content {
+      border-color: CanvasText;
+    }
+
+    .nt-popover-arrow-fill {
+      fill: Canvas;
+    }
+
+    .nt-popover-arrow-stroke {
+      stroke: CanvasText;
+    }
+  }
+
+  @keyframes nt-popover-in {
+    from {
+      opacity: 0;
+      transform: translate(var(--nt-popover-slide-x), var(--nt-popover-slide-y)) scale(0.97);
+    }
+  }
+
+  @keyframes nt-popover-out {
+    to {
+      opacity: 0;
+      transform: scale(0.97);
+    }
+  }
+}
