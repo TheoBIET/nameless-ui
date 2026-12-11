@@ -19,6 +19,8 @@ export const translation: MetaTranslation = {
         size: 'Altura, relleno y tamaño de fuente.',
         loading:
           'Muestra un indicador de carga, conserva el ancho, el foco y el nombre accesible, ignora los clics y define `aria-busy`.',
+        loadingLabel:
+          'Se anuncia cuando `loading` se activa mientras el botón tiene el foco; al desactivarse se anuncia su nombre.',
         startIcon: 'Elemento decorativo antes de la etiqueta.',
         endIcon: 'Elemento decorativo después de la etiqueta.',
         fullWidth: 'Ocupa todo el ancho del contenedor.',
@@ -38,7 +40,11 @@ export const translation: MetaTranslation = {
   examples: [
     { title: 'Variantes' },
     { title: 'Destructivo' },
-    { title: 'Cargando' },
+    {
+      title: 'Cargando',
+      description:
+        'Quien usa un lector de pantalla oye `loadingLabel` al empezar la carga y el nombre del botón al terminar.',
+    },
     { title: 'Como enlace', description: 'La navegación conserva la semántica de enlace.' },
   ],
   accessibility: {
@@ -46,6 +52,7 @@ export const translation: MetaTranslation = {
     notes: [
       'Semántica nativa de `<button>`; `type="button"` por defecto para que nunca envíe un formulario por accidente.',
       'La carga conserva el foco y el nombre accesible y define `aria-busy`; los clics se ignoran.',
+      'Los lectores de pantalla no leen `aria-busy`: cuando `loading` se activa en el botón con el foco, el anunciador compartido dice `loadingLabel` (assertive) y, al terminar, el nombre del botón. Una carga de menos de un segundo solo anuncia el nombre.',
       'Los iconos pasados como `startIcon` / `endIcon` quedan ocultos a las tecnologías de asistencia.',
       'Tab se salta los botones deshabilitados, salvo que `focusableWhenDisabled` esté activado.',
       'Contorno `:focus-visible` visible a partir de los tokens del anillo de foco; compatible con el modo de colores forzados.',

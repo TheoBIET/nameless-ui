@@ -20,7 +20,13 @@ function sizeReport(root: string): SizeReport | null {
 /** The words of a component page's sidebar group and table of contents, per language. */
 const PAGE_WORDS = {
   en: { group: 'Components', usage: 'Usage', examples: 'Examples', accessibility: 'Accessibility', size: 'Size' },
-  fr: { group: 'Composants', usage: 'Utilisation', examples: 'Exemples', accessibility: 'Accessibilité', size: 'Poids' },
+  fr: {
+    group: 'Composants',
+    usage: 'Utilisation',
+    examples: 'Exemples',
+    accessibility: 'Accessibilité',
+    size: 'Poids',
+  },
   es: { group: 'Componentes', usage: 'Uso', examples: 'Ejemplos', accessibility: 'Accesibilidad', size: 'Peso' },
 } satisfies Record<Locale, Record<string, string>>;
 

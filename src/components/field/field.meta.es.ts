@@ -39,7 +39,7 @@ export const translation: MetaTranslation = {
     },
     FieldError: {
       description:
-        'Mensaje de error, renderizado solo mientras el campo no es válido, añadido a `aria-describedby` y anunciado mediante una región live no intrusiva (polite).',
+        'Mensaje de error, renderizado solo mientras el campo no es válido, añadido a `aria-describedby` y anunciado de forma no intrusiva (polite) por el anunciador live compartido.',
     },
     Label: {
       description: '`<label>` nativo independiente para controles fuera de un `Field`.',
@@ -59,7 +59,7 @@ export const translation: MetaTranslation = {
     notes: [
       'La etiqueta es un `<label for>` nativo: da nombre al control y amplía su área de clic.',
       '`aria-describedby` solo lista la descripción y el error que se renderizan de verdad.',
-      'Un error que aparece tras una interacción se anuncia una vez mediante `aria-live="polite"` (nunca `role="alert"`, que interrumpiría la escritura y se leería dos veces con la descripción); un error presente en el primer renderizado se lee junto con el control.',
+      'Un error que aparece tras una interacción, o cuyo texto cambia, se anuncia de forma no intrusiva por el anunciador live compartido (`announce()`), que un modal no oculta (nunca `role="alert"`, que interrumpiría la escritura); un error presente en el primer renderizado se lee junto con el control.',
       'El asterisco de obligatorio es decorativo (`content: "*" / ""`); el control lleva el estado nativo `required`.',
       'Un control renderizado con su propio `id` lo registra, así que la etiqueta sigue apuntando a él.',
     ],

@@ -8,7 +8,7 @@ export const translation: MetaTranslation = {
     'Placez-le dans un `Field` pour obtenir un libellé, un texte d’aide et un message d’erreur reliés pour les technologies d’assistance.',
   ],
   whenNotToUse: [
-    'Le texte sur plusieurs lignes : utilisez un `<textarea>` (Textarea est prévu).',
+    'Le texte sur plusieurs lignes : utilisez `Textarea`.',
     'Un choix dans une liste connue : utilisez Select, RadioGroup ou Checkbox.',
   ],
   parts: {

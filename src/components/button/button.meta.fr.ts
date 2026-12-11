@@ -19,6 +19,8 @@ export const translation: MetaTranslation = {
         size: 'Hauteur, marge intérieure et taille de police.',
         loading:
           'Affiche un indicateur de chargement, conserve la largeur, le focus et le nom accessible, ignore les clics, définit `aria-busy`.',
+        loadingLabel:
+          'Annoncé quand `loading` s’active pendant que le bouton a le focus ; son nom est annoncé quand il se désactive.',
         startIcon: 'Élément décoratif avant le libellé.',
         endIcon: 'Élément décoratif après le libellé.',
         fullWidth: 'Occupe toute la largeur du conteneur.',
@@ -38,7 +40,11 @@ export const translation: MetaTranslation = {
   examples: [
     { title: 'Variantes' },
     { title: 'Destructeur' },
-    { title: 'Chargement' },
+    {
+      title: 'Chargement',
+      description:
+        'Les utilisateurs de lecteur d’écran entendent `loadingLabel` au début du chargement, puis le nom du bouton à la fin.',
+    },
     { title: 'Comme lien', description: 'La navigation conserve la sémantique du lien.' },
   ],
   accessibility: {
@@ -46,6 +52,7 @@ export const translation: MetaTranslation = {
     notes: [
       'Sémantique native de `<button>` ; `type="button"` par défaut pour ne jamais envoyer un formulaire par accident.',
       'Le chargement conserve le focus et le nom accessible et définit `aria-busy` ; les clics sont ignorés.',
+      'Les lecteurs d’écran ne lisent pas `aria-busy` : quand `loading` s’active sur le bouton qui a le focus, l’annonceur partagé dit `loadingLabel` (assertive), puis le nom du bouton à la fin. Un chargement de moins d’une seconde n’annonce que le nom.',
       'Les icônes passées en `startIcon` / `endIcon` sont masquées aux technologies d’assistance.',
       'Tab ignore les boutons désactivés, sauf si `focusableWhenDisabled` est défini.',
       'Contour `:focus-visible` visible, issu des tokens d’anneau de focus ; mode couleurs forcées pris en charge.',

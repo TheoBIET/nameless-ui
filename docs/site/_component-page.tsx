@@ -342,11 +342,7 @@ export default function ComponentPage({
       ))}
 
       <h2 id="accessibility">{copy.accessibility}</h2>
-      {meta.accessibility.pattern && (
-        <p>
-          {copy.follows(<a href={meta.accessibility.pattern}>{copy.pattern}</a>)}
-        </p>
-      )}
+      {meta.accessibility.pattern && <p>{copy.follows(<a href={meta.accessibility.pattern}>{copy.pattern}</a>)}</p>}
       {meta.accessibility.keyboard.length > 0 && (
         <Table
           label={copy.keyboard}
@@ -374,7 +370,10 @@ export default function ComponentPage({
             head={copy.tokensHead}
             rows={meta.tokens.map((token) => ({
               key: token.name,
-              cells: [<code key="t">{token.name}</code>, `${deprecatedLabel(token.deprecated, copy)}${token.description}`],
+              cells: [
+                <code key="t">{token.name}</code>,
+                `${deprecatedLabel(token.deprecated, copy)}${token.description}`,
+              ],
             }))}
           />
         </>

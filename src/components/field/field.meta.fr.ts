@@ -39,7 +39,7 @@ export const translation: MetaTranslation = {
     },
     FieldError: {
       description:
-        'Message d’erreur, rendu seulement quand le champ est invalide, ajouté à `aria-describedby` et annoncé par une région live discrète (polite).',
+        'Message d’erreur, rendu seulement quand le champ est invalide, ajouté à `aria-describedby` et annoncé poliment (polite) par l’annonceur live partagé.',
     },
     Label: {
       description: '`<label>` natif autonome pour les contrôles placés hors d’un `Field`.',
@@ -59,7 +59,7 @@ export const translation: MetaTranslation = {
     notes: [
       'Le libellé est un `<label for>` natif : il nomme le contrôle et agrandit sa zone cliquable.',
       '`aria-describedby` ne liste que la description et l’erreur réellement rendues.',
-      'Une erreur qui apparaît après une interaction est annoncée une fois via `aria-live="polite"` (jamais `role="alert"`, qui interromprait la saisie et serait lu deux fois avec la description) ; une erreur présente au premier rendu est lue avec le contrôle.',
+      'Une erreur qui apparaît après une interaction, ou dont le texte change, est annoncée poliment par l’annonceur live partagé (`announce()`), qu’une modale ne masque pas (jamais `role="alert"`, qui interromprait la saisie) ; une erreur présente au premier rendu est lue avec le contrôle.',
       'L’astérisque d’obligation est décoratif (`content: "*" / ""`) ; le contrôle porte l’état natif `required`.',
       'Un contrôle rendu avec son propre `id` l’enregistre, si bien que le libellé continue de pointer vers lui.',
     ],

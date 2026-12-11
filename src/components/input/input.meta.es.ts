@@ -8,7 +8,7 @@ export const translation: MetaTranslation = {
     'Envuélvelo en un `Field` para tener una etiqueta, un texto de ayuda y un mensaje de error conectados para las tecnologías de asistencia.',
   ],
   whenNotToUse: [
-    'Texto de varias líneas: usa un `<textarea>` (Textarea está previsto).',
+    'Texto de varias líneas: usa `Textarea`.',
     'Elegir de una lista conocida: usa Select, RadioGroup o Checkbox.',
   ],
   parts: {
