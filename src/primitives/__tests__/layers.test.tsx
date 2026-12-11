@@ -1,4 +1,4 @@
-import { act, render, screen } from '@testing-library/react';
+import { act, fireEvent, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { useState } from 'react';
 import { describe, expect, it, vi } from 'vitest';
@@ -44,6 +44,41 @@ describe('FocusScope', () => {
     await user.keyboard('{Enter}');
     await tick();
     expect(trigger).toHaveFocus();
+  });
+
+  it('leaves focus alone on unmount when its trigger is gone and focus was put back elsewhere', async () => {
+    function Harness() {
+      const [state, setState] = useState<'closed' | 'open' | 'removed'>('closed');
+      return (
+        <>
+          {state !== 'removed' && (
+            <button type="button" onClick={() => setState('open')}>
+              open
+            </button>
+          )}
+          <button type="button">replacement</button>
+          {state === 'open' && (
+            <FocusScope trapped>
+              <button type="button" onClick={() => setState('removed')}>
+                remove
+              </button>
+            </FocusScope>
+          )}
+        </>
+      );
+    }
+    const user = userEvent.setup();
+    render(<Harness />);
+    await user.click(screen.getByRole('button', { name: 'open' }));
+    const replacement = screen.getByRole('button', { name: 'replacement' });
+    const bodyFocus = vi.spyOn(document.body, 'focus');
+    // The trigger and the scope go in one render; whoever removed the trigger focuses its replacement before the
+    // scope restores focus (Feed does it from a MutationObserver, a microtask after the commit).
+    fireEvent.click(screen.getByRole('button', { name: 'remove' }));
+    act(() => replacement.focus());
+    await tick();
+    expect(replacement).toHaveFocus();
+    expect(bodyFocus).not.toHaveBeenCalled();
   });
 });
 

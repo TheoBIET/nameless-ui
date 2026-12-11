@@ -126,7 +126,10 @@ export function FocusScope({
       setTimeout(() => {
         const event = createAutoFocusEvent();
         handleUnmountAutoFocus(event);
-        if (!event.defaultPrevented) focusElement(previouslyFocused?.isConnected ? previouslyFocused : document.body);
+        if (event.defaultPrevented) return;
+        if (previouslyFocused?.isConnected) focusElement(previouslyFocused);
+        // The element is gone. Whoever removed it may have focused its replacement (Feed does): leave that focus be.
+        else if (!document.activeElement || document.activeElement === document.body) focusElement(document.body);
       }, 0);
     };
   }, [container, scope, handleMountAutoFocus, handleUnmountAutoFocus]);
