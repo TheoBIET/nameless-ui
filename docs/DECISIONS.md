@@ -57,7 +57,7 @@ settled with the project owner in the founding session of 2026-12-11.
   exists in every published style**; incomplete icons stay in staging.
 - **Consequences:** licenses and copyright notices are kept in `THIRD_PARTY_NOTICES.md` and in the published package.
 
-## ADR-010 — Site: Next.js static export
+## ADR-010 — Site: Next.js static export (superseded by ADR-019)
 
 - **Decision:** the official site is a Next.js App Router app exported statically to GitHub Pages, built with the
   library and its own `site` theme.
@@ -134,3 +134,14 @@ settled with the project owner in the founding session of 2026-12-11.
   the organisation's own skills are published in [getnothing/skills](https://github.com/getnothing/skills).
 - **Consequences:** Changesets' version commits are written as `🔖 version packages` by the shared release workflow.
   Commit SHAs before 2026-12-11 changed; old clones must be re-cloned or hard-reset.
+
+## ADR-019 — Official site built with @getnothing/docs
+
+- **Context:** ADR-010 planned a Next.js static export for the site. Every getnothing project now needs a site in the
+  same layout on GitHub Pages, and a Next.js app per project would repeat the shell, search and theming many times.
+- **Decision:** the official site, like every getnothing Pages site, is built with
+  [@getnothing/docs](https://github.com/getnothing/docs): Markdown and MDX content plus generated pages (one per
+  component, from its `*.meta.ts` and stories), prerendered with Vite and React 19, styled with this library and its
+  `site` theme. The reasons for Vite over Next.js and Docusaurus are in the docs repository's `.github/DECISIONS.md`.
+- **Consequences:** Next/RSC compatibility is no longer proven by the site; it stays covered by the SSR tests of every
+  component. `docs/DESIGN.md` keeps describing the site; where it names `apps/site`, read the docs-generated site.

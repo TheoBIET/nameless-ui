@@ -5,6 +5,9 @@ pick up the thread.
 
 ## 2026-12-11
 
+- Every getnothing README rewritten from the [getnothing/readme](https://github.com/getnothing/readme) template.
+- [@getnothing/docs](https://github.com/getnothing/docs) 0.1.0: the generator for every getnothing Pages site, built
+  on this library (ADR-019 supersedes the Next.js site of ADR-010).
 - Dialog (0.11.0): modal by default, focus trap and restore, scroll lock, `aria-hidden` siblings, backdrop click and
   Escape (both preventable), nested dialogs, console error when untitled; sizes `sm`–`full`, full screen under 40rem.
 - Repository split (ADR-017) followed up: the shared release workflow no longer formats changelogs in its dependency-free
