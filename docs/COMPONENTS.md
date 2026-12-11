@@ -84,7 +84,7 @@ Status: `planned` · `in progress` · `released (version)`.
 | Meter     | —          | 5     | released (0.19.0), experimental |
 
 Table · DataTable · List · TreeView · Timeline · Carousel · EmptyState · Stat · Collapsible ·
-ScrollArea · AspectRatio · Feed (primitive) — all Phase 5, planned.
+ScrollArea · AspectRatio — all Phase 5, planned. The Feed primitive (APG feed) is released as `FeedPrimitive`.
 
 ## Feedback
 

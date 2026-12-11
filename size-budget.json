@@ -28,7 +28,7 @@
   },
   "entries": {
     "@getnothing/ui": 32200,
-    "@getnothing/ui/primitives": 22000,
+    "@getnothing/ui/primitives": 24000,
     "@getnothing/ui/tokens": 3800
   },
   "css": {

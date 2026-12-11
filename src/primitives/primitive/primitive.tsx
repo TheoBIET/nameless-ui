@@ -4,6 +4,7 @@ import { Slot } from '../slot/slot.tsx';
 
 const NODES = [
   'a',
+  'article',
   'button',
   'div',
   'form',
