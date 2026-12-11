@@ -1,0 +1,62 @@
+// Generates every derived file of the runtime package from its TypeScript sources:
+// tokens.css, tokens.json, themes/<name>.css|json, tailwind.css and the aggregated styles.css.
+// Run with --check to fail when a committed file is out of date (used in CI).
+import { readFile, readdir, writeFile } from 'node:fs/promises';
+import { dirname, join, relative } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+import { themes } from '../src/themes/index.ts';
+import {
+  HEADER,
+  LAYER_ORDER,
+  renderTailwindCss,
+  renderThemeCss,
+  renderTokensCss,
+  renderTokensJson,
+} from '../src/tokens/render.ts';
+
+const root = join(dirname(fileURLToPath(import.meta.url)), '..');
+const src = join(root, 'src');
+const check = process.argv.includes('--check');
+
+async function componentStylesheets(): Promise<string[]> {
+  const dir = join(src, 'components');
+  const entries = await readdir(dir, { recursive: true, withFileTypes: true }).catch(() => []);
+  return entries
+    .filter((entry) => entry.isFile() && entry.name.endsWith('.css'))
+    .map((entry) => relative(src, join(entry.parentPath, entry.name)))
+    .sort();
+}
+
+function renderStylesCss(components: string[]): string {
+  const imports = ['tokens/tokens.css', 'styles/base.css', ...components].map((path) => `@import './${path}';`);
+  return `${HEADER}\n${LAYER_ORDER}\n\n${imports.join('\n')}\n`;
+}
+
+const json = (value: unknown): string => `${JSON.stringify(value, null, 2)}\n`;
+
+const files = new Map<string, string>([
+  ['tokens/tokens.css', renderTokensCss()],
+  ['tokens/tokens.json', json(renderTokensJson())],
+  ['tailwind.css', renderTailwindCss()],
+  ['styles.css', renderStylesCss(await componentStylesheets())],
+]);
+for (const theme of themes) {
+  files.set(`themes/${theme.name}.css`, renderThemeCss(theme));
+  files.set(`themes/${theme.name}.json`, json(theme));
+}
+
+let stale = 0;
+for (const [path, content] of files) {
+  const target = join(src, path);
+  const current = await readFile(target, 'utf8').catch(() => '');
+  if (current === content) continue;
+  if (check) {
+    console.error(`generate: ${path} is out of date — run \`pnpm generate\``);
+    stale++;
+  } else {
+    await writeFile(target, content);
+    console.log(`generate: wrote ${path}`);
+  }
+}
+if (stale > 0) process.exit(1);
