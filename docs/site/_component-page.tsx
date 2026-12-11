@@ -1,6 +1,7 @@
 import { CodeBlock, PropsTable, StoryPreview, TableScroll } from '@getnothing/docs';
 import { Fragment, type ReactNode } from 'react';
 
+import type { ComponentSize, Size } from '../../scripts/size.ts';
 import type { ComponentMeta, Deprecation } from '../../src/meta/types.ts';
 
 import './_component-page.css';
@@ -12,6 +13,10 @@ export interface ComponentPageProps {
   stories?: Record<string, unknown>;
   /** `meta.examples[i].code`, highlighted at build time. */
   examples: string[];
+  /** This component's entry in dist/size.json, when the package was built before the docs. */
+  size?: ComponentSize | null;
+  /** How the sizes were measured (dist/size.json `method`). */
+  sizeMethod?: string | null;
 }
 
 const STORIES = ['Variants', 'Sizes', 'States', 'Composition'] as const;
@@ -100,8 +105,47 @@ function Table({ label, head, rows }: TableProps) {
   );
 }
 
+const kB = (bytes: number) => `${(bytes / 1000).toFixed(1)} kB`;
+
+function sizeCells(size: Size): ReactNode[] {
+  return [kB(size.min), <strong key="g">{kB(size.gzip)}</strong>, kB(size.brotli)];
+}
+
+function SizeSection({ size, method }: { size: ComponentSize; method: string | null }) {
+  const kept = size.modules.filter((module) => module !== 'utils');
+  return (
+    <>
+      <h2 id="size">Size</h2>
+      <p>
+        What <code>{size.import}</code> adds to a production bundle, <code>react</code> and <code>react-dom</code> left
+        out since they are peers. Tree-shaking keeps only:{' '}
+        {[...kept, ...size.packages].map((module, index) => (
+          <Fragment key={module}>
+            {index > 0 && ', '}
+            <code>{module}</code>
+          </Fragment>
+        ))}
+        .
+      </p>
+      <Table
+        label="Bundle size"
+        head={['Asset', 'Minified', 'Gzip', 'Brotli']}
+        rows={[
+          { key: 'js', cells: ['JavaScript', ...sizeCells(size.js)] },
+          ...(size.css ? [{ key: 'css', cells: ['Stylesheet, inside styles.css', ...sizeCells(size.css)] }] : []),
+        ]}
+      />
+      {method && (
+        <p>
+          <small>Measured on every build with {method}.</small>
+        </p>
+      )}
+    </>
+  );
+}
+
 /** One component's page, generated from its `*.meta.ts` and its stories. */
-export default function ComponentPage({ meta: { meta }, stories, examples }: ComponentPageProps) {
+export default function ComponentPage({ meta: { meta }, stories, examples, size, sizeMethod }: ComponentPageProps) {
   const has = (name: string) => stories !== undefined && name in stories;
   const shown = STORIES.filter(has);
   const [first, ...rest] = meta.examples;
@@ -211,6 +255,8 @@ export default function ComponentPage({ meta: { meta }, stories, examples }: Com
           />
         </>
       )}
+
+      {size && <SizeSection size={size} method={sizeMethod ?? null} />}
     </>
   );
 }

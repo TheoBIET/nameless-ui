@@ -1,12 +1,20 @@
 // ui does not depend on @getnothing/docs (it would be a cycle): type-only import, erased at runtime.
-import { readdirSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 
 import type { DocsConfig, GeneratedPage } from '@getnothing/docs';
 
+import type { SizeReport } from './scripts/size.ts';
 import type { ComponentMeta } from './src/meta/types.ts';
 
 const COMPONENTS = 'src/components';
+// Written by `build` (scripts/size.ts). Absent only when the docs run before a build: the pages then omit sizes.
+const SIZE = 'dist/size.json';
+
+function sizeReport(root: string): SizeReport | null {
+  const path = join(root, SIZE);
+  return existsSync(path) ? (JSON.parse(readFileSync(path, 'utf8')) as SizeReport) : null;
+}
 
 async function componentPages(
   root: string,
@@ -16,6 +24,7 @@ async function componentPages(
     .filter((entry) => entry.isDirectory())
     .map((entry) => entry.name)
     .filter((slug) => readdirSync(join(root, COMPONENTS, slug)).includes(`${slug}.meta.ts`));
+  const report = sizeReport(root);
   return Promise.all(
     slugs.map(async (slug) => {
       const metaPath = `${COMPONENTS}/${slug}/${slug}.meta.ts`;
@@ -29,7 +38,7 @@ async function componentPages(
         description: meta.description,
         module: 'docs/site/_component-page.tsx',
         imports: hasStories ? { meta: metaPath, stories: storiesPath } : { meta: metaPath },
-        props: { slug, examples },
+        props: { slug, examples, size: report?.components[slug] ?? null, sizeMethod: report?.method ?? null },
         sidebar: { group: 'Components', label: meta.name },
         editPath: metaPath,
         toc: [
@@ -38,6 +47,7 @@ async function componentPages(
           { id: 'api', text: 'API', depth: 2 },
           { id: 'accessibility', text: 'Accessibility', depth: 2 },
           ...(meta.tokens.length > 0 ? [{ id: 'tokens', text: 'Tokens', depth: 2 as const }] : []),
+          ...(report?.components[slug] ? [{ id: 'size', text: 'Size', depth: 2 as const }] : []),
         ],
       } satisfies GeneratedPage;
     }),
@@ -112,6 +122,8 @@ export default {
   static: [
     { from: 'registry/dist/public', to: '.' },
     { from: '../../apps/storybook/storybook-static', to: 'storybook' },
+    // The full size report (every component, entry point and CSS file), for tools and the README link.
+    ...(existsSync(new URL(`./${SIZE}`, import.meta.url)) ? [{ from: SIZE, to: 'size.json' }] : []),
   ],
   pages: ({ root, highlight }) => componentPages(root, highlight),
 } satisfies DocsConfig;
