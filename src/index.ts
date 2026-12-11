@@ -62,6 +62,29 @@ export type {
   PopoverProps,
   PopoverTriggerProps,
 } from './components/popover/index.ts';
+export {
+  Dialog,
+  DialogBody,
+  DialogClose,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from './components/dialog/index.ts';
+export type {
+  DialogBodyProps,
+  DialogCloseProps,
+  DialogContentProps,
+  DialogDescriptionProps,
+  DialogFooterProps,
+  DialogHeaderProps,
+  DialogProps,
+  DialogSize,
+  DialogTitleProps,
+  DialogTriggerProps,
+} from './components/dialog/index.ts';
 
 export { cx } from './utils/cx.ts';
 export type { ClassValue } from './utils/cx.ts';
