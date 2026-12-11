@@ -6,7 +6,7 @@ and [docs/DECISIONS.md](docs/DECISIONS.md). [docs/PROGRESS.md](docs/PROGRESS.md)
 ## Ground rules
 
 - **Everything in the repository is in English**: code, comments, docs, commits, PRs, task descriptions.
-- Never re-create what exists: check `packages/ui/src/primitives` and `components` first.
+- Never re-create what exists: check `src/primitives` and `src/components` first.
 - No new runtime dependency without an ADR in `docs/DECISIONS.md`. Today the only one is `@floating-ui/dom`.
 - Accessibility and robustness are never traded for speed. Follow the WAI-ARIA Authoring Practices and native
   browser behaviour.
@@ -14,18 +14,23 @@ and [docs/DECISIONS.md](docs/DECISIONS.md). [docs/PROGRESS.md](docs/PROGRESS.md)
 
 ## Commands
 
+This repository is the `packages/ui` submodule of [getnothing/monorepo](https://github.com/getnothing/monorepo):
+work from the monorepo root (Node 26, pnpm 12).
+
 ```sh
-pnpm install          # Node 26, pnpm 12
-pnpm check            # format check, lint, typecheck, tests, build — must pass before any PR
-pnpm test             # Vitest across packages
-pnpm format           # oxfmt
-pnpm changeset        # describe a user-facing change
+pnpm install
+pnpm --filter @getnothing/ui test        # unit tests, registry tests and metadata validation
+pnpm --filter @getnothing/ui lint
+pnpm --filter @getnothing/ui check-types
+pnpm --filter @getnothing/ui registry    # registry/dist/public: r/*.json, llms.txt, llms-full.txt
+pnpm test:stories                        # every story as a browser test (apps/storybook)
+pnpm changeset packages/ui minor "Add Dialog"
 ```
 
 ## Where things go
 
 ```text
-packages/ui/src/
+src/
 ├── utils/<name>.ts                     tiny helpers, no React components
 ├── primitives/<name>/                  headless primitive: <name>.tsx, <name>.test.tsx, index.ts
 └── components/<name>/                  styled component:
@@ -80,8 +85,10 @@ A component is done only when all of this is true — working visually is not en
 - Conventional commits (`feat(button): add loading state`), atomic, explicit.
 - The AVA board (project UI-Lib) is the live task state: move your task (`inProgress` → `inReview` with the PR URL →
   `done` when merged) and keep its checklist ticked.
-- **File ownership**: parallel agents never edit the same files. `packages/icons` and `packages/animated-icons` belong
-  to the Codex icon agent only. Shared files (`package.json` exports, `src/index.ts`, `styles/index.css`, docs/*.md)
-  are edited by the orchestrator when merging.
+- **File ownership**: parallel agents never edit the same files. Icons are another repository
+  ([getnothing/icons](https://github.com/getnothing/icons)), owned by the Codex icon agent. Shared files
+  (`package.json` exports, `src/index.ts`, `src/styles.css`, docs/*.md) are edited by the orchestrator when merging.
+- **Releases**: a pull request that changes the package carries a changeset (`pnpm changeset packages/ui …` at the
+  monorepo root). On merge, the Release workflow applies it, tags `v<version>` and creates the GitHub Release.
 - Update `docs/PROGRESS.md` when a task lands, `docs/KNOWN_ISSUES.md` when you ship a known limitation, and
   `docs/DECISIONS.md` for any new architectural choice.

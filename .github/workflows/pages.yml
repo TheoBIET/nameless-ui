@@ -1,45 +1,17 @@
 name: Pages
-
-# Publishes the official site (apps/site, Next static export) at the root and Storybook under /storybook/.
 on:
   push:
     branches: [main]
   workflow_dispatch:
-
 permissions:
   contents: read
   pages: write
   id-token: write
-
-concurrency:
-  group: pages
-  cancel-in-progress: true
-
 jobs:
-  deploy:
-    name: Build and publish
-    runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - uses: actions/checkout@v4
-      - uses: pnpm/action-setup@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version-file: .nvmrc
-          cache: pnpm
-      - run: pnpm install --frozen-lockfile
-      # Empty base path once the custom domain (getnothing.dev) is active, `/ui` on getnothing.github.io.
-      - id: pages
-        uses: actions/configure-pages@v5
-      - run: pnpm build
-        env:
-          PAGES_BASE_PATH: ${{ steps.pages.outputs.base_path }}
-      - name: Assemble
-        run: node scripts/assemble-pages.ts _site
-      - uses: actions/upload-pages-artifact@v3
-        with:
-          path: _site
-      - id: deployment
-        uses: actions/deploy-pages@v4
+  pages:
+    uses: getnothing/config/.github/workflows/package-pages.yml@main
+    with:
+      path: packages/ui
+      filter: '@getnothing/ui'
+      command: 'node "$GITHUB_WORKSPACE/monorepo/packages/config/scripts/readme-site.ts" README.md dist/site && pnpm registry && cp -R registry/dist/public/. dist/site/'
+      output: dist/site

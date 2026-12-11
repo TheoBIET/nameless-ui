@@ -1,5 +1,7 @@
 {
-  "extends": "./packages/typescript/base.json",
-  "compilerOptions": { "types": ["node"] },
-  "include": ["scripts"]
+  "extends": "@getnothing/typescript/react.json",
+  "compilerOptions": {
+    "types": ["node", "vitest/globals", "@testing-library/jest-dom"]
+  },
+  "include": ["src", "scripts", "vitest.config.ts", "vitest.setup.ts"]
 }

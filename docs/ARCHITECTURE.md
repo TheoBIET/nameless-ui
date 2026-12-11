@@ -1,40 +1,40 @@
 # Architecture
 
-Nothing UI is a pnpm + Turborepo monorepo. It publishes **two npm packages** and deploys **one static site**
-(docs + Storybook + registry JSON) to GitHub Pages.
+Nothing UI is one repository and one published package, `@getnothing/ui`, inside the
+[getnothing](https://github.com/getnothing) ecosystem. Every getnothing project is its own repository, versioned and
+released on its own, and [getnothing/monorepo](https://github.com/getnothing/monorepo) brings them together as git
+submodules for development (ADR-017).
 
-| Published package | What it contains                                                                                  |
-| ----------------- | ------------------------------------------------------------------------------------------------- |
-| `@getnothing/ui`  | Runtime: styled components, headless primitives, tokens, themes, icons, animated icons (subpaths) |
-| `@getnothing/cli` | `nothing` binary: `init`, `add`, `theme`, `diff`, and the `mcp` server                            |
+| Repository                         | Package                                       | Role for nothing ui                                                                |
+| ---------------------------------- | --------------------------------------------- | ---------------------------------------------------------------------------------- |
+| `getnothing/ui` (this one)         | `@getnothing/ui`                              | Runtime: styled components, headless primitives, tokens, themes; plus the registry |
+| `getnothing/icons`                 | `@getnothing/icons`                           | Icons used by stories and recommended to users (owned by the Codex icon agent)     |
+| `getnothing/storybook`             | private                                       | Storybook: renders this repository's stories, runs them as browser tests           |
+| `getnothing/config`                | `@getnothing/typescript`, `/oxlint`, `/oxfmt` | Tooling presets and the reusable CI, release and Pages workflows                   |
+| `getnothing/cli`, `getnothing/mcp` | `@getnothing/cli`, `@getnothing/mcp`          | Consume the registry: source installs and agent access                             |
+| `getnothing/website`               | private                                       | Documentation site at ui.getnothing.dev                                            |
 
-Everything else in the workspace is private.
-
-## Workspace layout
+## Repository layout
 
 ```text
 ui/
-├── apps/
-│   ├── site/              Next.js (App Router) static export → GitHub Pages root
-│   └── storybook/         Storybook 11 (react-vite) → GitHub Pages /storybook/
-├── packages/
-│   ├── typescript/        shared tsconfig presets (private)
-│   ├── ui/                the runtime package (published)
-│   │   └── src/
-│   │       ├── utils/         cx, composeRefs, composeEventHandlers, useControllableState…
-│   │       ├── primitives/    headless, unstyled, accessible building blocks
-│   │       ├── components/    styled components, one folder each
-│   │       ├── tokens/        token source (TS) → generated tokens.css / tokens.json
-│   │       ├── themes/        theme source (TS) → generated <theme>.css / <theme>.json
-│   │       └── styles/        layer order, base styles, the aggregated styles.css
-│   ├── icons/             static icon set (private, owned by the Codex icon agent)
-│   ├── animated-icons/    animated icons (private, owned by the Codex icon agent)
-│   ├── registry/          metadata schema + registry/llms generators (private)
-│   └── cli/               @getnothing/cli (published)
-├── docs/                  architecture, decisions, roadmap, progress, known issues
-├── skills/                installable agent skill(s)
-└── AGENTS.md              conventions for humans and agents
+├── src/
+│   ├── utils/         cx, composeRefs, composeEventHandlers, useControllableState…
+│   ├── primitives/    headless, unstyled, accessible building blocks
+│   ├── components/    styled components, one folder each
+│   ├── tokens/        token source (TS) → generated tokens.css / tokens.json
+│   ├── themes/        theme source (TS) → generated <theme>.css / <theme>.json
+│   ├── styles/        base styles
+│   └── styles.css     generated: layer order + every stylesheet
+├── registry/          metadata validation, registry JSON and llms files (not published; output on Pages)
+├── scripts/           generate.ts (tokens, themes, styles.css), copy-assets.ts
+├── docs/              architecture, decisions, roadmap, progress, known issues, design direction
+├── skills/            installable agent skill
+└── AGENTS.md          conventions for humans and agents
 ```
+
+The published package ships `dist/` (compiled JavaScript, declarations, CSS) and `src/` (so source installs, Storybook
+and the registry can read the code that was released).
 
 ## Layering
 
@@ -143,15 +143,15 @@ registry package validates it against the component types and generates, from th
 - the props tables and examples of the site,
 - `llms.txt` and `llms-full.txt`.
 
-Registry layout (`packages/registry/dist/public`, served at the Pages root):
+Registry layout (`registry/dist/public`, served at the root of this repository's Pages site):
 
-| Path                                                             | Content                                                                                         |
-| ---------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- |
-| `r/index.json`                                                   | version, components (slug, name, category, status, since, description), themes, primitives      |
-| `r/<slug>.json`                                                  | `RegistryItem`: meta, source files (paths relative to `packages/ui/src`), registry and npm deps |
-| `r/primitive-<name>.json`, `r/util-<name>.json`                  | the same shape for the transitive closure (ids `primitive:<name>`, `util:<name>`)               |
-| `r/tokens.json`, `r/themes/<name>.json` + `.css`, `r/icons.json` | design tokens, themes, compact icon index                                                       |
-| `llms.txt`, `llms-full.txt`                                      | agent entry points; `llms-full.txt` has a size budget enforced by a test                        |
+| Path                                                             | Content                                                                                    |
+| ---------------------------------------------------------------- | ------------------------------------------------------------------------------------------ |
+| `r/index.json`                                                   | version, components (slug, name, category, status, since, description), themes, primitives |
+| `r/<slug>.json`                                                  | `RegistryItem`: meta, source files (paths relative to `src`), registry and npm deps        |
+| `r/primitive-<name>.json`, `r/util-<name>.json`                  | the same shape for the transitive closure (ids `primitive:<name>`, `util:<name>`)          |
+| `r/tokens.json`, `r/themes/<name>.json` + `.css`, `r/icons.json` | design tokens, themes, compact icon index                                                  |
+| `llms.txt`, `llms-full.txt`                                      | agent entry points; `llms-full.txt` has a size budget enforced by a test                   |
 
 Dependencies are computed by walking relative imports, then cross-checked against `meta.dependencies`; the build fails
 on any mismatch, missing meta, undocumented part or documented prop missing from the props type. The installable agent
@@ -165,12 +165,14 @@ skill lives in `skills/nothing-ui/SKILL.md`.
 
 ## Releases
 
-Changesets with **fixed** versioning: both packages always share one version. During the 0.x phase one new public
-component is one minor (`0.1.0` Button, `0.2.0` IconButton…); fixes are patches. GitHub Releases are the primary
-channel; npm publishing switches on as soon as an `NPM_TOKEN` secret exists.
+`@getnothing/ui` is versioned on its own with Changesets. During the 0.x phase one new public component is one minor
+(`0.1.0` Button, `0.2.0` IconButton…); fixes are patches. GitHub Releases are the primary channel; npm publishing
+switches on as soon as an `NPM_TOKEN` secret exists.
 
-Release flow: the organization does not let GitHub Actions open pull requests, so the version bump travels inside the
-component pull request: before merging, `pnpm changeset version` is run on the branch and committed as
-`chore(release): version packages`. On `main`, the Release workflow finds no pending changeset and runs
-`scripts/release.ts`, which tags `v<version>`, creates the GitHub Release from the changelog and attaches the
-installable tarball.
+Release flow (the reusable `package-release.yml` of [getnothing/config](https://github.com/getnothing/config)):
+
+1. A pull request records its changeset (`pnpm changeset packages/ui minor "…"` at the monorepo root).
+2. On `main`, the **Version** job applies pending changesets in a standalone checkout and pushes
+   `chore(release): version packages`.
+3. The **Publish** job builds inside the monorepo, then tags `v<version>`, creates the GitHub Release from the
+   changelog with the installable tarball, and publishes to npm when the token exists.
