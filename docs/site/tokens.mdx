@@ -25,10 +25,10 @@ Tokens are CSS custom properties with the `--nt-` prefix, in three tiers. The tw
 
 {tiers.map((tier) => (
 
-  <section key={tier.id} aria-labelledby={tier.id}>
+  <div key={tier.id}>
     <h2 id={tier.id}>{tier.title}</h2>
     <p>{tier.lead}</p>
-    <div className="nd-table-scroll">
+    <TableScroll label={`${tier.title} tokens`}>
       <table>
         <thead>
           <tr>
@@ -51,6 +51,6 @@ Tokens are CSS custom properties with the `--nt-` prefix, in three tiers. The tw
             ))}
         </tbody>
       </table>
-    </div>
-  </section>
+    </TableScroll>
+  </div>
 ))}

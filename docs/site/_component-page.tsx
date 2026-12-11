@@ -1,5 +1,5 @@
-import { CodeBlock, PropsTable, StoryPreview } from '@getnothing/docs';
-import type { ReactNode } from 'react';
+import { CodeBlock, PropsTable, StoryPreview, TableScroll } from '@getnothing/docs';
+import { Fragment, type ReactNode } from 'react';
 
 import type { ComponentMeta } from '../../src/meta/types.ts';
 
@@ -43,9 +43,16 @@ function List({ title, items }: { title: string; items: string[] }) {
   );
 }
 
-function Table({ head, rows }: { head: string[]; rows: Array<{ key: string; cells: ReactNode[] }> }) {
+interface TableProps {
+  /** Names the scrollable region; unique on the page. */
+  label: string;
+  head: string[];
+  rows: Array<{ key: string; cells: ReactNode[] }>;
+}
+
+function Table({ label, head, rows }: TableProps) {
   return (
-    <div className="nd-table-scroll">
+    <TableScroll label={label}>
       <table>
         <thead>
           <tr>
@@ -67,7 +74,7 @@ function Table({ head, rows }: { head: string[]; rows: Array<{ key: string; cell
           ))}
         </tbody>
       </table>
-    </div>
+    </TableScroll>
   );
 }
 
@@ -87,31 +94,32 @@ export default function ComponentPage({ meta: { meta }, stories, examples }: Com
       <h2 id="examples">Examples</h2>
       {stories &&
         shown.map((name) => (
-          <section key={name} aria-labelledby={`story-${name.toLowerCase()}`}>
-            <h3 id={`story-${name.toLowerCase()}`}>{name}</h3>
+          <Fragment key={name}>
+            <h3>{name}</h3>
             <Preview stories={stories} name={name} />
-          </section>
+          </Fragment>
         ))}
       {rest.map((example, index) => (
-        <section key={example.title} aria-label={example.title}>
+        <Fragment key={example.title}>
           <h3>{example.title}</h3>
           {example.description && <p>{example.description}</p>}
           <Code html={examples[index + 1]} />
-        </section>
+        </Fragment>
       ))}
 
       <h2 id="api">API</h2>
       {meta.parts.map((part) => (
-        <section key={part.name} aria-label={part.name}>
+        <Fragment key={part.name}>
           <h3>
             <code>{part.name}</code>
           </h3>
           <p>
             {part.description} Renders <code>{part.element}</code>.
           </p>
-          {part.props.length > 0 && <PropsTable rows={part.props} />}
+          {part.props.length > 0 && <PropsTable rows={part.props} label={`Props of ${part.name}`} />}
           {part.dataAttributes && part.dataAttributes.length > 0 && (
             <Table
+              label={`Data attributes of ${part.name}`}
               head={['Data attribute', 'Values', 'Description']}
               rows={part.dataAttributes.map((attribute) => ({
                 key: attribute.name,
@@ -123,7 +131,7 @@ export default function ComponentPage({ meta: { meta }, stories, examples }: Com
               }))}
             />
           )}
-        </section>
+        </Fragment>
       ))}
 
       <h2 id="accessibility">Accessibility</h2>
@@ -134,6 +142,7 @@ export default function ComponentPage({ meta: { meta }, stories, examples }: Com
       )}
       {meta.accessibility.keyboard.length > 0 && (
         <Table
+          label="Keyboard"
           head={['Keys', 'Action']}
           rows={meta.accessibility.keyboard.map((entry) => ({
             key: entry.keys,
@@ -154,6 +163,7 @@ export default function ComponentPage({ meta: { meta }, stories, examples }: Com
           <h2 id="tokens">Tokens</h2>
           <p>Component tokens, declared at the top of the component CSS. Override them on any element.</p>
           <Table
+            label="Component tokens"
             head={['Token', 'Description']}
             rows={meta.tokens.map((token) => ({
               key: token.name,
