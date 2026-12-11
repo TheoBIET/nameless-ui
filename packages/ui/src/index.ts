@@ -21,6 +21,15 @@ export { Checkbox } from './components/checkbox/index.ts';
 export type { CheckboxProps, CheckedState } from './components/checkbox/index.ts';
 export { Switch } from './components/switch/index.ts';
 export type { SwitchProps, SwitchSize } from './components/switch/index.ts';
+export { Tabs, TabsContent, TabsList, TabsTrigger } from './components/tabs/index.ts';
+export type {
+  TabsContentProps,
+  TabsListProps,
+  TabsProps,
+  TabsSize,
+  TabsTriggerProps,
+  TabsVariant,
+} from './components/tabs/index.ts';
 
 export { cx } from './utils/cx.ts';
 export type { ClassValue } from './utils/cx.ts';

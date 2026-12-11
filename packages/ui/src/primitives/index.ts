@@ -32,6 +32,9 @@ export type { CheckboxIndicatorProps, CheckboxProps, CheckedState } from './chec
 export { Switch, SwitchThumb } from './switch/switch.tsx';
 export type { SwitchProps, SwitchThumbProps } from './switch/switch.tsx';
 
+// Headless parts of the public components, as namespaces: `<TabsPrimitive.Root>`, `<TabsPrimitive.Trigger>`…
+export * as TabsPrimitive from './tabs/index.ts';
+
 // Hooks and helpers primitives are built from, public for custom components.
 export { BubbleInput } from '../utils/bubble-input.tsx';
 export type { BubbleInputProps } from '../utils/bubble-input.tsx';

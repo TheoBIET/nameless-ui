@@ -1,5 +1,11 @@
 # @getnothing/ui
 
+## 0.8.0
+
+### Minor Changes
+
+- 087d764: New component: **Tabs** — `Tabs`, `TabsList`, `TabsTrigger`, `TabsContent` with underline, pills and enclosed variants, two sizes and an active indicator that slides with the motion tokens (and jumps under reduced motion). Horizontal or vertical, RTL-aware, automatic or manual activation, controlled or uncontrolled, disabled tabs skipped by the roving tab stop; the server render outputs the selected panel. The headless parts ship as `TabsPrimitive` (`Root`, `List`, `Trigger`, `Content`) from `@getnothing/ui/primitives`.
+
 ## 0.7.0
 
 ### Minor Changes
