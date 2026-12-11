@@ -1,0 +1,85 @@
+# Decisions
+
+Architecture decision log. Newest at the bottom. Each entry: context, decision, consequences. Decisions 001–014 were
+settled with the project owner in the founding session of 2026-12-11.
+
+## ADR-001 — Placeholder name "Nameless UI"
+
+- **Context:** "Slate UI" collides with the `@slate-ui` npm scope, the `slate-ui` GitHub org and the Slate.js editor;
+  "Untitled UI" is an established commercial design system.
+- **Decision:** work under the placeholder **Nameless UI**. Packages `@theobiet/nameless-ui` and
+  `@theobiet/nameless-ui-cli`, binary `nameless`, CSS prefix `nl`, repo `TheoBIET/nameless-ui`.
+- **Consequences:** the final rename is planned work: the prefix lives in one constant for generated files and the CLI
+  can rewrite it in installed source.
+
+## ADR-002 — Plain CSS in cascade layers, data-attribute variants
+
+- **Decision:** components ship plain CSS inside `@layer nameless.*`; variants and states are data attributes; class
+  names use `nl-`. No CSS-in-JS, no CSS Modules, no Tailwind dependency.
+- **Why:** zero consumer build step, RSC-safe, copy-paste friendly for the source registry, readable by agents, and any
+  unlayered user CSS or Tailwind utility wins without `!important`.
+
+## ADR-003 — Three token tiers, `light-dark()` for modes
+
+- **Decision:** foundation → semantic → component custom properties. Semantic colours derive from foundation colours
+  with `color-mix()`; light and dark values sit in one declaration with `light-dark()`; mode follows `color-scheme`.
+- **Consequences:** browser floor is the 2024 baseline (Chrome 123, Safari 17.5, Firefox 120). Accepted.
+
+## ADR-004 — React 19 only
+
+- **Decision:** peer dependency `react@^19`. `ref` is a regular prop; no `forwardRef`.
+
+## ADR-005 — Own primitives, Floating UI as the only runtime dependency
+
+- **Decision:** primitives are written in-house with Radix Primitives as the functional reference (no Radix at
+  runtime). Positioning uses `@floating-ui/dom` behind our `Popper` primitive.
+
+## ADR-006 — One runtime package with subpath exports
+
+- **Decision:** a single published runtime package (`.`, `./primitives`, `./icons`, `./animated-icons`, CSS subpaths)
+  plus a separate CLI package that carries the MCP SDK. Internal folders stay fine-grained.
+- **Why:** one install, two names to change at the rename, and subpath entry points keep tree-shaking intact.
+
+## ADR-007 — `tsc` emit, no bundler for the runtime
+
+- **Decision:** TypeScript 7 emits one module per source file; CSS/JSON copied as assets.
+- **Why:** keeps `"use client"` directives per file, perfect tree-shaking, readable output, no bundler config.
+
+## ADR-008 — Fixed versioning, one public component = one minor
+
+- **Decision:** Changesets `fixed` group for both published packages, starting at `0.0.0`. Each new public styled
+  component is a minor; primitives, utilities, icons and themes alone are patches.
+
+## ADR-009 — Icons owned by a Codex agent, completeness rule
+
+- **Decision:** the icon packages are built and maintained by a Codex agent (`codex exec -m gpt-6-astra`), sole writer
+  of `packages/icons` and `packages/animated-icons`. Base set Phosphor (MIT, six weights) completed with Lucide (ISC),
+  Tabler (MIT) and other compatible sets, normalised so all styles stay coherent. **An icon is published only when it
+  exists in every published style**; incomplete icons stay in staging.
+- **Consequences:** licenses and copyright notices are kept in `THIRD_PARTY_NOTICES.md` and in the published package.
+
+## ADR-010 — Site: Next.js static export
+
+- **Decision:** the official site is a Next.js App Router app exported statically to GitHub Pages, built with the
+  library and its own `site` theme.
+- **Why:** proves Next/RSC compatibility (the stack of the largest future consumer) while staying static.
+
+## ADR-011 — Co-located metadata as the source of truth
+
+- **Decision:** each component has a `*.meta.ts`; registry JSON, docs props tables, `llms*.txt` and MCP answers are
+  generated from it and validated against the TypeScript types in CI.
+
+## ADR-012 — Autonomous delivery workflow
+
+- **Decision:** one branch and pull request per brick; CI plus an agent code review gate the merge; the orchestrator
+  merges. The project owner reviews globally at the end of each autonomous session.
+
+## ADR-013 — Themes scoped by attribute
+
+- **Decision:** `data-nl-theme="<name>"` scopes a theme; Neutral is the `:root` default. Several themes can coexist on
+  one page (Storybook, site comparisons, demo apps) without JSX changes.
+
+## ADR-014 — First themes: Neutral, Neo Brutalist, Editorial; Glass postponed
+
+- **Decision:** the first slice ships the three most distinct directions. Glass waits: `backdrop-filter` blur on large
+  grids froze WebKit in a sibling project's CI.
