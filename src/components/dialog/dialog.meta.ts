@@ -67,7 +67,12 @@ export const meta: ComponentMeta = {
           description: 'Portal target (default `document.body`). Put it inside a themed scope to inherit that theme.',
         },
         { name: 'overlayClassName', type: 'string', description: 'Class of the backdrop.' },
-        { name: 'forceMount', type: 'boolean', description: 'Keep the content and backdrop mounted while closed.' },
+        {
+          name: 'forceMount',
+          type: 'boolean',
+          description:
+            'Keep the content and backdrop mounted while closed, for JavaScript animation libraries that unmount them once the exit is done. While closed the content does not take focus and the backdrop lets clicks through, but the layer still catches Escape.',
+        },
         {
           name: 'onOpenAutoFocus',
           type: '(event: FocusScopeAutoFocusEvent) => void',
@@ -191,7 +196,7 @@ export const meta: ComponentMeta = {
       'On open, focus moves to the first tabbable element (or the window); on close it returns to the trigger, or to the element focused before opening when there is no trigger.',
       'Modal: focus is trapped, the rest of the page is hidden from assistive technology (`aria-hidden`), outside pointer events are blocked and the page does not scroll (scrollbar width compensated).',
       'Nested dialogs stack: Escape and outside clicks close only the topmost one, and focus returns step by step.',
-      'A right click outside does not close the dialog.',
+      'A right click on the backdrop does not close the dialog; focus still returns to the trigger on close.',
       'Visible `:focus-visible` ring when the window itself is focused; forced-colors mode keeps the border.',
       'Enter / exit animations use motion tokens and are removed under reduced motion.',
     ],
@@ -215,7 +220,10 @@ export const meta: ComponentMeta = {
     { name: '--nt-dialog-exit-duration', description: 'Exit animation duration.' },
     { name: '--nt-dialog-slide', description: 'Distance travelled by the enter animation.' },
     { name: '--nt-dialog-overlay-bg', description: 'Backdrop colour (`--nt-overlay`).' },
-    { name: '--nt-dialog-overlay-z-index', description: 'Backdrop stacking order (`--nt-z-overlay`).' },
+    {
+      name: '--nt-dialog-overlay-z-index',
+      description: 'Backdrop stacking order (`--nt-z-modal`, like the window: nested dialogs stack in DOM order).',
+    },
     { name: '--nt-dialog-overlay-enter-duration', description: 'Backdrop fade-in duration.' },
     { name: '--nt-dialog-overlay-exit-duration', description: 'Backdrop fade-out duration.' },
   ],

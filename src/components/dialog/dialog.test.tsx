@@ -137,6 +137,31 @@ describe('Dialog', () => {
     expect(trigger()).toHaveFocus();
   });
 
+  it('still returns focus to the trigger after a right click on the backdrop', async () => {
+    const user = userEvent.setup();
+    render(<Example />);
+    await user.click(trigger());
+    await tick();
+    fireEvent.pointerDown(overlay()!, { button: 2 });
+    await user.keyboard('{Escape}');
+    await tick();
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+    expect(trigger()).toHaveFocus();
+  });
+
+  it('keeps focus inside when `modal` is toggled while open', async () => {
+    const user = userEvent.setup();
+    const { rerender } = render(<Example />);
+    await user.click(trigger());
+    await tick();
+    rerender(<Example modal={false} />);
+    await tick();
+    await tick();
+    expect(screen.getByRole('dialog')).toContainElement(document.activeElement as HTMLElement);
+    expect(document.body).not.toHaveAttribute('data-nt-scroll-locked');
+    expect(screen.getByRole('button', { name: 'Before' }).closest('[aria-hidden="true"]')).toBeNull();
+  });
+
   it('lets handlers keep it open and choose the initial focus', async () => {
     const user = userEvent.setup();
     render(
@@ -333,6 +358,33 @@ describe('Dialog', () => {
 });
 
 describe('DialogPrimitive', () => {
+  it('force-mounted: takes no focus while closed, moves it in on open and back on close', async () => {
+    const user = userEvent.setup();
+    render(
+      <DialogPrimitive.Root>
+        <DialogPrimitive.Trigger>Open</DialogPrimitive.Trigger>
+        <DialogPrimitive.Portal forceMount>
+          <DialogPrimitive.Overlay data-testid="overlay" />
+          <DialogPrimitive.Content>
+            <DialogPrimitive.Title>Forced</DialogPrimitive.Title>
+            <DialogPrimitive.Close>Close</DialogPrimitive.Close>
+          </DialogPrimitive.Content>
+        </DialogPrimitive.Portal>
+      </DialogPrimitive.Root>,
+    );
+    await tick();
+    const open = screen.getByRole('button', { name: 'Open' });
+    expect(document.activeElement).toBe(document.body);
+    expect(screen.getByTestId('overlay')).toHaveStyle({ pointerEvents: 'none' });
+    await user.click(open);
+    await tick();
+    expect(screen.getByRole('button', { name: 'Close', hidden: true })).toHaveFocus();
+    expect(screen.getByTestId('overlay')).toHaveStyle({ pointerEvents: 'auto' });
+    await user.keyboard('{Enter}');
+    await tick();
+    expect(open).toHaveFocus();
+  });
+
   it('is unstyled, supports asChild triggers and forceMount', async () => {
     const user = userEvent.setup();
     render(

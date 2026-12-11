@@ -440,7 +440,8 @@ export const EdgeCases: Story = {
     await userEvent.click(button);
     const dialog = await page.findByRole('dialog', { name: 'Session expiring' });
     await waitFor(() => expect(dialog).toHaveFocus());
-    await userEvent.click(document.querySelector<HTMLElement>('.nt-dialog-overlay')!);
+    // The last backdrop is this dialog's: earlier ones may be decorative frames of other stories on a docs page.
+    await userEvent.click([...document.querySelectorAll<HTMLElement>('.nt-dialog-overlay')].at(-1)!);
     await expect(dialog).toBeInTheDocument();
     await userEvent.keyboard('{Escape}');
     await waitFor(() => expect(page.queryByRole('dialog')).toBeNull());

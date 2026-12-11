@@ -1,7 +1,8 @@
 @layer nothing.components {
   .nt-dialog-overlay {
     --nt-dialog-overlay-bg: var(--nt-overlay);
-    --nt-dialog-overlay-z-index: var(--nt-z-overlay);
+    /* Same level as the window: DOM order stacks nested dialogs, each backdrop covering the dialog below it. */
+    --nt-dialog-overlay-z-index: var(--nt-z-modal);
     --nt-dialog-overlay-enter-duration: var(--nt-duration-normal);
     --nt-dialog-overlay-exit-duration: var(--nt-duration-fast);
 

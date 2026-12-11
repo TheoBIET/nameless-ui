@@ -16,6 +16,7 @@ import { useComposedRefs } from '../../utils/compose-refs.ts';
 import { createContext } from '../../utils/create-context.ts';
 import { hideOthers } from '../../utils/hide-others.ts';
 import { useScrollLock } from '../../utils/scroll-lock.ts';
+import { focusElement, getTabbables } from '../../utils/tabbable.ts';
 import { useControllableState } from '../../utils/use-controllable-state.ts';
 import { useIsomorphicLayoutEffect } from '../../utils/use-isomorphic-layout-effect.ts';
 import { DismissableLayer, type DismissEvent } from '../dismissable-layer/dismissable-layer.tsx';
@@ -36,6 +37,8 @@ interface DialogContext {
   onTitleChange: (present: boolean) => void;
   onDescriptionChange: (present: boolean) => void;
   open: boolean;
+  /** The latest open state, for callbacks that run after a render (focus restore timers). */
+  openRef: RefObject<boolean>;
   onOpenChange: (open: boolean) => void;
   onOpenToggle: () => void;
   modal: boolean;
@@ -70,6 +73,10 @@ export function DialogRoot({
   const [hasTitle, setHasTitle] = useState(false);
   const [hasDescription, setHasDescription] = useState(false);
   const [open, setOpen] = useControllableState({ prop: openProp, defaultProp: defaultOpen, onChange: onOpenChange });
+  const openRef = useRef(open);
+  useIsomorphicLayoutEffect(() => {
+    openRef.current = open;
+  }, [open]);
 
   return (
     <DialogContextProvider
@@ -83,6 +90,7 @@ export function DialogRoot({
         onTitleChange: setHasTitle,
         onDescriptionChange: setHasDescription,
         open,
+        openRef,
         onOpenChange: setOpen,
         onOpenToggle: () => setOpen((previous) => !previous),
         modal,
@@ -158,7 +166,8 @@ export function DialogOverlay({ forceMount, style, ...props }: DialogOverlayPrim
         data-state={getState(context.open)}
         {...props}
         // Interactive while the modal content blocks pointer events on the body, so it receives the outside click.
-        style={{ pointerEvents: 'auto', ...style }}
+        // Click-through once closed: during the exit animation, and while force-mounted.
+        style={{ pointerEvents: context.open ? 'auto' : 'none', ...style }}
       />
     </Presence>
   );
@@ -167,7 +176,10 @@ export function DialogOverlay({ forceMount, style, ...props }: DialogOverlayPrim
 /* ---------------------------------------------------------------------------------------------- Content */
 
 export interface DialogContentPrimitiveProps extends PrimitiveProps<'div'> {
-  /** Keep mounted while closed, e.g. to animate with a JavaScript library. */
+  /**
+   * Keep mounted while closed, for JavaScript animation libraries that unmount it themselves. While closed and
+   * mounted the content does not take focus, but its layer still catches Escape: unmount it once the exit is done.
+   */
   forceMount?: boolean | undefined;
   /** Before focus moves into the content on open. `preventDefault()` to focus something else yourself. */
   onOpenAutoFocus?: ((event: FocusScopeAutoFocusEvent) => void) | undefined;
@@ -190,14 +202,19 @@ export interface DialogContentPrimitiveProps extends PrimitiveProps<'div'> {
 export function DialogContent({ forceMount, ...props }: DialogContentPrimitiveProps) {
   const portal = useContext(PortalContext);
   const context = useDialogContext('DialogContent');
+  const forceMounted = (forceMount ?? portal.forceMount) === true;
   return (
-    <Presence present={(forceMount ?? portal.forceMount) || context.open}>
-      {context.modal ? <DialogContentModal {...props} /> : <DialogContentNonModal {...props} />}
+    <Presence present={forceMounted || context.open}>
+      {context.modal ? (
+        <DialogContentModal {...props} forceMounted={forceMounted} />
+      ) : (
+        <DialogContentNonModal {...props} forceMounted={forceMounted} />
+      )}
     </Presence>
   );
 }
 
-type ContentTypeProps = Omit<DialogContentPrimitiveProps, 'forceMount'>;
+type ContentTypeProps = Omit<DialogContentPrimitiveProps, 'forceMount'> & { forceMounted: boolean };
 
 function DialogContentModal({
   ref,
@@ -209,7 +226,6 @@ function DialogContentModal({
   const context = useDialogContext('DialogContent');
   const [node, setNode] = useState<HTMLDivElement | null>(null);
   const composedRef = useComposedRefs(ref, setNode);
-  const isRightClickOutside = useRef(false);
 
   // Everything else is hidden from assistive technology while the dialog is open. Gated on `open`: with
   // `forceMount` the content stays mounted while closed and must not hold the page.
@@ -227,17 +243,14 @@ function DialogContentModal({
         // Without a trigger (opened programmatically), FocusScope restores focus to where it was before opening.
         if (!context.triggerRef.current) return;
         event.preventDefault();
-        // A right click outside opens a context menu there: do not steal focus back.
-        if (!isRightClickOutside.current) context.triggerRef.current.focus();
+        context.triggerRef.current.focus();
       })}
       onPointerDownOutside={composeEventHandlers(
         onPointerDownOutside,
         (event) => {
           const original = event.originalEvent;
-          const ctrlLeftClick = original.button === 0 && original.ctrlKey;
-          isRightClickOutside.current = original.button === 2 || ctrlLeftClick;
-          // A right click outside must not close the dialog.
-          if (isRightClickOutside.current) event.preventDefault();
+          // A right click (or Ctrl+click on macOS) outside opens a context menu: it must not close the dialog.
+          if (original.button === 2 || (original.button === 0 && original.ctrlKey)) event.preventDefault();
         },
         { checkForDefaultPrevented: false },
       )}
@@ -290,6 +303,7 @@ interface ContentImplProps extends ContentTypeProps {
 
 function DialogContentImpl({
   ref,
+  forceMounted,
   trapFocus,
   disableOutsidePointerEvents,
   onOpenAutoFocus,
@@ -305,9 +319,24 @@ function DialogContentImpl({
   const composedRef = useComposedRefs(ref, setNode);
   const named = props['aria-label'] !== undefined || props['aria-labelledby'] !== undefined;
 
+  // A force-mounted content stays mounted across open / close, so FocusScope's mount and unmount focus never run:
+  // move focus in on open and back to the trigger on close here.
+  const wasOpen = useRef(context.open);
+  useEffect(() => {
+    if (!forceMounted || !node || wasOpen.current === context.open) return;
+    wasOpen.current = context.open;
+    const active = node.ownerDocument.activeElement;
+    if (context.open && !node.contains(active)) {
+      if (!focusElement(getTabbables(node)[0], { select: true })) focusElement(node);
+    } else if (!context.open && node.contains(active)) {
+      focusElement(context.triggerRef.current);
+    }
+  }, [forceMounted, node, context.open, context.triggerRef]);
+
   useEffect(() => {
     if (!node || named) return;
-    if (!node.ownerDocument.getElementById(context.titleId)) {
+    // Queried inside the content: the title belongs there, and a shadow-root container has no getElementById.
+    if (!node.querySelector(`[id="${context.titleId}"]`)) {
       console.error(
         'DialogContent has no accessible name: render a DialogTitle inside it (hide it with VisuallyHidden if it ' +
           'must not show), or pass aria-label / aria-labelledby. https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/',
@@ -320,8 +349,16 @@ function DialogContentImpl({
       asChild
       loop
       trapped={trapFocus}
-      onMountAutoFocus={onOpenAutoFocus}
-      onUnmountAutoFocus={onCloseAutoFocus}
+      onMountAutoFocus={(event) => {
+        // Force-mounted while closed: do not take focus from the page.
+        if (!context.openRef.current) event.preventDefault();
+        else onOpenAutoFocus?.(event);
+      }}
+      onUnmountAutoFocus={(event) => {
+        // Still open: the content is being swapped (e.g. `modal` toggled), the new one keeps focus.
+        if (context.openRef.current) event.preventDefault();
+        else onCloseAutoFocus?.(event);
+      }}
     >
       <DismissableLayer
         asChild
