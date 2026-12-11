@@ -1,5 +1,11 @@
 # @getnothing/ui
 
+## 0.19.0
+
+### Minor Changes
+
+- e5a8514: Add Meter (experimental): a value in a known range, following the WAI-ARIA meter pattern on a styled `div` (`role="meter"`, `aria-valuetext` from `getValueLabel`). `low`, `high` and `optimum` work as on the native `<meter>` and set `data-state` to `optimum`, `suboptimal` or `critical`; the last two always show an icon, never colour alone. Optional stacked `segments`, described in text by `MeterLegend`. Server-safe, tabular numbers, no tween under reduced motion.
+
 ## 0.18.0
 
 ### Minor Changes
