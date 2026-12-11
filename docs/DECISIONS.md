@@ -146,9 +146,10 @@ settled with the project owner in the founding session of 2026-12-11.
 - **Consequences:** Next/RSC compatibility is no longer proven by the site; it stays covered by the SSR tests of every
   component. `docs/DESIGN.md` keeps describing the site; where it names `apps/site`, read the docs-generated site.
 
-## ADR-020 — Public contracts, breaking changes and deprecations (Proposed)
+## ADR-020 — Public contracts, breaking changes and deprecations (Accepted)
 
-- **Status:** Proposed on 2026-12-11 (UIL-126), awaiting the maintainer's answers. Nothing below is implemented yet.
+- **Status:** Accepted on 2026-12-11 (UIL-126): the maintainer accepted the nine recommendations of the proposal
+  (recorded under *Decisions* below). Implemented in the same change, except the CLI parts (separate task).
 - **Context:** consumers depend on more than the TypeScript API: they write CSS against `--nt-*` tokens, `.nt-*`
   classes and `data-*` attributes, install items by registry id, and script the CLI. Nothing says which of these are
   public, what counts as breaking, or how something is retired: `status` only accepts `experimental` and `stable`
@@ -271,6 +272,62 @@ Markers: `**Breaking:**`, `**Deprecated:**`. `Migration:` is required after eith
 - `validate.ts` accepts `status: 'deprecated'`, requires a valid `deprecated` field whenever an item is deprecated,
   checks that `replacement` exists and that `since < removeIn`, and the registry index and `docs/COMPONENTS.md` show the
   status.
+
+### Decisions (maintainer, 2026-12-11)
+
+1. Before 1.0 a breaking change is a `minor` changeset marked `**Breaking:**`; `major` only from 1.0, which is tied to
+   the stable criteria of UIL-113. CI in 0.x requires the marker, not a major.
+2. Window as in §4: one minor at the earliest in 0.x; the next major and no sooner than three months from 1.0.
+3. Token aliases as in §5 (`--nt-new: var(--nt-old, <value>)`); reads of the old name are listed under Migration and
+   found by a CLI check.
+4. Dev-only `console.warn`, once per name, guarded by `process.env.NODE_ENV`; tokens are flagged in `tokens.json`,
+   the docs, the MCP answers and the CLI check (a separate task in `getnothing/cli`).
+5. Public is what a generated source of truth documents; `PartMeta` gains `className` so part classes enter the
+   snapshot.
+6. A renamed `data-*` value is always breaking and batched; allowed before 1.0 with the `**Breaking:**` marker.
+7. Experimental components are exempt: they may break in any minor with a `**Breaking:**` line.
+8. `registry/contract.json` and its check live in this repository first; a reusable step in `getnothing/config` comes
+   later.
+9. Step 2 as proposed; the CLI work (deprecated registry ids, `nothing add <old>`, the project CSS check) is its own
+   task.
+
+### Implementation
+
+- **Types.** `Deprecation` lives in `src/utils/deprecation.ts` (also exported from `@getnothing/ui/tokens`), with
+  `warnDeprecated(key, message)`. `ComponentMeta.status` accepts `deprecated`; `ComponentMeta`, `PartMeta`,
+  `PropMeta`, `DataAttributeMeta`, component tokens and `TokenDefinition` take an optional `deprecated` field;
+  `PartMeta` takes an optional `className`.
+- **Validation** (`registry/src/generate/validate.ts`): `status: 'deprecated'` if and only if a `deprecated` field;
+  `since` and `removeIn` semver with `since < removeIn`; a non-empty `reason`; `replacement` names something in the
+  same scope (another component, part, prop of the part, attribute of the part, component token). A `className` must
+  be `nt-<slug>` or `nt-<slug>-<part>` and be styled in the component CSS.
+- **Tokens** (`src/tokens/render.ts`). A deprecated token **with** a replacement is no longer declared: its
+  replacement reads it first (`--nt-new: var(--nt-old, <value>)`, nested when several old names lead to one token),
+  the Tailwind bridge keeps the old utility on the replacement, and `tokens.json` lists it with its `deprecated` field.
+  Replacement and old name share tier and category. A deprecated token **without** a replacement stays declared.
+  Themes must set the new name (an old name throws); inside a theme the theme's value wins for both names, as it
+  already did for every token. The library's own CSS may not read a renamed token (a test scans `src/**/*.css`).
+- **Catalogue.** `r/index.json` carries a deprecated component's `deprecated` field; `llms.txt`, `llms-full.txt` and
+  the docs component page mark deprecated components, parts, props, data attributes and component tokens with their
+  replacement.
+- **Snapshot.** `pnpm --filter @getnothing/ui contract` writes `registry/contract.json`: one entry per public name,
+  keyed `<kind> <name>` (`token --nt-primary`, `prop dialog/DialogContent.size`,
+  `export @getnothing/ui#Dialog`, `data-value dialog/DialogContent[data-size=sm]`…), with its status, its parent
+  (a deprecation of a part covers its props) and the details whose change can break.
+- **Check** (`registry/scripts/contract.ts --check`, run by `check-types`, so by CI): the committed snapshot must be
+  up to date; then it is compared with the base branch's: the pull request's base on GitHub Actions (fetched), else
+  `origin/main`, or `$CONTRACT_BASE` (`none` skips). Only changesets added by the change count. Rules:
+  - a stable entry removed, a prop made required, or a token changing tier or category needs a changeset for
+    `@getnothing/ui` marked `**Breaking:**` with at least a `minor` bump (0.x) or a `major` (from 1.0);
+  - a removed entry that was deprecated (itself or a parent) needs the release version to reach its `removeIn`;
+  - a removed component, part, prop, data attribute, part class, token or component token that was never deprecated
+    is refused (§4); data values, which cannot be aliased, only need the `**Breaking:**` changeset, and so do exports
+    that are not parts, themes and subpaths, which have no `deprecated` field in a source of truth yet;
+  - a new deprecation needs a `minor` changeset marked `**Deprecated:**`;
+  - a marked changeset needs a `Migration:` list;
+  - other detail changes (a prop type or default) are printed as notices for the reviewer, not failures.
+- **Not done here:** the CLI parts (deprecated registry ids, `nothing add <old>`, the project CSS check) and filling
+  `className` in the existing metas.
 
 ### Consequences
 
