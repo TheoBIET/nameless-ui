@@ -296,7 +296,7 @@ Headings use `text-wrap: balance`; prose uses `text-wrap: pretty`. Numbers in ta
 
 ### The wordmark
 
-Until the real name exists, the brand is the word **nothing** in lowercase, Recursive at weight 780, tracking
+The name is Nothing: the brand is the word **nothing** in lowercase, Recursive at weight 780, tracking
 -0.04em, in `--nt-text`. No logo glyph, no gradient, no dot accent. It is provisional by design and must be replaceable
 by changing one component.
 
