@@ -1,5 +1,11 @@
 # @getnothing/ui
 
+## 0.5.0
+
+### Minor Changes
+
+- New component: **Input** — a native single-line input with `sm` / `md` / `lg` sizes, an `invalid` state, and `startSlot` / `endSlot` for icons, prefixes, units or buttons inside one focus ring. Ships with **Field** (`Field`, `FieldLabel`, `FieldDescription`, `FieldError`), which wires the control's `id`, `aria-describedby`, `aria-invalid`, `required` and `disabled` and announces late errors politely, and a standalone **Label**.
+
 ## 0.4.1
 
 ### Patch Changes

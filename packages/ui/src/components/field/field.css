@@ -1,0 +1,65 @@
+@layer nothing.components {
+  .nt-field {
+    /* Component tokens: override on any ancestor, a class, or inline style. */
+    --nt-field-gap: var(--nt-space-1-5);
+    --nt-field-description-color: var(--nt-text-muted);
+    --nt-field-description-font-size: var(--nt-text-sm);
+    --nt-field-error-color: var(--nt-danger-text);
+    --nt-field-error-font-size: var(--nt-text-sm);
+
+    display: grid;
+    gap: var(--nt-field-gap);
+    align-content: start;
+    min-width: 0;
+  }
+
+  .nt-label {
+    --nt-label-color: var(--nt-text);
+    --nt-label-font-size: var(--nt-text-md);
+    --nt-label-font-weight: var(--nt-weight-medium);
+    --nt-label-required-color: var(--nt-danger-text);
+
+    color: var(--nt-label-color);
+    font-size: var(--nt-label-font-size);
+    font-weight: var(--nt-label-font-weight);
+    line-height: var(--nt-leading-snug);
+    cursor: default;
+  }
+
+  .nt-label[data-required]::after {
+    /* Decorative: the control carries `required`, so the mark is hidden from assistive technology. */
+    content: ' *' / '';
+    color: var(--nt-label-required-color);
+  }
+
+  .nt-label[data-disabled] {
+    --nt-label-color: var(--nt-text-disabled);
+    cursor: not-allowed;
+  }
+
+  .nt-field-description {
+    margin: 0;
+    color: var(--nt-field-description-color);
+    font-size: var(--nt-field-description-font-size);
+    line-height: var(--nt-leading-snug);
+  }
+
+  .nt-field-error {
+    margin: 0;
+    color: var(--nt-field-error-color);
+    font-size: var(--nt-field-error-font-size);
+    font-weight: var(--nt-weight-medium);
+    line-height: var(--nt-leading-snug);
+  }
+
+  /* A label wrapping its control is clickable as a whole. */
+  .nt-label:has(button, input):not([data-disabled]) {
+    cursor: pointer;
+  }
+
+  @media (forced-colors: active) {
+    .nt-label[data-disabled] {
+      color: GrayText;
+    }
+  }
+}

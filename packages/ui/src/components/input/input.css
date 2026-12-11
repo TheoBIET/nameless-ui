@@ -1,0 +1,146 @@
+@layer nothing.components {
+  .nt-input {
+    /* Component tokens: override on any ancestor, a class, or inline style. */
+    --nt-input-height: var(--nt-control-height-md);
+    --nt-input-padding-x: var(--nt-space-3);
+    --nt-input-gap: var(--nt-space-2);
+    --nt-input-radius: var(--nt-radius-control);
+    --nt-input-font-size: var(--nt-text-md);
+    --nt-input-border-width: var(--nt-border-width);
+    --nt-input-bg: var(--nt-surface);
+    --nt-input-fg: var(--nt-text);
+    --nt-input-border-color: var(--nt-border-control);
+    --nt-input-border-color-hover: var(--nt-text-subtle);
+    --nt-input-placeholder-color: var(--nt-text-subtle);
+    --nt-input-slot-color: var(--nt-text-muted);
+    --nt-input-icon-size: 1.15em;
+    --nt-input-shadow: none;
+
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: var(--nt-input-gap);
+    min-width: 0;
+    min-height: var(--nt-input-height);
+    padding: 0 var(--nt-input-padding-x);
+    border: var(--nt-input-border-width) solid var(--nt-input-border-color);
+    border-radius: var(--nt-input-radius);
+    background-color: var(--nt-input-bg);
+    color: var(--nt-input-fg);
+    box-shadow: var(--nt-input-shadow);
+    font-size: var(--nt-input-font-size);
+    line-height: var(--nt-leading-snug);
+    cursor: text;
+    transition-property: border-color, box-shadow, background-color;
+    transition-duration: var(--nt-duration-fast);
+    transition-timing-function: var(--nt-ease-standard);
+  }
+
+  .nt-input[data-size='sm'] {
+    --nt-input-height: var(--nt-control-height-sm);
+    --nt-input-padding-x: var(--nt-control-padding-sm);
+    --nt-input-gap: var(--nt-space-1-5);
+    --nt-input-font-size: var(--nt-text-sm);
+  }
+
+  .nt-input[data-size='lg'] {
+    --nt-input-height: var(--nt-control-height-lg);
+    --nt-input-padding-x: var(--nt-space-4);
+    --nt-input-font-size: var(--nt-text-lg);
+  }
+
+  .nt-input-field {
+    flex: 1 1 auto;
+    align-self: stretch;
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    letter-spacing: inherit;
+    /* The wrapper draws the focus ring around the whole field, slots included. */
+    outline: none;
+    appearance: none;
+  }
+
+  .nt-input-field::placeholder {
+    color: var(--nt-input-placeholder-color);
+    opacity: 1;
+  }
+
+  .nt-input-slot {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: var(--nt-space-1);
+    color: var(--nt-input-slot-color);
+    white-space: nowrap;
+  }
+
+  .nt-input-slot > svg {
+    width: var(--nt-input-icon-size);
+    height: var(--nt-input-icon-size);
+  }
+
+  /* A button in an end slot (clear, reveal) sits flush with the border. */
+  .nt-input-slot[data-side='end']:has(> button:only-child) {
+    margin-inline-end: calc(var(--nt-input-padding-x) * -0.5);
+  }
+
+  @media (hover: hover) {
+    .nt-input:hover:not([data-disabled], [data-invalid], :focus-within) {
+      --nt-input-border-color: var(--nt-input-border-color-hover);
+    }
+  }
+
+  .nt-input:focus-within {
+    outline: var(--nt-focus-ring);
+    outline-offset: var(--nt-focus-ring-offset);
+  }
+
+  .nt-input[data-invalid] {
+    --nt-input-border-color: var(--nt-danger);
+  }
+
+  .nt-input[data-invalid]:focus-within {
+    outline-color: var(--nt-danger);
+  }
+
+  .nt-input[data-readonly] {
+    --nt-input-bg: var(--nt-surface-subtle);
+  }
+
+  .nt-input[data-disabled] {
+    --nt-input-bg: var(--nt-surface-muted);
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  .nt-input[data-disabled] .nt-input-field {
+    cursor: not-allowed;
+  }
+
+  @media (forced-colors: active) {
+    .nt-input {
+      border-color: FieldText;
+    }
+
+    .nt-input[data-invalid] {
+      border-width: var(--nt-border-width-strong);
+    }
+
+    .nt-input:focus-within {
+      outline-color: Highlight;
+    }
+
+    .nt-input[data-disabled] {
+      border-color: GrayText;
+      color: GrayText;
+      opacity: 1;
+    }
+  }
+}
