@@ -25,6 +25,22 @@ export type {
   CardTitleProps,
   CardVariant,
 } from './components/card/index.ts';
+export {
+  EmptyState,
+  EmptyStateActions,
+  EmptyStateDescription,
+  EmptyStateIcon,
+  EmptyStateTitle,
+} from './components/empty-state/index.ts';
+export type {
+  EmptyStateActionsProps,
+  EmptyStateDescriptionProps,
+  EmptyStateIconProps,
+  EmptyStateProps,
+  EmptyStateTitleLevel,
+  EmptyStateTitleProps,
+  EmptyStateVariant,
+} from './components/empty-state/index.ts';
 export { Text } from './components/text/index.ts';
 export type { TextElement, TextProps, TextSize, TextTone, TextWeight } from './components/text/index.ts';
 export { Heading } from './components/heading/index.ts';

@@ -78,12 +78,13 @@ Status: `planned` · `in progress` · `released (version)`.
 
 ## Data display
 
-| Component | Primitives | Phase | Status                          |
-| --------- | ---------- | ----- | ------------------------------- |
-| Card      | Slot       | 5     | released (0.12.0)               |
-| Meter     | —          | 5     | released (0.19.0), experimental |
+| Component  | Primitives | Phase | Status                          |
+| ---------- | ---------- | ----- | ------------------------------- |
+| Card       | Slot       | 5     | released (0.12.0)               |
+| EmptyState | Slot       | 5     | released (0.21.0)               |
+| Meter      | —          | 5     | released (0.19.0), experimental |
 
-Table · DataTable · List · TreeView · Timeline · Carousel · EmptyState · Stat · Collapsible ·
+Table · DataTable · List · TreeView · Timeline · Carousel · Stat · Collapsible ·
 ScrollArea · AspectRatio — all Phase 5, planned. The Feed primitive (APG feed) is released as `FeedPrimitive`.
 
 ## Feedback

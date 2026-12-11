@@ -1,0 +1,110 @@
+@layer nothing.components {
+  .nt-empty-state {
+    /* Component tokens: override on any ancestor, a class, or inline style. */
+    --nt-empty-state-padding-block: var(--nt-space-8);
+    --nt-empty-state-padding-inline: var(--nt-space-4);
+    --nt-empty-state-gap: var(--nt-space-4);
+    --nt-empty-state-text-gap: var(--nt-space-1-5);
+    --nt-empty-state-text-max-width: 42ch;
+    --nt-empty-state-icon-tile-size: 2.5rem;
+    --nt-empty-state-icon-size: var(--nt-icon-size-lg);
+    --nt-empty-state-icon-bg: var(--nt-surface-muted);
+    --nt-empty-state-icon-fg: var(--nt-text-muted);
+    --nt-empty-state-icon-radius: var(--nt-radius-control);
+    --nt-empty-state-title-size: var(--nt-text-md);
+    --nt-empty-state-title-weight: var(--nt-font-weight-heading);
+    --nt-empty-state-description-color: var(--nt-text-muted);
+    --nt-empty-state-description-size: var(--nt-text-sm);
+    --nt-empty-state-actions-gap: var(--nt-space-2);
+
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--nt-empty-state-gap);
+    min-width: 0;
+    padding: var(--nt-empty-state-padding-block) var(--nt-empty-state-padding-inline);
+    text-align: center;
+  }
+
+  .nt-empty-state[data-variant='page'] {
+    --nt-empty-state-padding-block: var(--nt-space-16);
+    --nt-empty-state-padding-inline: var(--nt-space-6);
+    --nt-empty-state-gap: var(--nt-space-5);
+    --nt-empty-state-text-gap: var(--nt-space-2);
+    --nt-empty-state-text-max-width: 48ch;
+    --nt-empty-state-icon-tile-size: 3.5rem;
+    --nt-empty-state-icon-size: 1.75rem;
+    --nt-empty-state-title-size: var(--nt-text-xl);
+    --nt-empty-state-description-size: var(--nt-text-md);
+    --nt-empty-state-actions-gap: var(--nt-space-3);
+  }
+
+  /*
+   * The tile. A transparent border keeps its edge visible in forced colors, where backgrounds are dropped. Any SVG is
+   * sized to the icon size, whatever its width and height attributes say.
+   */
+  .nt-empty-state-icon {
+    box-sizing: border-box;
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    inline-size: var(--nt-empty-state-icon-tile-size);
+    block-size: var(--nt-empty-state-icon-tile-size);
+    border: var(--nt-border-width) solid transparent;
+    border-radius: var(--nt-empty-state-icon-radius);
+    background-color: var(--nt-empty-state-icon-bg);
+    color: var(--nt-empty-state-icon-fg);
+    font-size: var(--nt-empty-state-icon-size);
+  }
+
+  .nt-empty-state-icon > svg {
+    inline-size: 1em;
+    block-size: 1em;
+  }
+
+  .nt-empty-state-title {
+    max-inline-size: var(--nt-empty-state-text-max-width);
+    margin: 0;
+    font-family: var(--nt-font-family-display);
+    font-size: var(--nt-empty-state-title-size);
+    font-weight: var(--nt-empty-state-title-weight);
+    letter-spacing: var(--nt-heading-letter-spacing);
+    line-height: var(--nt-leading-snug);
+    overflow-wrap: anywhere;
+    text-wrap: balance;
+  }
+
+  .nt-empty-state-description {
+    max-inline-size: var(--nt-empty-state-text-max-width);
+    margin: 0;
+    color: var(--nt-empty-state-description-color);
+    font-size: var(--nt-empty-state-description-size);
+    line-height: var(--nt-leading-normal);
+    overflow-wrap: anywhere;
+    text-wrap: pretty;
+  }
+
+  /* The title and its description read as one unit: a smaller gap than between the other parts. */
+  .nt-empty-state-title + .nt-empty-state-description {
+    margin-block-start: calc(var(--nt-empty-state-text-gap) - var(--nt-empty-state-gap));
+  }
+
+  .nt-empty-state-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: var(--nt-empty-state-actions-gap);
+    max-inline-size: 100%;
+  }
+
+  @media (forced-colors: active) {
+    .nt-empty-state-icon {
+      border-color: CanvasText;
+      color: CanvasText;
+    }
+  }
+}
