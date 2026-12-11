@@ -1,5 +1,11 @@
 # @getnothing/ui
 
+## 0.20.1
+
+### Patch Changes
+
+- 93b48a8: The documentation site reads in English, French and Spanish, component pages included: each component's prose is translated in `<slug>.meta.fr.ts` and `<slug>.meta.es.ts` next to its meta. The registry never installs those files.
+
 ## 0.20.0
 
 ### Minor Changes
