@@ -1,5 +1,5 @@
 <div align="center">
-  <h1>nameless</h1>
+  <h1>nothing</h1>
   <p><strong>Accessible React components whose whole look lives in one CSS file.</strong></p>
   <p>Headless primitives, styled components, 1,512 icons and themes made of plain CSS custom properties.<br />Change a dozen values in <code>:root</code> and every button, dialog and menu follows.</p>
   <p><a href="https://getnothing.github.io/ui/">Website</a> · <a href="https://getnothing.github.io/ui/storybook/">Storybook</a> · <a href="docs/ROADMAP.md">Roadmap</a></p>
@@ -17,11 +17,11 @@
 -->
 
 > [!NOTE]
-> Early development — 0.x, APIs may change. "Nameless UI" is a placeholder name until the project gets its real one.
+> Early development — 0.x, APIs may change. "Nothing UI" is a placeholder name until the project gets its real one.
 
 ## What it is
 
-Nameless UI is an open-source design system for React 19. It ships as one package with three layers you can stop at:
+Nothing UI is an open-source design system for React 19. It ships as one package with three layers you can stop at:
 
 - **Primitives.** Headless, accessible building blocks (focus scope, dismissable layer, roving focus, popper, portal,
   presence…) that follow the WAI-ARIA Authoring Practices and carry no styles.
@@ -47,7 +47,7 @@ over the library without `!important`.
 ## Quick start
 
 ```sh
-pnpm add @theobiet/nameless-ui
+pnpm add @getnothing/ui
 ```
 
 Until the package is on the npm registry, install the tarball attached to the latest
@@ -56,15 +56,15 @@ Until the package is on the npm registry, install the tarball attached to the la
 Import the stylesheet once, at the root of your app:
 
 ```tsx
-import '@theobiet/nameless-ui/styles.css';
-import { Button } from '@theobiet/nameless-ui';
+import '@getnothing/ui/styles.css';
+import { Button } from '@getnothing/ui';
 
 export function Save() {
   return <Button>Save changes</Button>;
 }
 ```
 
-The headless primitives live at `@theobiet/nameless-ui/primitives`.
+The headless primitives live at `@getnothing/ui/primitives`.
 
 ### Theming
 
@@ -72,20 +72,20 @@ Your identity is one `:root` block. Each colour is a light and dark pair:
 
 ```css
 :root {
-  --nl-background: light-dark(#fbfaf7, #131416);
-  --nl-foreground: light-dark(#1d1b18, #ecebe7);
-  --nl-primary: light-dark(#0e5a85, #8ccfe8);
-  --nl-primary-foreground: light-dark(#ffffff, #0b2532);
-  --nl-font-family: 'Inter Variable', system-ui, sans-serif;
-  --nl-radius: 0.75rem;
-  --nl-density: 0.9;
-  --nl-motion-scale: 0.8;
+  --nt-background: light-dark(#fbfaf7, #131416);
+  --nt-foreground: light-dark(#1d1b18, #ecebe7);
+  --nt-primary: light-dark(#0e5a85, #8ccfe8);
+  --nt-primary-foreground: light-dark(#ffffff, #0b2532);
+  --nt-font-family: 'Inter Variable', system-ui, sans-serif;
+  --nt-radius: 0.75rem;
+  --nt-density: 0.9;
+  --nt-motion-scale: 0.8;
 }
 ```
 
 Hover states, soft backgrounds, borders, the type scale, spacing and shadows are derived from these with `calc()` and
 `color-mix()`. Override any derived token directly when you need to. Mode follows the system; force it with
-`data-nl-mode="light"` or `"dark"` on any element.
+`data-nt-mode="light"` or `"dark"` on any element.
 
 ### Tailwind v4
 
@@ -93,20 +93,20 @@ Import the bridge **after** Tailwind, and instead of `styles.css`, not in additi
 
 ```css
 @import 'tailwindcss';
-@import '@theobiet/nameless-ui/tailwind.css';
+@import '@getnothing/ui/tailwind.css';
 ```
 
 The bridge loads the library inside Tailwind's `components` layer (above preflight, below utilities) and exposes the
-tokens as utilities: `bg-nl-primary`, `text-nl-primary-foreground`, `rounded-nl-md`, `shadow-nl-lg`.
+tokens as utilities: `bg-nt-primary`, `text-nt-primary-foreground`, `rounded-nt-md`, `shadow-nt-lg`.
 
 ## Themes
 
 A theme is one CSS file, applied with an attribute on any element. Several themes can live on the same page.
 
 ```tsx
-import '@theobiet/nameless-ui/themes/editorial.css';
+import '@getnothing/ui/themes/editorial.css';
 
-<html data-nl-theme="editorial">…</html>;
+<html data-nt-theme="editorial">…</html>;
 ```
 
 | Theme           | Character                                                                              |
@@ -125,7 +125,7 @@ Every theme passes a WCAG contrast test in light and dark mode in CI. More are o
 React components; `IconProvider` sets the defaults for a subtree.
 
 ```tsx
-import { GearIcon, IconProvider } from '@theobiet/nameless-ui/icons';
+import { GearIcon, IconProvider } from '@getnothing/ui/icons';
 
 <IconProvider variant="duotone" size={20}>
   <GearIcon title="Settings" />
@@ -136,18 +136,18 @@ Icons live in [`packages/icons`](packages/icons) and ship as the `./icons` entry
 
 ## Packages and project layout
 
-| Package                     | What it is                                                                            |
-| --------------------------- | ------------------------------------------------------------------------------------- |
-| `@theobiet/nameless-ui`     | The runtime: components, primitives, tokens, themes, icons (through subpath exports). |
-| `@theobiet/nameless-ui-cli` | Planned: the `nameless` binary (`init`, `add`, `theme`, `diff`) and the MCP server.   |
+| Package           | What it is                                                                            |
+| ----------------- | ------------------------------------------------------------------------------------- |
+| `@getnothing/ui`  | The runtime: components, primitives, tokens, themes, icons (through subpath exports). |
+| `@getnothing/cli` | Planned: the `nothing` binary (`init`, `add`, `theme`, `diff`) and the MCP server.    |
 
 ```text
-nameless-ui/
+ui/
 ├── apps/
 │   ├── site/              the official site (Next.js static export), in progress
 │   └── storybook/         Storybook, in progress
 ├── packages/
-│   ├── nameless-ui/       the runtime package: utils, primitives, components, tokens, themes
+│   ├── ui/                the runtime package: utils, primitives, components, tokens, themes
 │   ├── icons/             the icon set (built and maintained by the icon agent)
 │   └── typescript/        shared tsconfig presets
 └── docs/                  architecture, decisions, roadmap, progress, design direction
@@ -159,7 +159,7 @@ way.
 
 ## Built by AI
 
-Nameless UI is developed by AI agents. An orchestrator ([Claude Code](https://claude.com/claude-code)) splits the work
+Nothing UI is developed by AI agents. An orchestrator ([Claude Code](https://claude.com/claude-code)) splits the work
 into tasks, gives each one to an agent in its own git worktree and branch, and merges the pull request once CI and an
 agent code review pass. The icon set is built by a [Codex](https://openai.com/codex) agent, sole writer of
 `packages/icons`. The maintainer decides what gets built and reviews each session's work as a whole. Humans and agents

@@ -1,5 +1,5 @@
 {
-  "extends": "@nameless-ui/typescript/base.json",
+  "extends": "@getnothing/typescript/base.json",
   "compilerOptions": {
     "types": ["node", "vitest/globals"]
   },

@@ -18,9 +18,9 @@ export const TypeScale: Story = {
             display: 'grid',
             gridTemplateColumns: 'minmax(10rem, 14rem) 1fr',
             alignItems: 'baseline',
-            gap: 'var(--nl-space-4)',
-            paddingBlock: 'var(--nl-space-2)',
-            borderBlockEnd: '1px solid var(--nl-border)',
+            gap: 'var(--nt-space-4)',
+            paddingBlock: 'var(--nt-space-2)',
+            borderBlockEnd: '1px solid var(--nt-border)',
           }}
         >
           <TokenLabel token={token} />
@@ -35,11 +35,11 @@ export const Families: Story = {
   render: () => (
     <Section title="Font families and weights">
       {[
-        ['--nl-font-family', 'Body'],
-        ['--nl-font-family-display', 'Display'],
-        ['--nl-font-family-mono', 'Mono'],
+        ['--nt-font-family', 'Body'],
+        ['--nt-font-family-display', 'Display'],
+        ['--nt-font-family-mono', 'Mono'],
       ].map(([variable, label]) => (
-        <p key={variable} style={{ fontFamily: `var(${variable})`, fontSize: 'var(--nl-text-lg)', margin: 0 }}>
+        <p key={variable} style={{ fontFamily: `var(${variable})`, fontSize: 'var(--nt-text-lg)', margin: 0 }}>
           {label}: Pack my box with five dozen liquor jugs <code>({variable})</code>
         </p>
       ))}

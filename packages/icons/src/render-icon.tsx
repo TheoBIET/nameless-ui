@@ -26,7 +26,7 @@ export function IconSvg({
       {...props}
       viewBox="0 0 24 24"
       fill="currentColor"
-      className={['nl-icon', className].filter(Boolean).join(' ')}
+      className={['nt-icon', className].filter(Boolean).join(' ')}
       data-variant={resolvedVariant}
       role={labelled ? 'img' : undefined}
       aria-hidden={labelled ? undefined : true}
@@ -34,7 +34,7 @@ export function IconSvg({
       {labelled && <title>{title}</title>}
       <g transform="scale(0.09375)">
         {geometry[resolvedVariant].map(({ d, secondary }, index) => (
-          <path key={index} d={d} style={secondary ? { opacity: 'var(--nl-icon-duotone-opacity, 0.2)' } : undefined} />
+          <path key={index} d={d} style={secondary ? { opacity: 'var(--nt-icon-duotone-opacity, 0.2)' } : undefined} />
         ))}
       </g>
       {children}

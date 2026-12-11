@@ -48,7 +48,7 @@ describe('published catalog', () => {
     expect(svg.getAttribute('aria-hidden')).toBeNull();
     expect(svg.getAttribute('width')).toBe('32');
     expect(svg.getAttribute('color')).toBe('red');
-    expect(svg.getAttribute('class')).toBe('nl-icon custom');
+    expect(svg.getAttribute('class')).toBe('nt-icon custom');
     expect(ref.current).toBe(svg);
   });
 
@@ -114,7 +114,7 @@ describe('published catalog', () => {
         <catalog.GearIcon title="Settings" />
       </catalog.IconProvider>,
     );
-    expect(html).toContain('var(--nl-icon-duotone-opacity, 0.2)');
+    expect(html).toContain('var(--nt-icon-duotone-opacity, 0.2)');
     expect(html).toContain('width="1em"');
     expect(html).toContain('<title>Settings</title>');
   });
@@ -143,10 +143,10 @@ describe('published catalog', () => {
           name: 'consumer-entry',
           resolveId(id) {
             if (id === 'virtual-entry') return '\0entry';
-            if (id === '@nameless-ui/icons') return resolve('dist/index.js');
+            if (id === '@getnothing/icons') return resolve('dist/index.js');
           },
           load(id) {
-            if (id === '\0entry') return "export { GearIcon } from '@nameless-ui/icons';";
+            if (id === '\0entry') return "export { GearIcon } from '@getnothing/icons';";
           },
         },
       ],

@@ -1,12 +1,12 @@
 # AGENTS.md
 
-Guide for every agent and human working on Nameless UI. Read this, then [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)
+Guide for every agent and human working on Nothing UI. Read this, then [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)
 and [docs/DECISIONS.md](docs/DECISIONS.md). [docs/PROGRESS.md](docs/PROGRESS.md) says where things stand.
 
 ## Ground rules
 
 - **Everything in the repository is in English**: code, comments, docs, commits, PRs, task descriptions.
-- Never re-create what exists: check `packages/nameless-ui/src/primitives` and `components` first.
+- Never re-create what exists: check `packages/ui/src/primitives` and `components` first.
 - No new runtime dependency without an ADR in `docs/DECISIONS.md`. Today the only one is `@floating-ui/dom`.
 - Accessibility and robustness are never traded for speed. Follow the WAI-ARIA Authoring Practices and native
   browser behaviour.
@@ -25,12 +25,12 @@ pnpm changeset        # describe a user-facing change
 ## Where things go
 
 ```text
-packages/nameless-ui/src/
+packages/ui/src/
 ├── utils/<name>.ts                     tiny helpers, no React components
 ├── primitives/<name>/                  headless primitive: <name>.tsx, <name>.test.tsx, index.ts
 └── components/<name>/                  styled component:
     ├── <name>.tsx                      React implementation (flat named exports: Dialog, DialogTrigger…)
-    ├── <name>.css                      styles in @layer nameless.components, component tokens at the top
+    ├── <name>.css                      styles in @layer nothing.components, component tokens at the top
     ├── <name>.meta.ts                  metadata: description, props, examples, a11y, deps, tokens
     ├── <name>.test.tsx                 unit + interaction tests
     ├── <name>.stories.tsx              Storybook stories
@@ -43,14 +43,14 @@ packages/nameless-ui/src/
 - Files that use state, effects or event handlers start with `'use client';`. Keep stateless parts server-safe.
 - Imports use explicit `.ts` / `.tsx` extensions (rewritten to `.js` on build).
 - Props: extend the native element props (`ComponentProps<'button'>`), spread the rest on the DOM node, merge
-  `className` with `cx('nl-<name>', className)`, compose user event handlers instead of replacing them.
+  `className` with `cx('nt-<name>', className)`, compose user event handlers instead of replacing them.
 - Controlled and uncontrolled: `value` / `defaultValue` / `onValueChange` (or `open` / `defaultOpen` /
   `onOpenChange`, `checked` / `defaultChecked` / `onCheckedChange`) through `useControllableState`.
 - `asChild` on parts that render a single element the user may want to swap.
 - State goes out through data attributes: `data-state`, `data-disabled`, `data-orientation`, `data-side`,
   `data-align`, `data-highlighted`, `data-placeholder`. Styling hooks go through `data-variant`, `data-size`,
   `data-tone`.
-- CSS: classes `nl-<component>` and `nl-<component>-<part>`; component tokens `--nl-<component>-<property>`;
+- CSS: classes `nt-<component>` and `nt-<component>-<part>`; component tokens `--nt-<component>-<property>`;
   only semantic tokens inside component rules, never raw colours. Respect `prefers-reduced-motion` (motion tokens
   handle it) and `forced-colors`.
 - Focus: `:focus-visible` with the shared focus-ring tokens. Never remove an outline without a replacement.

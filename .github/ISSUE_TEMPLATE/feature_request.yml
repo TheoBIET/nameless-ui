@@ -1,5 +1,5 @@
 name: Feature request
-description: Suggest an improvement to an existing part of Nameless UI.
+description: Suggest an improvement to an existing part of Nothing UI.
 labels: [enhancement]
 body:
   - type: textarea

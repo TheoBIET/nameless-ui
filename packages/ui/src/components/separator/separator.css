@@ -1,0 +1,82 @@
+@layer nothing.components {
+  .nt-separator {
+    /* Component tokens: override on any ancestor, a class, or inline style. */
+    --nt-separator-color: var(--nt-border);
+    --nt-separator-thickness: var(--nt-border-width);
+    --nt-separator-gap: var(--nt-space-3);
+    --nt-separator-margin: 0;
+    --nt-separator-label-color: var(--nt-text-muted);
+    --nt-separator-label-font-size: var(--nt-text-sm);
+
+    flex-shrink: 0;
+    margin: var(--nt-separator-margin);
+    background-color: var(--nt-separator-color);
+  }
+
+  .nt-separator[data-orientation='horizontal'] {
+    width: 100%;
+    height: var(--nt-separator-thickness);
+  }
+
+  .nt-separator[data-orientation='vertical'] {
+    align-self: stretch;
+    width: var(--nt-separator-thickness);
+    min-height: 1em;
+  }
+
+  /* Labelled: the wrapper itself is transparent, the lines are pseudo-elements around the label. */
+  .nt-separator[data-labelled] {
+    display: flex;
+    align-items: center;
+    gap: var(--nt-separator-gap);
+    background-color: transparent;
+    color: var(--nt-separator-label-color);
+    font-size: var(--nt-separator-label-font-size);
+    line-height: var(--nt-leading-snug);
+  }
+
+  .nt-separator[data-labelled][data-orientation='horizontal'] {
+    height: auto;
+  }
+
+  .nt-separator[data-labelled][data-orientation='vertical'] {
+    flex-direction: column;
+    width: auto;
+    min-height: 4em;
+  }
+
+  .nt-separator[data-labelled]::before,
+  .nt-separator[data-labelled]::after {
+    content: '';
+    flex: 1 1 0;
+    background-color: var(--nt-separator-color);
+  }
+
+  .nt-separator[data-labelled][data-orientation='horizontal']::before,
+  .nt-separator[data-labelled][data-orientation='horizontal']::after {
+    height: var(--nt-separator-thickness);
+  }
+
+  .nt-separator[data-labelled][data-orientation='vertical']::before,
+  .nt-separator[data-labelled][data-orientation='vertical']::after {
+    width: var(--nt-separator-thickness);
+  }
+
+  .nt-separator-label {
+    flex-shrink: 0;
+  }
+
+  @media (forced-colors: active) {
+    .nt-separator,
+    .nt-separator[data-labelled]::before,
+    .nt-separator[data-labelled]::after {
+      background-color: CanvasText;
+      forced-color-adjust: none;
+    }
+
+    .nt-separator[data-labelled] {
+      background-color: transparent;
+      color: CanvasText;
+    }
+  }
+}

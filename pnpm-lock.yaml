@@ -193,14 +193,14 @@ importers:
 
   apps/storybook:
     dependencies:
-      '@nameless-ui/icons':
+      '@getnothing/icons':
         specifier: workspace:*
         version: link:../../packages/icons
-      '@theobiet/nameless-ui':
+      '@getnothing/ui':
         specifier: workspace:*
-        version: link:../../packages/nameless-ui
+        version: link:../../packages/ui
     devDependencies:
-      '@nameless-ui/typescript':
+      '@getnothing/typescript':
         specifier: workspace:*
         version: link:../../packages/typescript
       '@storybook/addon-a11y':
@@ -254,7 +254,7 @@ importers:
 
   packages/icons:
     devDependencies:
-      '@nameless-ui/typescript':
+      '@getnothing/typescript':
         specifier: workspace:*
         version: link:../typescript
       '@phosphor-icons/core':
@@ -285,16 +285,36 @@ importers:
         specifier: 5.1.2
         version: 5.1.2(@types/node@26.6.12)(@vitest/browser-playwright@5.1.2)(@vitest/ui@5.1.2)(jsdom@31.1.0)(vite@8.4.2(@types/node@26.6.12)(esbuild@0.28.2)(yaml@2.9.1))
 
-  packages/nameless-ui:
+  packages/registry:
+    devDependencies:
+      '@getnothing/icons':
+        specifier: workspace:*
+        version: link:../icons
+      '@getnothing/typescript':
+        specifier: workspace:*
+        version: link:../typescript
+      '@getnothing/ui':
+        specifier: workspace:*
+        version: link:../ui
+      '@types/node':
+        specifier: ^26.6.12
+        version: 26.6.12
+      vitest:
+        specifier: ^5.1.2
+        version: 5.1.2(@types/node@26.6.12)(@vitest/browser-playwright@5.1.2)(@vitest/ui@5.1.2)(jsdom@31.1.0)(vite@8.4.2(@types/node@26.6.12)(esbuild@0.28.2)(yaml@2.9.1))
+
+  packages/typescript: {}
+
+  packages/ui:
     dependencies:
       '@floating-ui/dom':
         specifier: ^1.8.0
         version: 1.8.0
     devDependencies:
-      '@nameless-ui/icons':
+      '@getnothing/icons':
         specifier: workspace:*
         version: link:../icons
-      '@nameless-ui/typescript':
+      '@getnothing/typescript':
         specifier: workspace:*
         version: link:../typescript
       '@storybook/react-vite':
@@ -333,26 +353,6 @@ importers:
       vitest:
         specifier: ^5.1.2
         version: 5.1.2(@types/node@26.6.12)(@vitest/browser-playwright@5.1.2)(@vitest/ui@5.1.2)(jsdom@31.1.0)(vite@8.4.2(@types/node@26.6.12)(esbuild@0.28.2)(yaml@2.9.1))
-
-  packages/registry:
-    devDependencies:
-      '@nameless-ui/icons':
-        specifier: workspace:*
-        version: link:../icons
-      '@nameless-ui/typescript':
-        specifier: workspace:*
-        version: link:../typescript
-      '@theobiet/nameless-ui':
-        specifier: workspace:*
-        version: link:../nameless-ui
-      '@types/node':
-        specifier: ^26.6.12
-        version: 26.6.12
-      vitest:
-        specifier: ^5.1.2
-        version: 5.1.2(@types/node@26.6.12)(@vitest/browser-playwright@5.1.2)(@vitest/ui@5.1.2)(jsdom@31.1.0)(vite@8.4.2(@types/node@26.6.12)(esbuild@0.28.2)(yaml@2.9.1))
-
-  packages/typescript: {}
 
 packages:
 

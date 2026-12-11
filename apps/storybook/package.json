@@ -1,8 +1,8 @@
 {
-  "name": "@nameless-ui/storybook",
+  "name": "@getnothing/storybook",
   "version": "0.0.0",
   "private": true,
-  "description": "Storybook for Nameless UI: foundations, component stories and story tests",
+  "description": "Storybook for Nothing UI: foundations, component stories and story tests",
   "license": "MIT",
   "type": "module",
   "scripts": {
@@ -12,11 +12,11 @@
     "test": "vitest run --project storybook"
   },
   "dependencies": {
-    "@nameless-ui/icons": "workspace:*",
-    "@theobiet/nameless-ui": "workspace:*"
+    "@getnothing/icons": "workspace:*",
+    "@getnothing/ui": "workspace:*"
   },
   "devDependencies": {
-    "@nameless-ui/typescript": "workspace:*",
+    "@getnothing/typescript": "workspace:*",
     "@storybook/addon-a11y": "^11.0.4",
     "@storybook/addon-docs": "^11.0.4",
     "@storybook/addon-vitest": "^11.0.4",

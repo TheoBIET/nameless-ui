@@ -1,6 +1,6 @@
 # Contributing
 
-Thanks for helping. Nameless UI is young and moves fast; small, focused pull requests are the easiest to land.
+Thanks for helping. Nothing UI is young and moves fast; small, focused pull requests are the easiest to land.
 
 ## Setup
 

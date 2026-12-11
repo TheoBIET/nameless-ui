@@ -30,12 +30,14 @@ jobs:
           node-version-file: .nvmrc
           cache: pnpm
       - run: pnpm install --frozen-lockfile
+      # Empty base path once the custom domain (getnothing.dev) is active, `/ui` on getnothing.github.io.
+      - id: pages
+        uses: actions/configure-pages@v5
       - run: pnpm build
         env:
-          PAGES_BASE_PATH: /ui
+          PAGES_BASE_PATH: ${{ steps.pages.outputs.base_path }}
       - name: Assemble
         run: node scripts/assemble-pages.ts _site
-      - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site

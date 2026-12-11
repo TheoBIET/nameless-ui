@@ -40,7 +40,7 @@ describe('generated registry (real sources)', () => {
     expect(result.files.has('r/tokens.json')).toBe(true);
     expect(result.files.has('r/themes/neutral.css')).toBe(true);
     expect(result.files.has('r/icons.json')).toBe(true);
-    expect(result.files.get('llms.txt')).toMatch(/^# Nameless UI/);
+    expect(result.files.get('llms.txt')).toMatch(/^# Nothing UI/);
   });
 
   // Budget: ~40 KB per 12 components (3.4 KB each) plus 8 KB fixed for install, theming and tokens. llms-full.txt is

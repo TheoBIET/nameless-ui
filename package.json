@@ -1,8 +1,8 @@
 {
-  "name": "nameless-ui-monorepo",
+  "name": "nothing-ui-monorepo",
   "version": "0.0.0",
   "private": true,
-  "description": "Nameless UI — an open-source, AI-first, primitive-first React design system",
+  "description": "Nothing UI — an open-source, AI-first, primitive-first React design system",
   "license": "MIT",
   "author": "Théo BIET",
   "repository": {
@@ -14,8 +14,8 @@
     "build": "turbo run build",
     "check-types": "tsc -p tsconfig.json && turbo run check-types",
     "lint": "oxlint",
-    "test": "turbo run test --filter=!@nameless-ui/storybook",
-    "test:stories": "turbo run test --filter=@nameless-ui/storybook",
+    "test": "turbo run test --filter=!@getnothing/storybook",
+    "test:stories": "turbo run test --filter=@getnothing/storybook",
     "format": "oxfmt",
     "format:check": "oxfmt --check",
     "check": "pnpm format:check && pnpm build && pnpm lint && pnpm check-types && pnpm test",

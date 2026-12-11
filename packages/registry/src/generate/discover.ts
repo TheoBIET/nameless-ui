@@ -7,7 +7,7 @@ import type { ComponentMeta } from '../types.ts';
 
 export const REGISTRY_ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 export const REPO_ROOT = join(REGISTRY_ROOT, '..', '..');
-export const RUNTIME_ROOT = join(REPO_ROOT, 'packages', 'nameless-ui');
+export const RUNTIME_ROOT = join(REPO_ROOT, 'packages', 'ui');
 export const SRC = join(RUNTIME_ROOT, 'src');
 
 /** Files that are never installed: tests, stories, the metadata itself. */

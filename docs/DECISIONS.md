@@ -3,20 +3,18 @@
 Architecture decision log. Newest at the bottom. Each entry: context, decision, consequences. Decisions 001–014 were
 settled with the project owner in the founding session of 2026-12-11.
 
-## ADR-001 — Placeholder name "Nameless UI"
+## ADR-001 — Working name (superseded by ADR-016)
 
 - **Context:** "Slate UI" collides with the `@slate-ui` npm scope, the `slate-ui` GitHub org and the Slate.js editor;
   "Untitled UI" is an established commercial design system.
-- **Decision:** work under the placeholder **Nameless UI**. Packages `@theobiet/nameless-ui` and
-  `@theobiet/nameless-ui-cli`, binary `nameless`, CSS prefix `nl`, repo `TheoBIET/nameless-ui` (moved to
-  `getnothing/ui` on 2026-12-11; site at https://getnothing.github.io/ui/).
-- **Consequences:** the final rename is planned work: the prefix lives in one constant for generated files and the CLI
-  can rewrite it in installed source.
+- **Decision:** the project started as "Nameless UI" (`@theobiet/nameless-ui`, prefix `nl`, repo
+  `TheoBIET/nameless-ui`). Versions 0.1.0 to 0.4.0 were released under that name.
+- **Consequences:** the prefix lives in one constant for generated files, so the rename in ADR-016 was scripted.
 
 ## ADR-002 — Plain CSS in cascade layers, data-attribute variants
 
-- **Decision:** components ship plain CSS inside `@layer nameless.*`; variants and states are data attributes; class
-  names use `nl-`. No CSS-in-JS, no CSS Modules, no Tailwind dependency.
+- **Decision:** components ship plain CSS inside `@layer nothing.*`; variants and states are data attributes; class
+  names use `nt-`. No CSS-in-JS, no CSS Modules, no Tailwind dependency.
 - **Why:** zero consumer build step, RSC-safe, copy-paste friendly for the source registry, readable by agents, and any
   unlayered user CSS or Tailwind utility wins without `!important`.
 
@@ -77,7 +75,7 @@ settled with the project owner in the founding session of 2026-12-11.
 
 ## ADR-013 — Themes scoped by attribute
 
-- **Decision:** `data-nl-theme="<name>"` scopes a theme; Neutral is the `:root` default. Several themes can coexist on
+- **Decision:** `data-nt-theme="<name>"` scopes a theme; Neutral is the `:root` default. Several themes can coexist on
   one page (Storybook, site comparisons, demo apps) without JSX changes.
 
 ## ADR-014 — First themes: Neutral, Neo Brutalist, Editorial; Glass postponed
@@ -95,3 +93,14 @@ settled with the project owner in the founding session of 2026-12-11.
   hand-written lists.
 - **Consequence:** no extra dependency and a fast build; exotic prop type shapes (mapped or conditional types) must be
   avoided in public props or documented by name in the sources.
+
+## ADR-016 — Final name: nothing ui
+
+- **Context:** the owner created the `getnothing` GitHub organisation and bought `getnothing.dev`.
+- **Decision:** the brand is **nothing ui** (lowercase wordmark; "Nothing UI" in prose). Repo `getnothing/ui`
+  (transferred, so history, pull requests, releases and old URLs are kept). Packages `@getnothing/ui` (runtime) and
+  `@getnothing/cli` (binary `nothing`, MCP server); private workspace packages use the same scope. CSS prefix `nt`
+  (`.nt-*`, `--nt-*`, `data-nt-*`), cascade layer `@layer nothing`. The runtime package lives in `packages/ui`. Site:
+  `https://getnothing.dev`.
+- **Consequences:** fixed versioning continues from 0.4.0 under the new package name. "Nothing" is also a consumer
+  electronics brand; acceptable for an open-source UI library, kept in mind if the project ever ships a product.
