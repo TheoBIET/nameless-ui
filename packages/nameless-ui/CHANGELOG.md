@@ -1,0 +1,7 @@
+# @theobiet/nameless-ui
+
+## 0.1.0
+
+### Minor Changes
+
+- ebb7bed: First public component: **Button** — solid, soft, outline, ghost and link variants; primary, neutral and danger tones; three sizes; loading state that keeps focus, width and accessible name; `focusableWhenDisabled`; decorative `startIcon` / `endIcon`; `asChild` for links. Ships with the foundations it builds on: three-tier design tokens, Neutral / Neo Brutalist / Editorial themes (light and dark), the Tailwind v4 bridge, the headless primitives at `@theobiet/nameless-ui/primitives` and 1,512 icons in six styles at `@theobiet/nameless-ui/icons`.
