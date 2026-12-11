@@ -68,7 +68,7 @@ export const meta: ComponentMeta = {
       name: 'FieldError',
       element: 'p',
       description:
-        'Error message, rendered only while the field is invalid, added to `aria-describedby` and announced through a polite live region.',
+        'Error message, rendered only while the field is invalid, added to `aria-describedby` and announced politely through the shared live announcer.',
       props: [],
     },
     {
@@ -114,7 +114,7 @@ const [error, setError] = useState('');
     notes: [
       'The label is a native `<label for>`: it names the control and extends its click target.',
       '`aria-describedby` lists only the description and error that are actually rendered.',
-      'An error that appears after interaction is announced once through `aria-live="polite"` (never `role="alert"`, which would interrupt typing and be read twice with the description); an error present on first render is read with the control.',
+      'An error that appears after interaction, or whose text changes, is announced politely through the shared live announcer (`announce()`), which a modal does not hide (never `role="alert"`, which would interrupt typing); an error present on first render is read with the control.',
       'The required asterisk is decorative (`content: "*" / ""`); the control carries the native `required` state.',
       'A control rendered with its own `id` registers it, so the label keeps pointing at it.',
     ],

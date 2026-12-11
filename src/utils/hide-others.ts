@@ -1,6 +1,18 @@
 import { ANNOUNCER_ATTRIBUTE } from './announce.ts';
 import { shared } from './shared.ts';
 
+const ALWAYS_VISIBLE = `script, style, template, [aria-live], [${ANNOUNCER_ATTRIBUTE}]`;
+
+/**
+ * Whether `hideOthers` must leave `element` alone: live regions and the shared announcer, so messages still reach the
+ * user while a modal is open, and elements that render nothing. Every way of hiding the page around a modal goes
+ * through it: `aria-hidden` today, and `inert` or the hiding of nodes added after the modal opened when they come.
+ * The announcer is inserted lazily by the first `announce()`, possibly while a modal is already open.
+ */
+export function isAlwaysVisible(element: Element): boolean {
+  return element.matches(ALWAYS_VISIBLE);
+}
+
 /**
  * Hides everything outside `targets` from assistive technology (`aria-hidden="true"` on the siblings of each
  * ancestor, up to <body>). Nested calls are ref-counted. Returns an undo function. Elements added to the DOM later
@@ -23,7 +35,7 @@ export function hideOthers(...targets: Element[]): () => void {
         if (!targets.includes(child)) walk(child);
         continue;
       }
-      if (child.matches(`script, style, template, [aria-live], [${ANNOUNCER_ATTRIBUTE}]`)) continue;
+      if (isAlwaysVisible(child)) continue;
       const count = counts.get(child) ?? 0;
       if (count === 0) original.set(child, child.getAttribute('aria-hidden'));
       counts.set(child, count + 1);

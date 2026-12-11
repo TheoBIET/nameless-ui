@@ -204,6 +204,61 @@ describe('Button loading announcements', () => {
     expect(spoken).toEqual(['Draft restored', 'Save']);
   });
 
+  it('says only the name for a short load while the region is idle', async () => {
+    vi.useFakeTimers();
+    mountAnnouncer();
+    await settle();
+    const spoken: string[] = [];
+    const region = document.querySelector(`[${ANNOUNCER_ATTRIBUTE}] [aria-live="assertive"]`)!;
+    const observer = new MutationObserver(() => region.textContent && spoken.push(region.textContent));
+    observer.observe(region, { childList: true, subtree: true, characterData: true });
+    const { rerender } = render(<Button>Save</Button>);
+    screen.getByRole('button').focus();
+    rerender(<Button loading>Save</Button>);
+    // "Loading" left the queue at once and waits for its set: a 20 ms load replaces it there.
+    await act(() => vi.advanceTimersByTimeAsync(20));
+    rerender(<Button>Save</Button>);
+    await settle();
+    observer.disconnect();
+    expect(spoken).toEqual(['Save']);
+  });
+
+  it('names the button from aria-labelledby before aria-label, as the accessible name computation does', async () => {
+    vi.useFakeTimers();
+    const view = (loading: boolean) => (
+      <>
+        <span id="send-label">Send to the team</span>
+        <Button aria-labelledby="send-label" aria-label="Send" loading={loading}>
+          →
+        </Button>
+      </>
+    );
+    const { rerender } = render(view(false));
+    expect(screen.getByRole('button', { name: 'Send to the team' })).toBeInTheDocument();
+    screen.getByRole('button').focus();
+    rerender(view(true));
+    await settle();
+    rerender(view(false));
+    await settle();
+    expect(assertive()).toBe('Send to the team');
+  });
+
+  it('falls back to aria-label when aria-labelledby points at nothing', async () => {
+    vi.useFakeTimers();
+    const view = (loading: boolean) => (
+      <Button aria-labelledby="missing" aria-label="Send" loading={loading}>
+        →
+      </Button>
+    );
+    const { rerender } = render(view(false));
+    screen.getByRole('button').focus();
+    rerender(view(true));
+    await settle();
+    rerender(view(false));
+    await settle();
+    expect(assertive()).toBe('Send');
+  });
+
   it('stays silent when the button does not have focus, and on mount', async () => {
     vi.useFakeTimers();
     const { rerender } = render(<Button loading>Save</Button>);

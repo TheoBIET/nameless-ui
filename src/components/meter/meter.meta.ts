@@ -102,6 +102,7 @@ export const meta: ComponentMeta = {
     keyboard: [],
     notes: [
       'A `div` with `role="meter"`, `aria-valuemin`, `-max`, `-now` and `-valuetext`; not focusable. The visible label and value are hidden, since the meter says them.',
+      'Named by `label`, `aria-label` or `aria-labelledby`; without any, it warns once in development.',
       'States follow `<meter>`. A suboptimal value shows a triangle, a critical one an octagon: never colour alone. Say the state in `getValueLabel`.',
       'Segments are described by `MeterLegend`, a list read in bar order. Values use tabular numbers; the bar does not tween under reduced motion.',
       'Forced colors: bar in `Highlight` with gaps between segments, track outlined.',
@@ -118,7 +119,7 @@ export const meta: ComponentMeta = {
     { name: '--nt-meter-font-size', description: 'Header text size.' },
     { name: '--nt-meter-label-color', description: 'Label colour.' },
     { name: '--nt-meter-value-color', description: 'Value colour of an optimum value.' },
-    { name: '--nt-meter-segment-gap', description: 'Gap between segments.' },
+    { name: '--nt-meter-segment-gap', description: 'Gap between segments, taken out of the filled length.' },
     { name: '--nt-meter-segment-1', description: 'Segment palette, 1 to 4, derived from the accent.' },
     { name: '--nt-meter-segment-2', description: 'Second segment colour.' },
     { name: '--nt-meter-segment-3', description: 'Third segment colour.' },

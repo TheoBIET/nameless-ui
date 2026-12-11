@@ -304,10 +304,33 @@ export const EdgeCases: Story = {
           ]}
         />
       </div>
+      <Meter
+        label="Segments at 100 %"
+        segments={[
+          { label: 'A', value: 25 },
+          { label: 'B', value: 25 },
+          { label: 'C', value: 25 },
+          { label: 'D', value: 25 },
+        ]}
+      />
     </Stack>
   ),
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
+    // The gaps between segments come out of the filled length: the bar ends at the value, never clipped by the track.
+    const filledEnd = (name: string) => {
+      const meter = canvas.getByRole('meter', { name });
+      const track = meter.querySelector('.nt-meter-track')!.getBoundingClientRect();
+      const drawn = [...meter.querySelectorAll('.nt-meter-segment:not([data-empty])')].map((segment) =>
+        segment.getBoundingClientRect(),
+      );
+      return { track, end: Math.max(...drawn.map((rect) => rect.right)), widths: drawn.map((rect) => rect.width) };
+    };
+    const full = filledEnd('Segments at 100 %');
+    await expect(full.end).toBeCloseTo(full.track.right, 0);
+    for (const width of full.widths) await expect(width).toBeCloseTo(full.widths[0]!, 0);
+    const cut = filledEnd('Segments past the value are cut');
+    await expect(cut.end).toBeCloseTo(cut.track.left + cut.track.width * 0.7, 0);
     await expect(canvas.getByRole('meter', { name: 'Over the maximum' })).toHaveAttribute('aria-valuenow', '100');
     await expect(canvas.getByRole('meter', { name: 'Below the minimum' })).toHaveAttribute('aria-valuenow', '0');
     const hidden = canvas.getByRole('meter', { name: 'No visible text' });

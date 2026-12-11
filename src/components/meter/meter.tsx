@@ -1,6 +1,7 @@
 import type { ComponentProps, CSSProperties, ReactNode } from 'react';
 
 import { cx } from '../../utils/cx.ts';
+import { warnOnce } from '../../utils/deprecation.ts';
 
 // Every part is server-safe: no hooks, no state, no effects, no event handlers, no `'use client'`.
 
@@ -68,6 +69,10 @@ function clamp(value: number, min: number, max: number) {
   return Math.min(Math.max(value, min), max);
 }
 
+function hasText(value: string | undefined) {
+  return typeof value === 'string' && value.trim() !== '';
+}
+
 function segmentValue(segment: MeterSegment) {
   return Math.max(finite(segment.value, 0), 0);
 }
@@ -127,6 +132,10 @@ export function Meter({
   const state = getMeterState(value, { low, high, optimum });
   const valueText = getValueLabel(value, { min, max, percent, state });
 
+  if (!hasText(label) && !hasText(ariaLabel) && !hasText(ariaLabelledBy)) {
+    warnOnce('Meter.accessibleName', 'Meter has no accessible name: pass `label`, `aria-label` or `aria-labelledby`.');
+  }
+
   const showHeader = label !== undefined || showValue || state !== 'optimum';
 
   return (
@@ -172,11 +181,17 @@ interface MeterSegmentsProps {
 }
 
 function MeterSegments({ segments, filled, range }: MeterSegmentsProps) {
+  // The bar never shows more than the value: a segment past it is cut, the ones after it are empty.
   let used = 0;
-  return segments.map((segment, index) => {
-    // The bar never shows more than the value: a segment past it is cut, the ones after it are empty.
+  const sizes = segments.map((segment) => {
     const size = Math.min(segmentValue(segment), filled - used);
     used += size;
+    return size;
+  });
+  const visible = sizes.filter((size) => size > 0).length;
+  const fill = (used / range) * 100;
+  return segments.map((segment, index) => {
+    const size = sizes[index] ?? 0;
     return (
       <div
         // Segments are a fixed, ordered breakdown: the index is their identity.
@@ -185,10 +200,25 @@ function MeterSegments({ segments, filled, range }: MeterSegmentsProps) {
         className="nt-meter-segment"
         data-index={(index % 4) + 1}
         data-empty={size > 0 ? undefined : ''}
-        style={segmentStyle(segment, (size / range) * 100)}
+        style={segmentStyle(segment, segmentSize(size, used, fill, visible))}
       />
     );
   });
+}
+
+/**
+ * The width of a segment. The gaps between the visible segments (empty ones are not drawn) come out of the filled
+ * length, shared in proportion to each segment, so the bar ends exactly at the value: at 100 % the last segment is
+ * not pushed past the track and clipped.
+ */
+function segmentSize(size: number, used: number, fill: number, visible: number): string {
+  if (size <= 0) return '0%';
+  if (visible <= 1) return `${round(fill)}%`;
+  return `calc((${round(fill)}% - ${visible - 1} * var(--nt-meter-segment-gap)) * ${round(size / used)})`;
+}
+
+function round(value: number) {
+  return Number(value.toFixed(6));
 }
 
 interface SegmentStyle extends CSSProperties {
@@ -196,9 +226,9 @@ interface SegmentStyle extends CSSProperties {
 }
 
 /** A custom segment colour, set on both the bar segment and its legend item so they stay in step. */
-function segmentStyle(segment: MeterSegment, percent?: number): SegmentStyle | undefined {
+function segmentStyle(segment: MeterSegment, inlineSize?: string): SegmentStyle | undefined {
   const style: SegmentStyle = {};
-  if (percent !== undefined) style.inlineSize = `${percent}%`;
+  if (inlineSize !== undefined) style.inlineSize = inlineSize;
   if (segment.color) style['--nt-meter-segment-color'] = segment.color;
   return Object.keys(style).length > 0 ? style : undefined;
 }
