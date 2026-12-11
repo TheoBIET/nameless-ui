@@ -132,11 +132,19 @@ function StaticDialog({
   title,
   description,
   children,
+  style,
   ...contentProps
 }: Partial<DialogContentProps> & { title: string; description?: string }) {
   return (
     <Dialog defaultOpen modal={false}>
-      <DialogContent container={container} mobileLayout="centered" {...staticProps} {...contentProps}>
+      <DialogContent
+        container={container}
+        mobileLayout="centered"
+        // Capped by the frame, its containing block, instead of the viewport: the footer stays in the frame.
+        style={{ maxHeight: 'calc(100% - var(--nt-dialog-margin) * 2)', ...style }}
+        {...staticProps}
+        {...contentProps}
+      >
         <DialogHeader>
           <DialogTitle>{title}</DialogTitle>
           {description ? <DialogDescription>{description}</DialogDescription> : null}
@@ -242,8 +250,9 @@ export const DarkMode: Story = {
 };
 
 /**
- * Taller than the viewport: the window is capped and the body scrolls. Under 40rem wide (try the viewport toolbar)
- * the dialog takes the whole screen and the footer actions stack, primary on top.
+ * Taller than the viewport: the window is capped and the body scrolls. Under 40rem wide (try the viewport toolbar:
+ * a phone, or the 200 % and 400 % zoom viewports) the dialog takes the whole screen and the footer actions stack,
+ * primary on top. The story tests run it on a desktop window and at both zoom levels.
  */
 export const Responsive: Story = {
   render: (args) => (
@@ -275,11 +284,36 @@ export const Responsive: Story = {
   play: async ({ canvasElement }) => {
     await userEvent.click(within(canvasElement).getByRole('button', { name: 'Release notes' }));
     const dialog = await page().findByRole('dialog', { name: 'Release notes' });
-    await expect(dialog.getBoundingClientRect().height).toBeLessThanOrEqual(window.innerHeight);
+    // Measure the settled window: the entrance animation scales it.
+    await Promise.all(dialog.getAnimations().map((animation) => animation.finished));
+    const rect = dialog.getBoundingClientRect();
+    await expect(rect.height).toBeLessThanOrEqual(window.innerHeight);
     const body = dialog.querySelector('.nt-dialog-body')!;
     await expect(body.scrollHeight).toBeGreaterThan(body.clientHeight);
     await userEvent.click(page().getByRole('button', { name: 'Got it' }));
     await waitFor(() => expect(page().queryByRole('dialog')).toBeNull());
+    const footer = dialog.querySelector<HTMLElement>('.nt-dialog-footer')!;
+    const action = page().getByRole('button', { name: 'Got it' });
+    const viewport = { width: document.documentElement.clientWidth, height: window.innerHeight };
+    if (window.matchMedia('(max-width: 40rem)').matches) {
+      // Full screen: edge to edge, square corners, no border; the actions stack and fill the width.
+      await expect([rect.left, rect.top, rect.width, rect.height].map(Math.round)).toEqual([
+        0,
+        0,
+        viewport.width,
+        viewport.height,
+      ]);
+      await expect(getComputedStyle(dialog).borderRadius).toBe('0px');
+      await expect(getComputedStyle(dialog).borderTopWidth).toBe('0px');
+      await expect(getComputedStyle(footer).flexDirection).toBe('column-reverse');
+      await expect(Math.round(action.getBoundingClientRect().width)).toBe(Math.round(footer.clientWidth));
+    } else {
+      // Centred with its margin, at most the `lg` width.
+      await expect(rect.left).toBeGreaterThan(0);
+      await expect(Math.abs(rect.left - (viewport.width - rect.right))).toBeLessThanOrEqual(1);
+      await expect(rect.width).toBeLessThanOrEqual(44 * 16);
+      await expect(getComputedStyle(footer).flexDirection).toBe('row');
+    }
   },
 };
 
