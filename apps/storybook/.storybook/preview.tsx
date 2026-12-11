@@ -3,18 +3,17 @@ import '@theobiet/nameless-ui/themes/neutral.css';
 import '@theobiet/nameless-ui/themes/neo-brutalist.css';
 import '@theobiet/nameless-ui/themes/editorial.css';
 import type { Decorator, Preview } from '@storybook/react-vite';
+import { IconProvider, type IconVariant } from '@theobiet/nameless-ui/icons';
 import type { CSSProperties } from 'react';
 
 const densities = { compact: '0.85', default: '1', comfortable: '1.15' } as const;
 
 /**
  * Wraps every story in a themed scope. `data-nl-theme` / `data-nl-mode` / `--nl-density` come from the toolbar.
- *
- * The `iconStyle` global (thin, light, regular, bold, fill, duotone) is NOT applied here yet: an IconProvider
- * will read it. Until then stories can read `context.globals.iconStyle` (or `useGlobals()` in addons).
+ * The `iconStyle` global feeds an `IconProvider`, so every icon in a story follows the toolbar.
  */
 const withNamelessScope: Decorator = (Story, context) => {
-  const { theme, mode, density } = context.globals as Record<string, string>;
+  const { theme, mode, density, iconStyle } = context.globals as Record<string, string>;
   const style = {
     '--nl-density': densities[density as keyof typeof densities] ?? '1',
     background: 'var(--nl-background)',
@@ -24,9 +23,11 @@ const withNamelessScope: Decorator = (Story, context) => {
     boxSizing: 'border-box',
   } as CSSProperties;
   return (
-    <div data-nl-theme={theme} data-nl-mode={mode} style={style}>
-      <Story />
-    </div>
+    <IconProvider variant={iconStyle as IconVariant}>
+      <div data-nl-theme={theme} data-nl-mode={mode} style={style}>
+        <Story />
+      </div>
+    </IconProvider>
   );
 };
 
@@ -74,7 +75,7 @@ const preview: Preview = {
       },
     },
     iconStyle: {
-      description: 'Icon style, consumed by the future IconProvider',
+      description: 'Icon style, applied through IconProvider',
       toolbar: {
         title: 'Icons',
         icon: 'star',

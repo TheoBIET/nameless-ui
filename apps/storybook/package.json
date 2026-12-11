@@ -12,6 +12,7 @@
     "test": "vitest run --project storybook"
   },
   "dependencies": {
+    "@nameless-ui/icons": "workspace:*",
     "@theobiet/nameless-ui": "workspace:*"
   },
   "devDependencies": {

@@ -16,6 +16,11 @@ const libraryAliases = [
   { find: /^@theobiet\/nameless-ui\/tokens\.css$/, replacement: `${src}tokens/tokens.css` },
   { find: /^@theobiet\/nameless-ui\/tokens\.json$/, replacement: `${src}tokens/tokens.json` },
   { find: /^@theobiet\/nameless-ui\/themes\/(.+)$/, replacement: `${src}themes/$1` },
+  // Icons are generated at build time; they resolve to the built @nameless-ui/icons workspace package.
+  { find: /^@theobiet\/nameless-ui\/icons\/dynamic$/, replacement: '@nameless-ui/icons/dynamic' },
+  { find: /^@theobiet\/nameless-ui\/icons\/metadata\.json$/, replacement: '@nameless-ui/icons/metadata.json' },
+  { find: /^@theobiet\/nameless-ui\/icons\/(.+)$/, replacement: '@nameless-ui/icons/icons/$1' },
+  { find: /^@theobiet\/nameless-ui\/icons$/, replacement: '@nameless-ui/icons' },
   { find: /^@theobiet\/nameless-ui\/primitives$/, replacement: `${src}primitives/index.ts` },
   { find: /^@theobiet\/nameless-ui\/tokens$/, replacement: `${src}tokens/index.ts` },
   { find: /^@theobiet\/nameless-ui$/, replacement: `${src}index.ts` },

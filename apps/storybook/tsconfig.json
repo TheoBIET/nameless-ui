@@ -4,6 +4,7 @@
     "types": ["node", "vite/client"],
     "paths": {
       "@theobiet/nameless-ui": ["../../packages/nameless-ui/src/index.ts"],
+      "@theobiet/nameless-ui/icons": ["../../packages/icons/dist/index.d.ts"],
       "@theobiet/nameless-ui/primitives": ["../../packages/nameless-ui/src/primitives/index.ts"],
       "@theobiet/nameless-ui/tokens": ["../../packages/nameless-ui/src/tokens/index.ts"],
       "@theobiet/nameless-ui/tokens.json": ["../../packages/nameless-ui/src/tokens/tokens.json"]

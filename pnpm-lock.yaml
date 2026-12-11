@@ -193,6 +193,9 @@ importers:
 
   apps/storybook:
     dependencies:
+      '@nameless-ui/icons':
+        specifier: workspace:*
+        version: link:../../packages/icons
       '@theobiet/nameless-ui':
         specifier: workspace:*
         version: link:../../packages/nameless-ui
