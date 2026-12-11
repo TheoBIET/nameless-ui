@@ -5,6 +5,6 @@
     "build": { "dependsOn": ["^build"], "outputs": ["dist/**", "storybook-static/**", "out/**"] },
     "dev": { "cache": false, "persistent": true },
     "check-types": { "dependsOn": ["^build"] },
-    "test": { "dependsOn": ["^build"] }
+    "test": { "dependsOn": ["^build", "build"] }
   }
 }
