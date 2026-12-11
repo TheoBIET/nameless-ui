@@ -1,0 +1,31 @@
+{
+  "$comment": "Maximum min+gzip bytes per entry point, measured by scripts/size.ts and enforced by scripts/size.test.ts. Raise a number only on purpose, in the pull request that needs it.",
+  "components": {
+    "badge": 900,
+    "button": 1200,
+    "checkbox": 3000,
+    "dialog": 6300,
+    "field": 1300,
+    "icon-button": 1200,
+    "input": 1300,
+    "popover": 15200,
+    "separator": 1100,
+    "switch": 2700,
+    "tabs": 4100,
+    "tooltip": 14900
+  },
+  "entries": {
+    "@getnothing/ui": 24900,
+    "@getnothing/ui/primitives": 22000,
+    "@getnothing/ui/tokens": 3800
+  },
+  "css": {
+    "@getnothing/ui/styles.css": 8900,
+    "@getnothing/ui/tailwind.css": 9700,
+    "@getnothing/ui/tokens.css": 2200,
+    "@getnothing/ui/themes/editorial.css": 1100,
+    "@getnothing/ui/themes/neo-brutalist.css": 1000,
+    "@getnothing/ui/themes/neutral.css": 700,
+    "@getnothing/ui/themes/site.css": 1000
+  }
+}
