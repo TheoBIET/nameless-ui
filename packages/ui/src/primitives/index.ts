@@ -38,6 +38,9 @@ export * as TabsPrimitive from './tabs/index.ts';
 // Headless parts of the public components, as namespaces: `<TooltipPrimitive.Root>`, `<TooltipPrimitive.Content>`…
 export * as TooltipPrimitive from './tooltip/index.ts';
 
+// Headless parts of the public components, as namespaces: `<PopoverPrimitive.Root>`, `<PopoverPrimitive.Content>`…
+export * as PopoverPrimitive from './popover/index.ts';
+
 // Hooks and helpers primitives are built from, public for custom components.
 export { BubbleInput } from '../utils/bubble-input.tsx';
 export type { BubbleInputProps } from '../utils/bubble-input.tsx';
