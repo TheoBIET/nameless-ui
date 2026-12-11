@@ -1,5 +1,15 @@
 # @getnothing/ui
 
+## 0.14.0
+
+### Minor Changes
+
+- d50d7d2: Add Breadcrumb and Pagination, server-safe and link-agnostic through `asChild`. Breadcrumb is a `nav` landmark with an ordered trail, the current page marked `aria-current="page"`, decorative separators (a chevron or your own) and an ellipsis for collapsed steps. Pagination is a `nav` landmark with previous and next links that keep a visible label, page links with `current` and `disabled` states, ellipses and three sizes; `getPaginationRange` computes a page window of stable length with boundary and sibling pages.
+
+### Patch Changes
+
+- 2d5b7db: Publish the bundle size of every component import, JS entry point and CSS file in the README, and on each component's page
+
 ## 0.13.0
 
 ### Minor Changes
