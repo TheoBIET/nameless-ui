@@ -412,3 +412,39 @@ describe('DialogPrimitive', () => {
     expect(screen.getByRole('dialog', { name: 'Headless', description: 'Unstyled.' })).toBeInTheDocument();
   });
 });
+
+describe('DialogBody', () => {
+  /** jsdom has no layout: give every element a content height and a box height. */
+  function layout(content: number, box: number) {
+    vi.spyOn(HTMLElement.prototype, 'scrollHeight', 'get').mockReturnValue(content);
+    vi.spyOn(HTMLElement.prototype, 'clientHeight', 'get').mockReturnValue(box);
+  }
+
+  afterEach(() => {
+    vi.restoreAllMocks();
+  });
+
+  it('takes focus when its content overflows, so keyboard users can scroll it', () => {
+    layout(800, 200);
+    render(<DialogBody data-testid="body">Long text</DialogBody>);
+    expect(screen.getByTestId('body')).toHaveAttribute('tabindex', '0');
+  });
+
+  it('adds no tab stop when everything fits', () => {
+    layout(200, 200);
+    render(<DialogBody data-testid="body">Short text</DialogBody>);
+    expect(screen.getByTestId('body')).not.toHaveAttribute('tabindex');
+  });
+
+  it('keeps a tabIndex given by the user and still forwards its ref', () => {
+    layout(800, 200);
+    const ref = createRef<HTMLDivElement>();
+    render(
+      <DialogBody ref={ref} tabIndex={-1} data-testid="body">
+        Long text
+      </DialogBody>,
+    );
+    expect(screen.getByTestId('body')).toHaveAttribute('tabindex', '-1');
+    expect(ref.current).toBe(screen.getByTestId('body'));
+  });
+});

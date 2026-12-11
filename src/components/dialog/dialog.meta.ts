@@ -132,7 +132,8 @@ export const meta: ComponentMeta = {
     {
       name: 'DialogBody',
       element: 'div',
-      description: 'The main content; scrolls on its own so the header and footer stay in view.',
+      description:
+        'The main content; scrolls on its own so the header and footer stay in view. While it overflows it takes focus (`tabIndex={0}`), unless you set `tabIndex`.',
       props: [],
     },
     {
@@ -191,6 +192,7 @@ export const meta: ComponentMeta = {
       { keys: 'Escape', description: 'Closes the topmost dialog and returns focus to its trigger.' },
     ],
     notes: [
+      'A `DialogBody` that overflows is focusable, so its content can be scrolled with the keyboard even when it holds nothing focusable.',
       'The content is a `dialog` with `aria-modal="true"`, named by `DialogTitle` and described by `DialogDescription` (both wired automatically); a missing name logs a console error.',
       'The trigger has `aria-haspopup="dialog"`, `aria-expanded`, and `aria-controls` while open.',
       'On open, focus moves to the first tabbable element (or the window); on close it returns to the trigger, or to the element focused before opening when there is no trigger.',

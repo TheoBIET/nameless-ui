@@ -131,6 +131,12 @@
     overscroll-behavior: contain;
   }
 
+  /* Focusable while it overflows: the ring is drawn inside, where the scroll container cannot clip it. */
+  .nt-dialog-body:focus-visible {
+    outline: var(--nt-focus-ring);
+    outline-offset: calc(var(--nt-focus-ring-width) * -1);
+  }
+
   .nt-dialog-footer {
     display: flex;
     flex-shrink: 0;

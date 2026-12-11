@@ -1,6 +1,6 @@
 'use client';
 
-import type { ComponentProps } from 'react';
+import { useRef, useState, type ComponentProps } from 'react';
 
 import {
   DialogClose as DialogClosePrimitive,
@@ -18,7 +18,9 @@ import {
   type DialogTitlePrimitiveProps,
   type DialogTriggerPrimitiveProps,
 } from '../../primitives/dialog/dialog.tsx';
+import { composeRefs } from '../../utils/compose-refs.ts';
 import { cx } from '../../utils/cx.ts';
+import { useIsomorphicLayoutEffect } from '../../utils/use-isomorphic-layout-effect.ts';
 
 /* ---------------------------------------------------------------------------------------------- Dialog */
 
@@ -91,9 +93,35 @@ export function DialogHeader({ className, ...props }: DialogHeaderProps) {
 
 export interface DialogBodyProps extends ComponentProps<'div'> {}
 
-/** The main content. Scrolls when the dialog is taller than the viewport, keeping header and footer in view. */
-export function DialogBody({ className, ...props }: DialogBodyProps) {
-  return <div {...props} className={cx('nt-dialog-body', className)} />;
+/**
+ * The main content. Scrolls when the dialog is taller than the viewport, keeping header and footer in view; while it
+ * overflows it takes focus, so keyboard users can scroll it even when it holds nothing focusable (WCAG 2.1.1).
+ */
+export function DialogBody({ className, ref, tabIndex, ...props }: DialogBodyProps) {
+  const body = useRef<HTMLDivElement>(null);
+  const [overflowing, setOverflowing] = useState(false);
+
+  useIsomorphicLayoutEffect(() => {
+    const element = body.current;
+    if (!element) return;
+    const measure = () => setOverflowing(element.scrollHeight > element.clientHeight);
+    measure();
+    if (typeof ResizeObserver === 'undefined') return;
+    // The box and its children: content that grows changes the children's size, not the box's.
+    const observer = new ResizeObserver(measure);
+    observer.observe(element);
+    for (const child of element.children) observer.observe(child);
+    return () => observer.disconnect();
+  }, []);
+
+  return (
+    <div
+      {...props}
+      ref={composeRefs(ref, body)}
+      tabIndex={tabIndex ?? (overflowing ? 0 : undefined)}
+      className={cx('nt-dialog-body', className)}
+    />
+  );
 }
 
 export interface DialogFooterProps extends ComponentProps<'div'> {}
