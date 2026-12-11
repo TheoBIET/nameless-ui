@@ -6,6 +6,8 @@ export { Primitive } from './primitive/primitive.tsx';
 export type { PrimitiveProps } from './primitive/primitive.tsx';
 export { VisuallyHidden, VISUALLY_HIDDEN_STYLE } from './visually-hidden/visually-hidden.tsx';
 export type { VisuallyHiddenProps } from './visually-hidden/visually-hidden.tsx';
+export { Separator } from './separator/separator.tsx';
+export type { SeparatorOrientation, SeparatorProps } from './separator/separator.tsx';
 export { Portal } from './portal/portal.tsx';
 export type { PortalProps } from './portal/portal.tsx';
 export { Presence, usePresence } from './presence/presence.tsx';
