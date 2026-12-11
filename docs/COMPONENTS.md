@@ -96,6 +96,8 @@ Alert · Toast · Notification · LoadingState · ErrorState · SuccessState —
 ResizablePanels · SplitView · VirtualList · Search · FilterPanel · Rating · TagInput · CodeBlock · CopyButton ·
 RichTextEditor · Kanban · DragAndDrop · Charts · FileTree — Phase 5, after their primitives are stable.
 
+Charts ship in a separate package, `@getnothing/charts` (ADR-022); `ui` owns their colour tokens.
+
 ## AI (experimental)
 
 StreamingText · Conversation and ChatMessage · ThinkingIndicator · Reasoning · ToolCall · ToolApproval · Citation and
