@@ -1,5 +1,11 @@
 # @getnothing/ui
 
+## 0.11.0
+
+### Minor Changes
+
+- f4b66c0: Add Dialog: a modal window with its headless primitive (DialogPrimitive). Focus is trapped and restored, the page is hidden from assistive technology, inert and scroll-locked; Escape and a backdrop click close it (both preventable); nested dialogs stack. Sizes sm to full, full screen under 40rem.
+
 ## 0.10.1
 
 ### Patch Changes
