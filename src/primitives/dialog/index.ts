@@ -1,0 +1,20 @@
+export {
+  DialogClose as Close,
+  DialogContent as Content,
+  DialogDescription as Description,
+  DialogOverlay as Overlay,
+  DialogPortal as Portal,
+  DialogRoot as Root,
+  DialogTitle as Title,
+  DialogTrigger as Trigger,
+} from './dialog.tsx';
+export type {
+  DialogClosePrimitiveProps as CloseProps,
+  DialogContentPrimitiveProps as ContentProps,
+  DialogDescriptionPrimitiveProps as DescriptionProps,
+  DialogOverlayPrimitiveProps as OverlayProps,
+  DialogPortalPrimitiveProps as PortalProps,
+  DialogRootPrimitiveProps as RootProps,
+  DialogTitlePrimitiveProps as TitleProps,
+  DialogTriggerPrimitiveProps as TriggerProps,
+} from './dialog.tsx';
