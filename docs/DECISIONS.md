@@ -490,9 +490,17 @@ shipped theme and both modes:
 
 The token task recomputes these numbers in the test.
 
-**Trade-off accepted.** An app that overrides `--nt-primary` at runtime does not recolour its charts. It must also set
-`--nt-chart-*`, from `chartPalette` or by hand. The docs say so. Patterns (§4) keep charts readable when someone picks
-poor colours.
+**Trade-off accepted, and how it meets the ten base variables (UIL-110).**
+
+- Chart colours are derived values, not base variables.
+- Once direction D lands, the generator reads each theme's `accent` base value instead of `--nt-primary`.
+- An app that changes the accent at runtime keeps the theme's chart palette. That palette was validated on the theme's
+  surfaces, so it stays legible; it just does not follow the new accent.
+- To follow it, the app regenerates the tokens with `chartPalette`, or with the theme builder, or sets them by hand.
+  The docs say so.
+- A runtime helper that reads the computed accent and writes the tokens can be added later, if apps ask for it. No CSS
+  formula can, because it would fail the gate.
+- Patterns (§4) keep charts readable when someone picks poor colours.
 
 ### 4. The accessibility contract
 
