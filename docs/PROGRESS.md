@@ -5,6 +5,10 @@ pick up the thread.
 
 ## 2026-12-11
 
+- Meter (0.19.0, experimental): APG meter on a styled `div` (`role="meter"`, `aria-valuetext` from `getValueLabel`),
+  `low` / `high` / `optimum` resolved like `<meter>` into `data-state` optimum, suboptimal or critical, each non-optimum
+  state with its own icon shape. Optional stacked `segments` described in text by `MeterLegend`, a separate list so
+  ContextMeter (UIL-170) can put it in a Popover. Server-safe, tabular numbers, no tween under reduced motion.
 - Progress, Spinner and Skeleton (0.14.0), all server-safe. Progress: linear `role="progressbar"`, determinate or
   indeterminate (no `value`), `getValueLabel` for `aria-valuetext`, `data-state` loading/complete/indeterminate, six
   tones, fills from the inline start. Spinner: `role="status"` with a visually hidden label (`null` = decorative).

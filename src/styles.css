@@ -15,6 +15,7 @@
 @import './components/icon-button/icon-button.css';
 @import './components/input/input.css';
 @import './components/link/link.css';
+@import './components/meter/meter.css';
 @import './components/pagination/pagination.css';
 @import './components/popover/popover.css';
 @import './components/progress/progress.css';

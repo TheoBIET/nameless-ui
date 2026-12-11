@@ -118,6 +118,15 @@ export type {
   PaginationRangeOptions,
   PaginationSize,
 } from './components/pagination/index.ts';
+export { getMeterState, Meter, MeterLegend } from './components/meter/index.ts';
+export type {
+  MeterLegendProps,
+  MeterProps,
+  MeterSegment,
+  MeterSize,
+  MeterState,
+  MeterValueDetails,
+} from './components/meter/index.ts';
 export {
   Tooltip,
   TooltipArrow,
