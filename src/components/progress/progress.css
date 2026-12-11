@@ -1,0 +1,108 @@
+@layer nothing.components {
+  .nt-progress {
+    /* Component tokens: override on any ancestor, a class, or inline style. */
+    --nt-progress-height: 0.5rem;
+    --nt-progress-radius: var(--nt-radius-full);
+    --nt-progress-track: var(--nt-surface-active);
+    --nt-progress-indicator: var(--nt-primary);
+    --nt-progress-indeterminate-width: 40%;
+    --nt-progress-indeterminate-duration: 1.6s;
+
+    position: relative;
+    display: block;
+    inline-size: 100%;
+    block-size: var(--nt-progress-height);
+    overflow: hidden;
+    border-radius: var(--nt-progress-radius);
+    background-color: var(--nt-progress-track);
+    /* Keeps the rounded clip in Safari while the indicator moves. */
+    isolation: isolate;
+  }
+
+  .nt-progress[data-size='sm'] {
+    --nt-progress-height: 0.25rem;
+  }
+
+  .nt-progress[data-size='lg'] {
+    --nt-progress-height: 0.75rem;
+  }
+
+  .nt-progress[data-tone='neutral'] {
+    --nt-progress-indicator: var(--nt-neutral);
+  }
+
+  .nt-progress[data-tone='success'] {
+    --nt-progress-indicator: var(--nt-success);
+  }
+
+  .nt-progress[data-tone='warning'] {
+    --nt-progress-indicator: var(--nt-warning);
+  }
+
+  .nt-progress[data-tone='danger'] {
+    --nt-progress-indicator: var(--nt-danger);
+  }
+
+  .nt-progress[data-tone='info'] {
+    --nt-progress-indicator: var(--nt-info);
+  }
+
+  .nt-progress-indicator {
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: 0;
+    inline-size: 0;
+    border-radius: inherit;
+    background-color: var(--nt-progress-indicator);
+    /* Logical properties: the bar fills from the inline start, so from the right in right-to-left text. */
+    transition: inline-size var(--nt-duration-slow) var(--nt-ease-out);
+  }
+
+  .nt-progress[data-state='indeterminate'] > .nt-progress-indicator {
+    inline-size: var(--nt-progress-indeterminate-width);
+    animation: nt-progress-indeterminate var(--nt-progress-indeterminate-duration) var(--nt-ease-in-out) infinite;
+  }
+
+  @keyframes nt-progress-indeterminate {
+    from {
+      inset-inline-start: calc(var(--nt-progress-indeterminate-width) * -1);
+    }
+
+    to {
+      inset-inline-start: 100%;
+    }
+  }
+
+  @keyframes nt-progress-pulse {
+    from {
+      opacity: 1;
+    }
+
+    to {
+      opacity: 0.35;
+    }
+  }
+
+  /*
+   * Reduced motion: the indeterminate bar stops sliding. It fills the track and fades slowly in place, so it still
+   * reads as "working" without anything travelling across the screen. Determinate changes jump (the duration tokens
+   * are 0).
+   */
+  @media (prefers-reduced-motion: reduce) {
+    .nt-progress[data-state='indeterminate'] > .nt-progress-indicator {
+      inline-size: 100%;
+      animation: nt-progress-pulse 1.6s ease-in-out infinite alternate;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .nt-progress {
+      border: 1px solid CanvasText;
+    }
+
+    .nt-progress-indicator {
+      background-color: Highlight;
+      forced-color-adjust: none;
+    }
+  }
+}

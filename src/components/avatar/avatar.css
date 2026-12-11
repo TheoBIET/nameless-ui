@@ -1,0 +1,238 @@
+@layer nothing.components {
+  .nt-avatar {
+    /* Component tokens: override on any ancestor, a class, or inline style. */
+    --nt-avatar-size: 2.5rem;
+    --nt-avatar-font-size: var(--nt-text-md);
+    --nt-avatar-font-weight: var(--nt-weight-semibold);
+    --nt-avatar-radius: var(--nt-radius-full);
+    --nt-avatar-bg: var(--nt-surface-muted);
+    --nt-avatar-fg: var(--nt-text-muted);
+    /* Hairline inside the edge, so a pale photo still has an outline on a pale page. */
+    --nt-avatar-border-color: color-mix(in oklab, var(--nt-foreground) 10%, transparent);
+    /* Ring around the status dot and around each avatar of a group: the colour of what is behind. */
+    --nt-avatar-ring-color: var(--nt-background);
+    --nt-avatar-ring-width: 2px;
+    --nt-avatar-status-size: 0.625rem;
+    --nt-avatar-icon-size: 60%;
+
+    position: relative;
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: var(--nt-avatar-size);
+    height: var(--nt-avatar-size);
+    border-radius: var(--nt-avatar-radius);
+    background-color: var(--nt-avatar-bg);
+    color: var(--nt-avatar-fg);
+    font-family: inherit;
+    font-size: var(--nt-avatar-font-size);
+    font-weight: var(--nt-avatar-font-weight);
+    line-height: 1;
+    vertical-align: middle;
+    user-select: none;
+  }
+
+  .nt-avatar::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border: 1px solid var(--nt-avatar-border-color);
+    border-radius: inherit;
+    pointer-events: none;
+  }
+
+  .nt-avatar[data-size='xs'] {
+    --nt-avatar-size: 1.5rem;
+    --nt-avatar-font-size: var(--nt-text-xs);
+    --nt-avatar-status-size: 0.375rem;
+    --nt-avatar-ring-width: 1.5px;
+  }
+
+  .nt-avatar[data-size='sm'] {
+    --nt-avatar-size: 2rem;
+    --nt-avatar-font-size: var(--nt-text-sm);
+    --nt-avatar-status-size: 0.5rem;
+    --nt-avatar-ring-width: 1.5px;
+  }
+
+  .nt-avatar[data-size='lg'] {
+    --nt-avatar-size: 3rem;
+    --nt-avatar-font-size: var(--nt-text-lg);
+    --nt-avatar-status-size: 0.75rem;
+  }
+
+  .nt-avatar[data-size='xl'] {
+    --nt-avatar-size: 3.5rem;
+    --nt-avatar-font-size: var(--nt-text-xl);
+    --nt-avatar-status-size: 0.875rem;
+  }
+
+  .nt-avatar[data-size='2xl'] {
+    --nt-avatar-size: 4rem;
+    --nt-avatar-font-size: var(--nt-text-2xl);
+    --nt-avatar-status-size: 1rem;
+  }
+
+  .nt-avatar[data-shape='square'] {
+    --nt-avatar-radius: var(--nt-radius-md);
+  }
+
+  .nt-avatar[data-shape='square']:is([data-size='lg'], [data-size='xl'], [data-size='2xl']) {
+    --nt-avatar-radius: var(--nt-radius-lg);
+  }
+
+  .nt-avatar-image {
+    width: 100%;
+    height: 100%;
+    border-radius: inherit;
+    object-fit: cover;
+    /* Durations come from the motion tokens: no fade under prefers-reduced-motion. */
+    animation: nt-avatar-in var(--nt-duration-fast) var(--nt-ease-out);
+  }
+
+  .nt-avatar-fallback {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    border-radius: inherit;
+    white-space: nowrap;
+  }
+
+  .nt-avatar-icon {
+    width: var(--nt-avatar-icon-size);
+    height: var(--nt-avatar-icon-size);
+  }
+
+  /* Presence: a dot at the bottom end, one shape per status so colour is never the only cue. */
+  .nt-avatar-status {
+    --nt-avatar-status-color: var(--nt-success);
+
+    position: absolute;
+    inset-block-end: 0;
+    inset-inline-end: 0;
+    z-index: 1;
+    width: var(--nt-avatar-status-size);
+    height: var(--nt-avatar-status-size);
+    border-radius: 9999px;
+    background-color: var(--nt-avatar-status-color);
+    box-shadow: 0 0 0 var(--nt-avatar-ring-width) var(--nt-avatar-ring-color);
+  }
+
+  .nt-avatar[data-shape='square'] > .nt-avatar-status {
+    inset-block-end: calc(var(--nt-avatar-status-size) / -4);
+    inset-inline-end: calc(var(--nt-avatar-status-size) / -4);
+  }
+
+  /* Away: half filled. */
+  .nt-avatar-status[data-status='away'] {
+    --nt-avatar-status-color: var(--nt-warning);
+
+    background: linear-gradient(to top, var(--nt-avatar-status-color) 50%, var(--nt-avatar-ring-color) 50%);
+    box-shadow:
+      inset 0 0 0 calc(var(--nt-avatar-status-size) / 6) var(--nt-avatar-status-color),
+      0 0 0 var(--nt-avatar-ring-width) var(--nt-avatar-ring-color);
+  }
+
+  /* Busy: filled, crossed by a bar. */
+  .nt-avatar-status[data-status='busy'] {
+    --nt-avatar-status-color: var(--nt-danger);
+
+    background:
+      linear-gradient(var(--nt-avatar-ring-color), var(--nt-avatar-ring-color)) center / 60% 20% no-repeat,
+      var(--nt-avatar-status-color);
+  }
+
+  /* Offline: hollow. */
+  .nt-avatar-status[data-status='offline'] {
+    --nt-avatar-status-color: var(--nt-text-muted);
+
+    background: var(--nt-avatar-ring-color);
+    box-shadow:
+      inset 0 0 0 calc(var(--nt-avatar-status-size) / 4) var(--nt-avatar-status-color),
+      0 0 0 var(--nt-avatar-ring-width) var(--nt-avatar-ring-color);
+  }
+
+  /* Group: avatars overlap by a quarter of their size, each ringed in the background colour. */
+  .nt-avatar-group {
+    --nt-avatar-group-overlap: 0.625rem;
+
+    display: inline-flex;
+    align-items: center;
+    isolation: isolate;
+  }
+
+  .nt-avatar-group[data-size='xs'] {
+    --nt-avatar-group-overlap: 0.375rem;
+  }
+
+  .nt-avatar-group[data-size='sm'] {
+    --nt-avatar-group-overlap: 0.5rem;
+  }
+
+  .nt-avatar-group[data-size='lg'] {
+    --nt-avatar-group-overlap: 0.75rem;
+  }
+
+  .nt-avatar-group[data-size='xl'] {
+    --nt-avatar-group-overlap: 0.875rem;
+  }
+
+  .nt-avatar-group[data-size='2xl'] {
+    --nt-avatar-group-overlap: 1rem;
+  }
+
+  .nt-avatar-group > * + * {
+    margin-inline-start: calc(var(--nt-avatar-group-overlap) * -1);
+  }
+
+  .nt-avatar-group .nt-avatar {
+    box-shadow: 0 0 0 var(--nt-avatar-ring-width) var(--nt-avatar-ring-color);
+  }
+
+  .nt-avatar-count {
+    --nt-avatar-font-size: var(--nt-text-sm);
+
+    /* "+3" stays "+3" in a right-to-left page. */
+    direction: ltr;
+    unicode-bidi: isolate;
+  }
+
+  .nt-avatar-count[data-size='xs'] {
+    --nt-avatar-font-size: calc(var(--nt-text-xs) * 0.85);
+  }
+
+  .nt-avatar-count[data-size='sm'] {
+    --nt-avatar-font-size: var(--nt-text-xs);
+  }
+
+  .nt-avatar-count:is([data-size='lg'], [data-size='xl']) {
+    --nt-avatar-font-size: var(--nt-text-md);
+  }
+
+  .nt-avatar-count[data-size='2xl'] {
+    --nt-avatar-font-size: var(--nt-text-lg);
+  }
+
+  @keyframes nt-avatar-in {
+    from {
+      opacity: 0;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .nt-avatar::after {
+      border-color: CanvasText;
+    }
+
+    .nt-avatar-status[data-status] {
+      --nt-avatar-status-color: CanvasText;
+      --nt-avatar-ring-color: Canvas;
+
+      forced-color-adjust: none;
+    }
+  }
+}

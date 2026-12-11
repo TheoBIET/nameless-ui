@@ -1,5 +1,39 @@
 # @getnothing/ui
 
+## 0.18.0
+
+### Minor Changes
+
+- 6232089: Add Progress, Spinner and Skeleton, three server-safe loading components. Progress: a linear `role="progressbar"`, determinate or indeterminate (leave `value` out), with `max`, `getValueLabel` for `aria-valuetext`, three sizes and six tones; it fills from the inline start. Spinner: a ring in the current text colour inside a `role="status"` region with a visually hidden `label` (`null` makes it decorative). Skeleton: an `aria-hidden` placeholder in `rect`, `text` or `circle` shape, or wrapping the real content (made inert) to take its exact size until `loading` turns false. Under reduced motion the indeterminate bar fades in place, the spinner turns slowly and the skeleton holds still; all three stay visible in forced-colors mode.
+
+## 0.17.0
+
+### Minor Changes
+
+- 6e73ecd: Add Textarea: a multi-line text input with the same contract as Input (Field integration, invalid, disabled and read-only states, sizes sm to lg). Optional auto-resize between `rows` and `maxRows` lines with CSS `field-sizing: content`, measured in script where the browser lacks it. Optional character count (`showCount`) against `maxLength`, described to assistive technology and announced politely once typing pauses.
+
+## 0.16.0
+
+### Minor Changes
+
+- 0bf110b: Add Avatar and AvatarGroup. Avatar loads its image off-screen and shows it only once loaded; until then, or when it fails, it shows the initials of `alt` (named after it, not spelled out) or a person icon, optionally after `delayMs`. Six sizes (24 to 64 px), circle or square, and a presence dot (`online`, `away`, `busy`, `offline`) drawn with one shape per status and labelled for assistive technology. AvatarGroup overlaps avatars and shows a "+N" count past `max` (or `total`), named "N more" (`countLabel` to translate). The headless parts are exported as `AvatarPrimitive` (Root, Image, Fallback, useImageLoadingStatus); the server renders the fallback and hydration never mismatches.
+
+## 0.15.0
+
+### Minor Changes
+
+- 9a468d6: Add Text, Heading and Link: server-safe typography on the type-scale tokens. Text takes a size, a weight and a tone that inherit until set, and truncates to one line or clamps to a number of lines. Heading keeps its level (`<h1>`…`<h6>`) apart from its visual size. Link is underlined by default, renders a router link with `asChild`, and with `external` opens a new tab, shows an arrow that never wraps alone and adds a hidden "(opens in a new tab)" to its accessible name.
+
+## 0.14.0
+
+### Minor Changes
+
+- d50d7d2: Add Breadcrumb and Pagination, server-safe and link-agnostic through `asChild`. Breadcrumb is a `nav` landmark with an ordered trail, the current page marked `aria-current="page"`, decorative separators (a chevron or your own) and an ellipsis for collapsed steps. Pagination is a `nav` landmark with previous and next links that keep a visible label, page links with `current` and `disabled` states, ellipses and three sizes; `getPaginationRange` computes a page window of stable length with boundary and sibling pages.
+
+### Patch Changes
+
+- 2d5b7db: Publish the bundle size of every component import, JS entry point and CSS file in the README, and on each component's page
+
 ## 0.13.0
 
 ### Minor Changes

@@ -1,0 +1,160 @@
+@layer nothing.components {
+  .nt-textarea {
+    /* Component tokens: override on any ancestor, a class, or inline style. */
+    --nt-textarea-padding-x: var(--nt-space-3);
+    --nt-textarea-padding-y: var(--nt-space-2);
+    --nt-textarea-radius: var(--nt-radius-control);
+    --nt-textarea-font-size: var(--nt-text-md);
+    --nt-textarea-line-height: var(--nt-leading-normal);
+    --nt-textarea-border-width: var(--nt-border-width);
+    --nt-textarea-bg: var(--nt-surface);
+    --nt-textarea-fg: var(--nt-text);
+    --nt-textarea-border-color: var(--nt-border-control);
+    --nt-textarea-border-color-hover: var(--nt-text-subtle);
+    --nt-textarea-placeholder-color: var(--nt-text-subtle);
+    --nt-textarea-shadow: none;
+    --nt-textarea-count-color: var(--nt-text-muted);
+    --nt-textarea-count-font-size: var(--nt-text-sm);
+
+    display: grid;
+    gap: var(--nt-space-1);
+    min-width: 0;
+  }
+
+  .nt-textarea[data-size='sm'] {
+    --nt-textarea-padding-x: var(--nt-control-padding-sm);
+    --nt-textarea-padding-y: var(--nt-space-1-5);
+    --nt-textarea-font-size: var(--nt-text-sm);
+  }
+
+  .nt-textarea[data-size='lg'] {
+    --nt-textarea-padding-x: var(--nt-space-4);
+    --nt-textarea-padding-y: var(--nt-space-3);
+    --nt-textarea-font-size: var(--nt-text-lg);
+  }
+
+  .nt-textarea-field {
+    /* Set from `rows` and `maxRows` on the element; the defaults only apply without them. */
+    --nt-textarea-rows: 3;
+    --nt-textarea-max-rows: none;
+
+    display: block;
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+    padding: var(--nt-textarea-padding-y) var(--nt-textarea-padding-x);
+    border: var(--nt-textarea-border-width) solid var(--nt-textarea-border-color);
+    border-radius: var(--nt-textarea-radius);
+    background-color: var(--nt-textarea-bg);
+    color: var(--nt-textarea-fg);
+    box-shadow: var(--nt-textarea-shadow);
+    font: inherit;
+    font-size: var(--nt-textarea-font-size);
+    line-height: var(--nt-textarea-line-height);
+    letter-spacing: inherit;
+    resize: vertical;
+    appearance: none;
+    transition-property: border-color, box-shadow, background-color;
+    transition-duration: var(--nt-duration-fast);
+    transition-timing-function: var(--nt-ease-standard);
+  }
+
+  .nt-textarea-field::placeholder {
+    color: var(--nt-textarea-placeholder-color);
+    opacity: 1;
+  }
+
+  /*
+   * Auto-resize: the height follows the content between `rows` and `maxRows` lines. Browsers without
+   * `field-sizing` get the same bounds, and the component sets the height in script.
+   */
+  .nt-textarea[data-auto-resize] .nt-textarea-field {
+    field-sizing: content;
+    min-height: calc(
+      var(--nt-textarea-rows) * 1lh + 2 * var(--nt-textarea-padding-y) + 2 * var(--nt-textarea-border-width)
+    );
+    max-height: calc(
+      var(--nt-textarea-max-rows) * 1lh + 2 * var(--nt-textarea-padding-y) + 2 * var(--nt-textarea-border-width)
+    );
+    overflow-y: auto;
+    resize: none;
+  }
+
+  @media (hover: hover) {
+    .nt-textarea:not([data-disabled], [data-invalid]) .nt-textarea-field:hover:not(:focus) {
+      --nt-textarea-border-color: var(--nt-textarea-border-color-hover);
+    }
+  }
+
+  .nt-textarea-field:focus-visible {
+    outline: var(--nt-focus-ring);
+    outline-offset: var(--nt-focus-ring-offset);
+  }
+
+  .nt-textarea[data-invalid] {
+    --nt-textarea-border-color: var(--nt-danger);
+  }
+
+  .nt-textarea[data-invalid] .nt-textarea-field:focus-visible {
+    outline-color: var(--nt-danger);
+  }
+
+  .nt-textarea[data-readonly] {
+    --nt-textarea-bg: var(--nt-surface-subtle);
+  }
+
+  .nt-textarea[data-disabled] .nt-textarea-field {
+    --nt-textarea-bg: var(--nt-surface-muted);
+    opacity: 0.5;
+    cursor: not-allowed;
+    resize: none;
+  }
+
+  .nt-textarea-count {
+    position: relative;
+    margin: 0;
+    justify-self: end;
+    color: var(--nt-textarea-count-color);
+    font-size: var(--nt-textarea-count-font-size);
+    font-variant-numeric: tabular-nums;
+    line-height: var(--nt-leading-snug);
+  }
+
+  .nt-textarea-count[data-state='reached'] {
+    --nt-textarea-count-color: var(--nt-text);
+  }
+
+  .nt-textarea-count[data-state='exceeded'] {
+    --nt-textarea-count-color: var(--nt-danger-text);
+    font-weight: var(--nt-weight-medium);
+  }
+
+  .nt-textarea[data-disabled] .nt-textarea-count {
+    --nt-textarea-count-color: var(--nt-text-disabled);
+  }
+
+  @media (forced-colors: active) {
+    .nt-textarea-field {
+      border-color: FieldText;
+    }
+
+    .nt-textarea[data-invalid] .nt-textarea-field {
+      border-width: var(--nt-border-width-strong);
+    }
+
+    .nt-textarea-field:focus-visible {
+      outline-color: Highlight;
+    }
+
+    .nt-textarea[data-disabled] .nt-textarea-field {
+      border-color: GrayText;
+      color: GrayText;
+      opacity: 1;
+    }
+
+    .nt-textarea[data-disabled] .nt-textarea-count {
+      color: GrayText;
+    }
+  }
+}

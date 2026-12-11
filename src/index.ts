@@ -25,8 +25,34 @@ export type {
   CardTitleProps,
   CardVariant,
 } from './components/card/index.ts';
+export { Text } from './components/text/index.ts';
+export type { TextElement, TextProps, TextSize, TextTone, TextWeight } from './components/text/index.ts';
+export { Heading } from './components/heading/index.ts';
+export type {
+  HeadingLevel,
+  HeadingProps,
+  HeadingSize,
+  HeadingTone,
+  HeadingWeight,
+} from './components/heading/index.ts';
+export { Link } from './components/link/index.ts';
+export type { LinkProps, LinkTone, LinkUnderline } from './components/link/index.ts';
+export { Avatar, AvatarGroup } from './components/avatar/index.ts';
+export type {
+  AvatarGroupProps,
+  AvatarProps,
+  AvatarShape,
+  AvatarSize,
+  AvatarStatus,
+} from './components/avatar/index.ts';
 export { Separator } from './components/separator/index.ts';
 export type { SeparatorOrientation, SeparatorProps } from './components/separator/index.ts';
+export { Spinner } from './components/spinner/index.ts';
+export type { SpinnerProps, SpinnerSize } from './components/spinner/index.ts';
+export { Skeleton } from './components/skeleton/index.ts';
+export type { SkeletonProps, SkeletonShape } from './components/skeleton/index.ts';
+export { Progress } from './components/progress/index.ts';
+export type { ProgressProps, ProgressSize, ProgressState, ProgressTone } from './components/progress/index.ts';
 export { Field, FieldDescription, FieldError, FieldLabel, Label } from './components/field/index.ts';
 export type {
   FieldDescriptionProps,
@@ -37,6 +63,8 @@ export type {
 } from './components/field/index.ts';
 export { Input } from './components/input/index.ts';
 export type { InputProps, InputSize } from './components/input/index.ts';
+export { Textarea } from './components/textarea/index.ts';
+export type { TextareaProps, TextareaSize } from './components/textarea/index.ts';
 export { Checkbox } from './components/checkbox/index.ts';
 export type { CheckboxProps, CheckedState } from './components/checkbox/index.ts';
 export { Switch } from './components/switch/index.ts';
@@ -50,6 +78,46 @@ export type {
   TabsTriggerProps,
   TabsVariant,
 } from './components/tabs/index.ts';
+export {
+  Breadcrumb,
+  BreadcrumbEllipsis,
+  BreadcrumbItem,
+  BreadcrumbLink,
+  BreadcrumbList,
+  BreadcrumbPage,
+  BreadcrumbSeparator,
+} from './components/breadcrumb/index.ts';
+export type {
+  BreadcrumbEllipsisProps,
+  BreadcrumbItemProps,
+  BreadcrumbLinkProps,
+  BreadcrumbListProps,
+  BreadcrumbPageProps,
+  BreadcrumbProps,
+  BreadcrumbSeparatorProps,
+} from './components/breadcrumb/index.ts';
+export {
+  getPaginationRange,
+  Pagination,
+  PaginationEllipsis,
+  PaginationItem,
+  PaginationLink,
+  PaginationList,
+  PaginationNext,
+  PaginationPrevious,
+} from './components/pagination/index.ts';
+export type {
+  PaginationEllipsisProps,
+  PaginationItemProps,
+  PaginationLinkProps,
+  PaginationListProps,
+  PaginationNextProps,
+  PaginationPreviousProps,
+  PaginationProps,
+  PaginationRangeItem,
+  PaginationRangeOptions,
+  PaginationSize,
+} from './components/pagination/index.ts';
 export {
   Tooltip,
   TooltipArrow,
