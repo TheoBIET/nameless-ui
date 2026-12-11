@@ -165,6 +165,7 @@ export function buildIndex(
         status: meta.status,
         since: meta.since,
         description: meta.description,
+        ...(meta.deprecated ? { deprecated: meta.deprecated } : {}),
       }))
       .sort((a, b) => a.slug.localeCompare(b.slug)),
     themes,

@@ -197,7 +197,7 @@ export function renderMarkdown(report: SizeReport): string {
       .sort(([a], [b]) => a.localeCompare(b))
       .map(([slug, size]) =>
         row([
-          `[${slug}](https://getnothing.github.io/ui/components/${slug}/)`,
+          `[${slug}](https://ui.getnothing.dev/components/${slug}/)`,
           kB(size.js.gzip),
           size.css ? kB(size.css.gzip) : '—',
         ]),

@@ -5,6 +5,26 @@ export { IconButton } from './components/icon-button/index.ts';
 export type { IconButtonProps } from './components/icon-button/index.ts';
 export { Badge } from './components/badge/index.ts';
 export type { BadgeProps, BadgeSize, BadgeTone, BadgeVariant } from './components/badge/index.ts';
+export {
+  Card,
+  CardContent,
+  CardDescription,
+  CardFooter,
+  CardHeader,
+  CardLink,
+  CardTitle,
+} from './components/card/index.ts';
+export type {
+  CardContentProps,
+  CardDescriptionProps,
+  CardFooterProps,
+  CardHeaderProps,
+  CardLinkProps,
+  CardProps,
+  CardSize,
+  CardTitleProps,
+  CardVariant,
+} from './components/card/index.ts';
 export { Separator } from './components/separator/index.ts';
 export type { SeparatorOrientation, SeparatorProps } from './components/separator/index.ts';
 export { Field, FieldDescription, FieldError, FieldLabel, Label } from './components/field/index.ts';

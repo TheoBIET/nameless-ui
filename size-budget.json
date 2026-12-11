@@ -3,6 +3,7 @@
   "components": {
     "badge": 900,
     "button": 1200,
+    "card": 1000,
     "checkbox": 3000,
     "dialog": 6300,
     "field": 1300,

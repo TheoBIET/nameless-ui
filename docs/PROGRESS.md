@@ -5,6 +5,10 @@ pick up the thread.
 
 ## 2026-12-11
 
+- Card (0.12.0): server-safe parts (`Card`, `CardHeader`, `CardTitle`, `CardDescription`, `CardContent`,
+  `CardFooter`), each with `asChild`; `outline`, `elevated` and `filled` variants, three sizes. `CardLink` makes the
+  whole card clickable with one stretched link (no nested interactive elements, short link name), the focus ring drawn
+  around the card and other actions lifted above the hit area.
 - The site moved to @getnothing/docs: Getting started, Installation, Theming (the four themes live), Tokens (from
   `tokens.json`), Primitives, and one page per component generated from its `*.meta.ts` and stories; changelog,
   registry and Storybook at the same URLs. Found on the way: an overflowing `DialogBody` is now focusable (0.11.1), and

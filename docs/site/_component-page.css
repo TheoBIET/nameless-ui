@@ -14,4 +14,13 @@
     border-radius: 9px;
     background: var(--nt-background);
   }
+
+  /* A deprecated component, part or token (ADR-020): stays readable, marked by the warning tone. */
+  .site-deprecated {
+    margin-block: var(--nt-space-4);
+    padding: var(--nt-space-3) var(--nt-space-4);
+    border-inline-start: 3px solid var(--nt-warning);
+    border-radius: 6px;
+    background: color-mix(in oklab, var(--nt-warning) 8%, var(--nt-background));
+  }
 }
