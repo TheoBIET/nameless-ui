@@ -83,3 +83,14 @@ settled with the project owner in the founding session of 2026-12-11.
 
 - **Decision:** the first slice ships the three most distinct directions. Glass waits: `backdrop-filter` blur on large
   grids froze WebKit in a sibling project's CI.
+
+## ADR-015 — Registry validation without the TypeScript compiler API
+
+- **Context:** TypeScript 7 (native) exposes no JavaScript API, and the registry must catch drift between metadata and
+  code.
+- **Decision:** each `<name>.meta.ts` exports `export const meta: ComponentMeta`. The registry generator parses
+  `interface XProps` / `type XProps = … & { … }` declarations with a small, unit-tested parser (following local
+  `extends` and intersections) instead of loading a second compiler. Dependencies come from the import graph, not from
+  hand-written lists.
+- **Consequence:** no extra dependency and a fast build; exotic prop type shapes (mapped or conditional types) must be
+  avoided in public props or documented by name in the sources.

@@ -1,0 +1,23 @@
+{
+  "name": "@nameless-ui/registry",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Registry, llms.txt and agent-facing metadata generated from the Nameless UI sources",
+  "license": "MIT",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "build": "rm -rf dist && node scripts/build.ts",
+    "check-types": "tsc -p tsconfig.json",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "@nameless-ui/icons": "workspace:*",
+    "@nameless-ui/typescript": "workspace:*",
+    "@theobiet/nameless-ui": "workspace:*",
+    "@types/node": "^26.6.12",
+    "vitest": "^5.1.2"
+  }
+}
