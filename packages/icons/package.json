@@ -1,0 +1,48 @@
+{
+  "name": "@nameless-ui/icons",
+  "version": "0.0.0",
+  "private": true,
+  "license": "MIT",
+  "files": [
+    "dist",
+    "README.md",
+    "THIRD_PARTY_NOTICES.md"
+  ],
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./dynamic": {
+      "types": "./dist/dynamic.d.ts",
+      "default": "./dist/dynamic.js"
+    },
+    "./icons/*": {
+      "types": "./dist/icons/*.d.ts",
+      "default": "./dist/icons/*.js"
+    },
+    "./metadata.json": "./dist/metadata.json"
+  },
+  "scripts": {
+    "build": "node scripts/build.ts",
+    "check-types": "node scripts/build.ts && tsc -p tsconfig.json",
+    "test": "node scripts/build.ts && vitest run"
+  },
+  "devDependencies": {
+    "@nameless-ui/typescript": "workspace:*",
+    "@phosphor-icons/core": "2.1.1",
+    "@testing-library/react": "16.3.3",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "jsdom": "31.1.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "rolldown": "1.4.0",
+    "vitest": "5.1.2"
+  },
+  "peerDependencies": {
+    "react": "^19.0.0"
+  }
+}

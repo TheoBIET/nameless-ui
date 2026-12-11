@@ -63,6 +63,7 @@
     "@floating-ui/dom": "^1.8.0"
   },
   "devDependencies": {
+    "@nameless-ui/icons": "workspace:*",
     "@nameless-ui/typescript": "workspace:*",
     "@testing-library/jest-dom": "^8.0.0",
     "@testing-library/react": "^16.3.3",
