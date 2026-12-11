@@ -1,10 +1,11 @@
-// Orchestrates a full registry build: discovery, validation, rendering and writing to dist/public.
 import { mkdir, readFile, rm, writeFile } from 'node:fs/promises';
+// Orchestrates a full registry build: discovery, validation, rendering and writing to dist/public.
+import { createRequire } from 'node:module';
 import { join } from 'node:path';
 
 import { itemFileName } from '../closure.ts';
 import type { RegistryIndex } from '../types.ts';
-import { REGISTRY_ROOT, REPO_ROOT, RUNTIME_ROOT, SRC, discoverComponents } from './discover.ts';
+import { REGISTRY_ROOT, RUNTIME_ROOT, SRC, discoverComponents } from './discover.ts';
 import { renderLlmsFull, renderLlmsTxt } from './llms.ts';
 import { buildIndex, buildRegistry } from './registry.ts';
 import { validateComponents } from './validate.ts';
@@ -41,7 +42,7 @@ export async function generate(): Promise<{ files: Map<string, string>; problems
   const build = await buildRegistry(manifest.version);
   const problems = await validateComponents(discovered, build);
 
-  const themeNames = (await import(new URL('../../../ui/src/themes/index.ts', import.meta.url).href)) as {
+  const themeNames = (await import(new URL('../../../src/themes/index.ts', import.meta.url).href)) as {
     themes: Array<{ name: string }>;
   };
   const themes = themeNames.themes.map((theme) => theme.name);
@@ -62,10 +63,12 @@ export async function generate(): Promise<{ files: Map<string, string>; problems
     files.set(`r/themes/${theme}.css`, await readFile(join(SRC, 'themes', `${theme}.css`), 'utf8'));
   }
 
-  const icons = await json<IconMeta[]>(join(REPO_ROOT, 'packages', 'icons', 'dist', 'metadata.json')).catch(() => {
-    problems.push('packages/icons/dist/metadata.json is missing — build @getnothing/icons first');
-    return [] as IconMeta[];
-  });
+  const icons = await json<IconMeta[]>(createRequire(import.meta.url).resolve('@getnothing/icons/metadata.json')).catch(
+    () => {
+      problems.push('packages/icons/dist/metadata.json is missing — build @getnothing/icons first');
+      return [] as IconMeta[];
+    },
+  );
   files.set(
     'r/icons.json',
     JSON.stringify({

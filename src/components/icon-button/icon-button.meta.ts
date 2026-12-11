@@ -69,7 +69,7 @@ export const meta: ComponentMeta = {
   examples: [
     {
       title: 'Basic',
-      code: `import { XIcon } from '@getnothing/ui/icons';
+      code: `import { XIcon } from '@getnothing/icons';
 
 <IconButton aria-label="Close" variant="ghost" tone="neutral">
   <XIcon />
@@ -91,7 +91,7 @@ export const meta: ComponentMeta = {
     notes: [
       'The types require `aria-label` or `aria-labelledby`: an icon alone gives no accessible name.',
       'Describe the action ("Close"), not the picture ("Cross").',
-      'Icons from `@getnothing/ui/icons` are decorative by default and hidden from assistive technology.',
+      'Icons from `@getnothing/icons` are decorative by default and hidden from assistive technology.',
       'Inherits Button: native `<button>`, `type="button"`, loading keeps focus and name, `:focus-visible` outline, forced-colors support.',
       'The hit area is the full square (at least the control height), which meets the target-size guidance.',
     ],

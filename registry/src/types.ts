@@ -1,4 +1,4 @@
-import type { ComponentMeta } from '../../ui/src/meta/types.ts';
+import type { ComponentMeta } from '../../src/meta/types.ts';
 
 export type { ComponentMeta };
 

@@ -1,45 +1,26 @@
 name: Pages
-
-# Publishes the official site (apps/site, Next static export) at the root and Storybook under /storybook/.
+# After every Release run on main, so the site shows the version and changelog that were just published.
 on:
-  push:
+  workflow_run:
+    workflows: [Release]
+    types: [completed]
     branches: [main]
   workflow_dispatch:
-
 permissions:
   contents: read
   pages: write
   id-token: write
-
-concurrency:
-  group: pages
-  cancel-in-progress: true
-
 jobs:
-  deploy:
-    name: Build and publish
-    runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - uses: actions/checkout@v4
-      - uses: pnpm/action-setup@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version-file: .nvmrc
-          cache: pnpm
-      - run: pnpm install --frozen-lockfile
-      # Empty base path once the custom domain (getnothing.dev) is active, `/ui` on getnothing.github.io.
-      - id: pages
-        uses: actions/configure-pages@v5
-      - run: pnpm build
-        env:
-          PAGES_BASE_PATH: ${{ steps.pages.outputs.base_path }}
-      - name: Assemble
-        run: node scripts/assemble-pages.ts _site
-      - uses: actions/upload-pages-artifact@v3
-        with:
-          path: _site
-      - id: deployment
-        uses: actions/deploy-pages@v4
+  pages:
+    uses: getnothing/config/.github/workflows/package-pages.yml@main
+    with:
+      path: packages/ui
+      filter: '@getnothing/ui'
+      # Home: this README with the released version; changelog/, registry (r/, llms.txt) and the full Storybook.
+      command: |
+        pnpm build
+        PAGES_BASE_PATH="$PAGES_BASE_PATH/storybook" pnpm --filter @getnothing/storybook build
+        SITE_LINKS="Storybook=storybook/;Registry=r/index.json;llms.txt=llms.txt" node "$GITHUB_WORKSPACE/monorepo/packages/config/scripts/readme-site.ts" README.md dist/site
+        cp -R registry/dist/public/. dist/site/
+        cp -R ../../apps/storybook/storybook-static dist/site/storybook
+      output: dist/site
