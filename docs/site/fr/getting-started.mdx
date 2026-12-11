@@ -1,0 +1,70 @@
+---
+title: Bien démarrer
+description: Installez nothing ui, importez une seule feuille de style et affichez votre premier composant.
+order: 1
+---
+
+nothing ui est un design system open source pour React 19. Il tient en un seul paquet, en trois couches où vous pouvez
+vous arrêter : des **primitives** sans style (headless), des **composants** stylés construits dessus, et des **tokens
+et thèmes** faits de simples propriétés personnalisées CSS.
+
+## Démarrage rapide
+
+<Steps>
+
+### Installer
+
+<PackageManagerTabs command="add" args="@getnothing/ui" />
+
+Tant que le paquet n’est pas sur le registre npm, installez l’archive jointe à la dernière
+[GitHub Release](https://github.com/getnothing/ui/releases/latest) : chaque version indique la commande exacte.
+
+### Importer la feuille de style
+
+Une seule fois, à la racine de votre app :
+
+```tsx
+import '@getnothing/ui/styles.css';
+```
+
+### Afficher un composant
+
+```tsx
+import { Button } from '@getnothing/ui';
+
+export function Save() {
+  return <Button>Save changes</Button>;
+}
+```
+
+</Steps>
+
+<Button>Save changes</Button>
+
+## À votre image
+
+Votre identité tient dans un bloc `:root`. Chaque couleur est une paire clair et sombre ; les états de survol, les fonds
+atténués, les bordures, l’échelle typographique, les espacements et les ombres en découlent.
+
+```css
+:root {
+  --nt-background: light-dark(#fbfaf7, #131416);
+  --nt-foreground: light-dark(#1d1b18, #ecebe7);
+  --nt-primary: light-dark(#0e5a85, #8ccfe8);
+  --nt-primary-foreground: light-dark(#ffffff, #0b2532);
+  --nt-font-family: 'Inter Variable', system-ui, sans-serif;
+  --nt-radius: 0.75rem;
+  --nt-density: 0.9;
+  --nt-motion-scale: 0.8;
+}
+```
+
+Le mode suit celui du système ; forcez-le avec `data-nt-mode="light"` ou `"dark"` sur n’importe quel élément. La suite
+dans [Thèmes](./theming.mdx).
+
+## Et ensuite
+
+- [Installation](./installation.mdx) : Tailwind v4, le rendu serveur, la CLI.
+- [Composants](/components/button/) : chaque composant avec des exemples interactifs, ses props et sa prise en charge
+  du clavier.
+- [Storybook](/storybook/) : tous les états de chaque composant, dans chaque thème.

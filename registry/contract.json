@@ -40,6 +40,10 @@
       "kind": "component",
       "status": "stable"
     },
+    "component empty-state": {
+      "kind": "component",
+      "status": "stable"
+    },
     "component field": {
       "kind": "component",
       "status": "stable"
@@ -562,6 +566,81 @@
       "kind": "component-token",
       "status": "stable",
       "parent": "component dialog"
+    },
+    "component-token empty-state --nt-empty-state-actions-gap": {
+      "kind": "component-token",
+      "status": "stable",
+      "parent": "component empty-state"
+    },
+    "component-token empty-state --nt-empty-state-description-color": {
+      "kind": "component-token",
+      "status": "stable",
+      "parent": "component empty-state"
+    },
+    "component-token empty-state --nt-empty-state-description-size": {
+      "kind": "component-token",
+      "status": "stable",
+      "parent": "component empty-state"
+    },
+    "component-token empty-state --nt-empty-state-gap": {
+      "kind": "component-token",
+      "status": "stable",
+      "parent": "component empty-state"
+    },
+    "component-token empty-state --nt-empty-state-icon-bg": {
+      "kind": "component-token",
+      "status": "stable",
+      "parent": "component empty-state"
+    },
+    "component-token empty-state --nt-empty-state-icon-fg": {
+      "kind": "component-token",
+      "status": "stable",
+      "parent": "component empty-state"
+    },
+    "component-token empty-state --nt-empty-state-icon-radius": {
+      "kind": "component-token",
+      "status": "stable",
+      "parent": "component empty-state"
+    },
+    "component-token empty-state --nt-empty-state-icon-size": {
+      "kind": "component-token",
+      "status": "stable",
+      "parent": "component empty-state"
+    },
+    "component-token empty-state --nt-empty-state-icon-tile-size": {
+      "kind": "component-token",
+      "status": "stable",
+      "parent": "component empty-state"
+    },
+    "component-token empty-state --nt-empty-state-padding-block": {
+      "kind": "component-token",
+      "status": "stable",
+      "parent": "component empty-state"
+    },
+    "component-token empty-state --nt-empty-state-padding-inline": {
+      "kind": "component-token",
+      "status": "stable",
+      "parent": "component empty-state"
+    },
+    "component-token empty-state --nt-empty-state-text-gap": {
+      "kind": "component-token",
+      "status": "stable",
+      "parent": "component empty-state"
+    },
+    "component-token empty-state --nt-empty-state-text-max-width": {
+      "kind": "component-token",
+      "status": "stable",
+      "parent": "component empty-state"
+    },
+    "component-token empty-state --nt-empty-state-title-size": {
+      "kind": "component-token",
+      "status": "stable",
+      "parent": "component empty-state"
+    },
+    "component-token empty-state --nt-empty-state-title-weight": {
+      "kind": "component-token",
+      "status": "stable",
+      "parent": "component empty-state"
     },
     "component-token field --nt-field-description-color": {
       "kind": "component-token",
@@ -1518,6 +1597,11 @@
       "status": "stable",
       "parent": "part dialog/DialogTrigger"
     },
+    "data empty-state/EmptyState[data-variant]": {
+      "kind": "data",
+      "status": "stable",
+      "parent": "part empty-state/EmptyState"
+    },
     "data field/FieldLabel[data-disabled]": {
       "kind": "data",
       "status": "stable",
@@ -2192,6 +2276,16 @@
       "kind": "data-value",
       "status": "stable",
       "parent": "data dialog/DialogTrigger[data-state]"
+    },
+    "data-value empty-state/EmptyState[data-variant=inline]": {
+      "kind": "data-value",
+      "status": "stable",
+      "parent": "data empty-state/EmptyState[data-variant]"
+    },
+    "data-value empty-state/EmptyState[data-variant=page]": {
+      "kind": "data-value",
+      "status": "stable",
+      "parent": "data empty-state/EmptyState[data-variant]"
     },
     "data-value heading/Heading[data-level=1]": {
       "kind": "data-value",
@@ -3318,6 +3412,66 @@
       "status": "stable",
       "parent": "component dialog"
     },
+    "export @getnothing/ui#EmptyState": {
+      "kind": "export",
+      "status": "stable",
+      "parent": "part empty-state/EmptyState"
+    },
+    "export @getnothing/ui#EmptyStateActions": {
+      "kind": "export",
+      "status": "stable",
+      "parent": "part empty-state/EmptyStateActions"
+    },
+    "export @getnothing/ui#EmptyStateActionsProps": {
+      "kind": "export",
+      "status": "stable",
+      "parent": "component empty-state"
+    },
+    "export @getnothing/ui#EmptyStateDescription": {
+      "kind": "export",
+      "status": "stable",
+      "parent": "part empty-state/EmptyStateDescription"
+    },
+    "export @getnothing/ui#EmptyStateDescriptionProps": {
+      "kind": "export",
+      "status": "stable",
+      "parent": "component empty-state"
+    },
+    "export @getnothing/ui#EmptyStateIcon": {
+      "kind": "export",
+      "status": "stable",
+      "parent": "part empty-state/EmptyStateIcon"
+    },
+    "export @getnothing/ui#EmptyStateIconProps": {
+      "kind": "export",
+      "status": "stable",
+      "parent": "component empty-state"
+    },
+    "export @getnothing/ui#EmptyStateProps": {
+      "kind": "export",
+      "status": "stable",
+      "parent": "component empty-state"
+    },
+    "export @getnothing/ui#EmptyStateTitle": {
+      "kind": "export",
+      "status": "stable",
+      "parent": "part empty-state/EmptyStateTitle"
+    },
+    "export @getnothing/ui#EmptyStateTitleLevel": {
+      "kind": "export",
+      "status": "stable",
+      "parent": "component empty-state"
+    },
+    "export @getnothing/ui#EmptyStateTitleProps": {
+      "kind": "export",
+      "status": "stable",
+      "parent": "component empty-state"
+    },
+    "export @getnothing/ui#EmptyStateVariant": {
+      "kind": "export",
+      "status": "stable",
+      "parent": "component empty-state"
+    },
     "export @getnothing/ui#Field": {
       "kind": "export",
       "status": "stable",
@@ -4414,6 +4568,31 @@
       "status": "stable",
       "parent": "component dialog"
     },
+    "part empty-state/EmptyState": {
+      "kind": "part",
+      "status": "stable",
+      "parent": "component empty-state"
+    },
+    "part empty-state/EmptyStateActions": {
+      "kind": "part",
+      "status": "stable",
+      "parent": "component empty-state"
+    },
+    "part empty-state/EmptyStateDescription": {
+      "kind": "part",
+      "status": "stable",
+      "parent": "component empty-state"
+    },
+    "part empty-state/EmptyStateIcon": {
+      "kind": "part",
+      "status": "stable",
+      "parent": "component empty-state"
+    },
+    "part empty-state/EmptyStateTitle": {
+      "kind": "part",
+      "status": "stable",
+      "parent": "component empty-state"
+    },
     "part field/Field": {
       "kind": "part",
       "status": "stable",
@@ -5335,6 +5514,76 @@
       "detail": {
         "type": "boolean",
         "default": "false",
+        "required": false
+      }
+    },
+    "prop empty-state/EmptyState.asChild": {
+      "kind": "prop",
+      "status": "stable",
+      "parent": "part empty-state/EmptyState",
+      "detail": {
+        "type": "boolean",
+        "default": "false",
+        "required": false
+      }
+    },
+    "prop empty-state/EmptyState.variant": {
+      "kind": "prop",
+      "status": "stable",
+      "parent": "part empty-state/EmptyState",
+      "detail": {
+        "type": "'inline' | 'page'",
+        "default": "'inline'",
+        "required": false
+      }
+    },
+    "prop empty-state/EmptyStateActions.asChild": {
+      "kind": "prop",
+      "status": "stable",
+      "parent": "part empty-state/EmptyStateActions",
+      "detail": {
+        "type": "boolean",
+        "default": "false",
+        "required": false
+      }
+    },
+    "prop empty-state/EmptyStateDescription.asChild": {
+      "kind": "prop",
+      "status": "stable",
+      "parent": "part empty-state/EmptyStateDescription",
+      "detail": {
+        "type": "boolean",
+        "default": "false",
+        "required": false
+      }
+    },
+    "prop empty-state/EmptyStateIcon.asChild": {
+      "kind": "prop",
+      "status": "stable",
+      "parent": "part empty-state/EmptyStateIcon",
+      "detail": {
+        "type": "boolean",
+        "default": "false",
+        "required": false
+      }
+    },
+    "prop empty-state/EmptyStateTitle.asChild": {
+      "kind": "prop",
+      "status": "stable",
+      "parent": "part empty-state/EmptyStateTitle",
+      "detail": {
+        "type": "boolean",
+        "default": "false",
+        "required": false
+      }
+    },
+    "prop empty-state/EmptyStateTitle.level": {
+      "kind": "prop",
+      "status": "stable",
+      "parent": "part empty-state/EmptyStateTitle",
+      "detail": {
+        "type": "1 | 2 | 3 | 4 | 5 | 6",
+        "default": "2",
         "required": false
       }
     },
@@ -7066,6 +7315,11 @@
       "kind": "registry",
       "status": "stable",
       "parent": "component dialog"
+    },
+    "registry empty-state": {
+      "kind": "registry",
+      "status": "stable",
+      "parent": "component empty-state"
     },
     "registry field": {
       "kind": "registry",

@@ -8,6 +8,7 @@
     "card": 1000,
     "checkbox": 3000,
     "dialog": 6300,
+    "empty-state": 1000,
     "field": 2800,
     "heading": 1100,
     "icon-button": 2800,
@@ -32,8 +33,8 @@
     "@getnothing/ui/tokens": 7000
   },
   "css": {
-    "@getnothing/ui/styles.css": 13500,
-    "@getnothing/ui/tailwind.css": 14200,
+    "@getnothing/ui/styles.css": 14000,
+    "@getnothing/ui/tailwind.css": 14800,
     "@getnothing/ui/tokens.css": 2200,
     "@getnothing/ui/themes/editorial.css": 1200,
     "@getnothing/ui/themes/neo-brutalist.css": 1100,

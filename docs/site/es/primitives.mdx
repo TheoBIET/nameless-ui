@@ -1,0 +1,58 @@
+---
+title: Primitivas
+description: Las piezas sin estilos (headless) que hay bajo cada componente, exportadas desde @getnothing/ui/primitives.
+order: 5
+---
+
+Las primitivas llevan el comportamiento: foco, teclado, ARIA y posicionamiento. No aplican estilos ni importan CSS, así
+que puedes quedarte con el comportamiento de un componente y descartar su aspecto. Siguen las WAI-ARIA Authoring
+Practices.
+
+```tsx
+import { DismissableLayer, FocusScope } from '@getnothing/ui/primitives';
+```
+
+## Piezas básicas
+
+| Primitiva          | Qué hace                                                                                              |
+| ------------------ | ----------------------------------------------------------------------------------------------------- |
+| `Slot`             | `asChild`: renderiza el único hijo y fusiona en él las props, las refs y los manejadores de eventos.  |
+| `Primitive`        | Un elemento del DOM con soporte para `asChild`; la base de cada parte.                                |
+| `VisuallyHidden`   | Oculta contenido visualmente y lo mantiene disponible para las tecnologías de asistencia.             |
+| `Separator`        | Un divisor horizontal o vertical, decorativo o semántico.                                             |
+| `Portal`           | Renderiza los hijos en `document.body` o en otro contenedor.                                          |
+| `Presence`         | Mantiene un elemento montado hasta que termina su animación de salida.                                |
+| `FocusScope`       | Atrapa el foco y lo hace circular, lo lleva dentro al montar y lo restaura al desmontar.              |
+| `DismissableLayer` | Escape y las interacciones externas cierran la capa; las capas anidadas se cierran desde la superior. |
+| `RovingFocusGroup` | Una sola parada de tabulación para un grupo, flechas entre elementos, con orientación y bucle.        |
+| `Popper`           | Posiciona contenido junto a un ancla (Floating UI), con gestión de colisiones y una flecha.           |
+
+## Primitivas de componentes
+
+Las partes sin estilos de algunos componentes, para cuando quieres su comportamiento con tu propio marcado y tus propios
+estilos:
+
+| Primitiva          | Patrón                                                                                  |
+| ------------------ | --------------------------------------------------------------------------------------- |
+| `Checkbox`         | [Checkbox](https://www.w3.org/WAI/ARIA/apg/patterns/checkbox/), con estado mixto        |
+| `Switch`           | [Switch](https://www.w3.org/WAI/ARIA/apg/patterns/switch/)                              |
+| `TabsPrimitive`    | [Tabs](https://www.w3.org/WAI/ARIA/apg/patterns/tabs/), activación automática o manual  |
+| `TooltipPrimitive` | [Tooltip](https://www.w3.org/WAI/ARIA/apg/patterns/tooltip/), solo uno abierto a la vez |
+
+```tsx
+import { TabsPrimitive } from '@getnothing/ui/primitives';
+
+<TabsPrimitive.Root defaultValue="account">
+  <TabsPrimitive.List aria-label="Settings">
+    <TabsPrimitive.Trigger value="account">Account</TabsPrimitive.Trigger>
+    <TabsPrimitive.Trigger value="security">Security</TabsPrimitive.Trigger>
+  </TabsPrimitive.List>
+  <TabsPrimitive.Content value="account">…</TabsPrimitive.Content>
+  <TabsPrimitive.Content value="security">…</TabsPrimitive.Content>
+</TabsPrimitive.Root>;
+```
+
+## La regla de capas
+
+Las primitivas nunca importan CSS ni tokens; los componentes combinan primitivas y son dueños de su CSS. La única
+dependencia de terceros en tiempo de ejecución, `@floating-ui/dom`, está envuelta por `Popper` para poder sustituirla.

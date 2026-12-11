@@ -1,0 +1,93 @@
+---
+title: Temas
+description: Un tema es un archivo CSS de propiedades personalizadas. La biblioteca incluye cuatro; el tuyo cabe en una docena de valores.
+order: 3
+---
+
+import '../../../dist/themes/neutral.css';
+import '../../../dist/themes/neo-brutalist.css';
+import '../../../dist/themes/editorial.css';
+import '../_site.css';
+
+Un tema es un archivo CSS que vuelve a declarar algunos tokens base y se aplica con un atributo en cualquier elemento.
+Varios temas pueden convivir en la misma página, y el modo claro y el oscuro salen de `light-dark()` en la misma
+declaración.
+
+```tsx
+import '@getnothing/ui/themes/editorial.css';
+
+<html data-nt-theme="editorial">…</html>;
+```
+
+## Los cuatro temas
+
+El mismo marcado, cuatro archivos de CSS:
+
+<div className="site-themes">
+  {['neutral', 'neo-brutalist', 'editorial', 'site'].map((theme) => (
+    <div key={theme} data-nt-theme={theme} className="site-theme">
+      <p className="site-theme-name">{theme}</p>
+      <div className="site-theme-row">
+        <Button>Guardar</Button>
+        <Button variant="outline">Cancelar</Button>
+        <Badge>Nuevo</Badge>
+      </div>
+      <Switch aria-label={`Notificaciones (${theme})`} defaultChecked />
+    </div>
+  ))}
+</div>
+
+| Tema            | Carácter                                                                                                                |
+| --------------- | ----------------------------------------------------------------------------------------------------------------------- |
+| `neutral`       | El tema por defecto, aplicado en `:root`: tinta sobria sobre papel, fuentes del sistema, bordes suavemente redondeados. |
+| `neo-brutalist` | Esquinas rectas, bordes gruesos de tinta, sombras duras desplazadas y un color primario bermellón.                      |
+| `editorial`     | Tipografía con serifa sobre papel cálido, bordes finos, densidad generosa y movimiento sereno.                          |
+| `site`          | El tema de este sitio: gris imprimación, tinta de grafito y un acento azul no fotográfico.                              |
+
+Todos los temas pasan una prueba de contraste WCAG en modo claro y oscuro en la CI.
+
+## Tu propio tema
+
+Vuelve a declarar los tokens base en `:root`, o en cualquier elemento con `data-nt-scope` para aplicar un tema a un
+subárbol:
+
+```css
+[data-nt-scope='checkout'] {
+  --nt-primary: light-dark(#5b2bd6, #c4b1ff);
+  --nt-radius: 0;
+}
+```
+
+Los tokens semánticos se vuelven a declarar en `:root`, `[data-nt-theme]` y `[data-nt-scope]`: una propiedad
+personalizada resuelve sus `var()` donde se declara, así que sobrescribir un token base solo llega a los tokens
+semánticos en esos ámbitos. Cada archivo de tema declara el conjunto completo de tokens base, así que los temas se
+anidan: `data-nt-theme="neutral"` dentro de otro tema restablece el subárbol.
+
+## Modos
+
+El modo sigue a `color-scheme`: el del sistema por defecto, o forzado con `data-nt-mode="light"` o `"dark"` en
+cualquier elemento.
+
+<div className="site-themes">
+  {['light', 'dark'].map((mode) => (
+    <div key={mode} data-nt-mode={mode} className="site-theme">
+      <p className="site-theme-name">{mode}</p>
+      <div className="site-theme-row">
+        <Button>Guardar</Button>
+        <Button variant="outline">Cancelar</Button>
+      </div>
+    </div>
+  ))}
+</div>
+
+## Capas de cascada
+
+Cada regla de la biblioteca vive en una capa:
+
+```css
+@layer nothing.reset, nothing.tokens, nothing.theme, nothing.base, nothing.components;
+```
+
+El CSS fuera de capas, incluidas las utilidades de Tailwind, siempre gana a la biblioteca sin `!important`. Las
+variantes y los estados son atributos data (`data-variant`, `data-size`, `data-state`), así que cualquier herramienta de
+estilos puede apuntar a ellos. La lista completa de tokens está en la página [Tokens](./tokens.mdx).

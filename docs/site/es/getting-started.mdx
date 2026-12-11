@@ -1,0 +1,69 @@
+---
+title: Primeros pasos
+description: Instala nothing ui, importa una sola hoja de estilos y renderiza tu primer componente.
+order: 1
+---
+
+nothing ui es un sistema de diseño de código abierto para React 19. Se distribuye como un único paquete con tres capas
+en las que puedes quedarte: **primitivas** sin estilos (headless), **componentes** con estilos construidos sobre ellas,
+y **tokens y temas** hechos de simples propiedades personalizadas de CSS.
+
+## Inicio rápido
+
+<Steps>
+
+### Instalar
+
+<PackageManagerTabs command="add" args="@getnothing/ui" />
+
+Mientras el paquete no esté en el registro de npm, instala el tarball adjunto a la última
+[GitHub Release](https://github.com/getnothing/ui/releases/latest): cada versión indica el comando exacto.
+
+### Importar la hoja de estilos
+
+Una sola vez, en la raíz de tu app:
+
+```tsx
+import '@getnothing/ui/styles.css';
+```
+
+### Renderizar un componente
+
+```tsx
+import { Button } from '@getnothing/ui';
+
+export function Save() {
+  return <Button>Save changes</Button>;
+}
+```
+
+</Steps>
+
+<Button>Save changes</Button>
+
+## Hazlo tuyo
+
+Tu identidad cabe en un bloque `:root`. Cada color es un par claro y oscuro; los estados hover, los fondos suaves, los
+bordes, la escala tipográfica, el espaciado y las sombras se derivan de ellos.
+
+```css
+:root {
+  --nt-background: light-dark(#fbfaf7, #131416);
+  --nt-foreground: light-dark(#1d1b18, #ecebe7);
+  --nt-primary: light-dark(#0e5a85, #8ccfe8);
+  --nt-primary-foreground: light-dark(#ffffff, #0b2532);
+  --nt-font-family: 'Inter Variable', system-ui, sans-serif;
+  --nt-radius: 0.75rem;
+  --nt-density: 0.9;
+  --nt-motion-scale: 0.8;
+}
+```
+
+El modo sigue al del sistema; fuérzalo con `data-nt-mode="light"` o `"dark"` en cualquier elemento. Más en
+[Temas](./theming.mdx).
+
+## Siguientes pasos
+
+- [Instalación](./installation.mdx): Tailwind v4, el renderizado en servidor, la CLI.
+- [Componentes](/components/button/): cada componente con ejemplos en vivo, props y soporte de teclado.
+- [Storybook](/storybook/): cada estado de cada componente, en cada tema.

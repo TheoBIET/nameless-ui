@@ -1,4 +1,4 @@
-import { CodeBlock, PropsTable, StoryPreview, TableScroll } from '@getnothing/docs';
+import { CodeBlock, PropsTable, StoryPreview, TableScroll, useI18n } from '@getnothing/docs';
 import { Fragment, type ReactNode } from 'react';
 
 import type { ComponentSize, Size } from '../../scripts/size.ts';
@@ -17,7 +17,136 @@ export interface ComponentPageProps {
   size?: ComponentSize | null;
   /** How the sizes were measured (dist/size.json `method`). */
   sizeMethod?: string | null;
+  /** The meta with its prose in the page's language, on a translated page. */
+  translated?: ComponentMeta;
 }
+
+const en = {
+  usage: 'Usage',
+  whenToUse: 'When to use',
+  whenNotToUse: 'When not to use',
+  examples: 'Examples',
+  stories: { Variants: 'Variants', Sizes: 'Sizes', States: 'States', Composition: 'Composition' },
+  renders: (element: ReactNode, className: ReactNode) => (
+    <>
+      Renders {element}
+      {className && <> with the class {className}</>}.
+    </>
+  ),
+  propsOf: (part: string) => `Props of ${part}`,
+  dataAttributesOf: (part: string) => `Data attributes of ${part}`,
+  dataAttributeHead: ['Data attribute', 'Values', 'Description'],
+  accessibility: 'Accessibility',
+  follows: (pattern: ReactNode) => <>Follows the {pattern}.</>,
+  pattern: 'WAI-ARIA Authoring Practices pattern',
+  keyboard: 'Keyboard',
+  keyboardHead: ['Keys', 'Action'],
+  tokensIntro: 'Component tokens, declared at the top of the component CSS. Override them on any element.',
+  tokensLabel: 'Component tokens',
+  tokensHead: ['Token', 'Description'],
+  deprecated: 'Deprecated',
+  deprecatedSince: (since: string, removeIn: string) => ` since ${since}, removed in ${removeIn}. `,
+  useInstead: (name: ReactNode) => <> Use {name} instead.</>,
+  deprecatedLabel: (replacement: string | undefined) => `Deprecated${replacement ? `, use ${replacement}` : ''}. `,
+  size: 'Size',
+  sizeIntro: (entry: ReactNode, modules: ReactNode) => (
+    <>
+      What {entry} adds to a production bundle, <code>react</code> and <code>react-dom</code> left out since they are
+      peers. Tree-shaking keeps only: {modules}.
+    </>
+  ),
+  sizeLabel: 'Bundle size',
+  sizeHead: ['Asset', 'Minified', 'Gzip', 'Brotli'],
+  javascript: 'JavaScript',
+  stylesheet: 'Stylesheet, inside styles.css',
+  measured: (method: string) => `Measured on every build with ${method}.`,
+};
+
+type Copy = typeof en;
+
+const fr: Copy = {
+  usage: 'Utilisation',
+  whenToUse: 'Quand l’utiliser',
+  whenNotToUse: 'Quand ne pas l’utiliser',
+  examples: 'Exemples',
+  stories: { Variants: 'Variantes', Sizes: 'Tailles', States: 'États', Composition: 'Composition' },
+  renders: (element, className) => (
+    <>
+      Affiche {element}
+      {className && <> avec la classe {className}</>}.
+    </>
+  ),
+  propsOf: (part) => `Props de ${part}`,
+  dataAttributesOf: (part) => `Attributs data de ${part}`,
+  dataAttributeHead: ['Attribut data', 'Valeurs', 'Description'],
+  accessibility: 'Accessibilité',
+  follows: (pattern) => <>Suit le {pattern}.</>,
+  pattern: 'motif des WAI-ARIA Authoring Practices',
+  keyboard: 'Clavier',
+  keyboardHead: ['Touches', 'Action'],
+  tokensIntro: 'Les tokens du composant, déclarés en haut de son CSS. Redéfinissez-les sur n’importe quel élément.',
+  tokensLabel: 'Tokens du composant',
+  tokensHead: ['Token', 'Description'],
+  deprecated: 'Obsolète',
+  deprecatedSince: (since, removeIn) => ` depuis la version ${since}, retiré dans la version ${removeIn}. `,
+  useInstead: (name) => <> Utilisez {name} à la place.</>,
+  deprecatedLabel: (replacement) => `Obsolète${replacement ? `, utilisez ${replacement}` : ''}. `,
+  size: 'Poids',
+  sizeIntro: (entry, modules) => (
+    <>
+      Ce que {entry} ajoute à un bundle de production, sans <code>react</code> ni <code>react-dom</code>, qui sont des
+      peer dependencies. Le tree-shaking ne garde que{'\u00a0'}: {modules}.
+    </>
+  ),
+  sizeLabel: 'Poids dans le bundle',
+  sizeHead: ['Fichier', 'Minifié', 'Gzip', 'Brotli'],
+  javascript: 'JavaScript',
+  stylesheet: 'Feuille de style, dans styles.css',
+  measured: (method) => `Mesuré à chaque build avec ${method}.`,
+};
+
+const es: Copy = {
+  usage: 'Uso',
+  whenToUse: 'Cuándo usarlo',
+  whenNotToUse: 'Cuándo no usarlo',
+  examples: 'Ejemplos',
+  stories: { Variants: 'Variantes', Sizes: 'Tamaños', States: 'Estados', Composition: 'Composición' },
+  renders: (element, className) => (
+    <>
+      Renderiza {element}
+      {className && <> con la clase {className}</>}.
+    </>
+  ),
+  propsOf: (part) => `Props de ${part}`,
+  dataAttributesOf: (part) => `Atributos data de ${part}`,
+  dataAttributeHead: ['Atributo data', 'Valores', 'Descripción'],
+  accessibility: 'Accesibilidad',
+  follows: (pattern) => <>Sigue el {pattern}.</>,
+  pattern: 'patrón de las WAI-ARIA Authoring Practices',
+  keyboard: 'Teclado',
+  keyboardHead: ['Teclas', 'Acción'],
+  tokensIntro: 'Los tokens del componente, declarados al principio de su CSS. Sobrescríbelos en cualquier elemento.',
+  tokensLabel: 'Tokens del componente',
+  tokensHead: ['Token', 'Descripción'],
+  deprecated: 'Obsoleto',
+  deprecatedSince: (since, removeIn) => ` desde la versión ${since}, se elimina en la versión ${removeIn}. `,
+  useInstead: (name) => <> Usa {name} en su lugar.</>,
+  deprecatedLabel: (replacement) => `Obsoleto${replacement ? `, usa ${replacement}` : ''}. `,
+  size: 'Peso',
+  sizeIntro: (entry, modules) => (
+    <>
+      Lo que {entry} añade a un bundle de producción, sin <code>react</code> ni <code>react-dom</code>, que son peer
+      dependencies. El tree-shaking solo conserva: {modules}.
+    </>
+  ),
+  sizeLabel: 'Peso en el bundle',
+  sizeHead: ['Archivo', 'Minificado', 'Gzip', 'Brotli'],
+  javascript: 'JavaScript',
+  stylesheet: 'Hoja de estilos, dentro de styles.css',
+  measured: (method) => `Medido en cada build con ${method}.`,
+};
+
+const COPY = { en, fr, es };
 
 const STORIES = ['Variants', 'Sizes', 'States', 'Composition'] as const;
 
@@ -35,25 +164,21 @@ function Code({ html }: { html: string | undefined }) {
 }
 
 /** ADR-020: a deprecated name stays documented until `removeIn`, with what to use instead. */
-function Deprecated({ deprecation }: { deprecation: Deprecation | undefined }) {
+function Deprecated({ deprecation, copy }: { deprecation: Deprecation | undefined; copy: Copy }) {
   if (!deprecation) return null;
   return (
     <p className="site-deprecated" role="note">
-      <strong>Deprecated</strong> since {deprecation.since}, removed in {deprecation.removeIn}. {deprecation.reason}
-      {deprecation.replacement && (
-        <>
-          {' '}
-          Use <code>{deprecation.replacement}</code> instead.
-        </>
-      )}
+      <strong>{copy.deprecated}</strong>
+      {copy.deprecatedSince(deprecation.since, deprecation.removeIn)}
+      {deprecation.reason}
+      {deprecation.replacement && copy.useInstead(<code>{deprecation.replacement}</code>)}
     </p>
   );
 }
 
 /** A table cell's prefix for a deprecated row. */
-function deprecatedLabel(deprecation: Deprecation | undefined): string {
-  if (!deprecation) return '';
-  return `Deprecated${deprecation.replacement ? `, use ${deprecation.replacement}` : ''}. `;
+function deprecatedLabel(deprecation: Deprecation | undefined, copy: Copy): string {
+  return deprecation ? copy.deprecatedLabel(deprecation.replacement) : '';
 }
 
 function List({ title, items }: { title: string; items: string[] }) {
@@ -111,33 +236,29 @@ function sizeCells(size: Size): ReactNode[] {
   return [kB(size.min), <strong key="g">{kB(size.gzip)}</strong>, kB(size.brotli)];
 }
 
-function SizeSection({ size, method }: { size: ComponentSize; method: string | null }) {
+function SizeSection({ size, method, copy }: { size: ComponentSize; method: string | null; copy: Copy }) {
   const kept = size.modules.filter((module) => module !== 'utils');
+  const modules = [...kept, ...size.packages].map((module, index) => (
+    <Fragment key={module}>
+      {index > 0 && ', '}
+      <code>{module}</code>
+    </Fragment>
+  ));
   return (
     <>
-      <h2 id="size">Size</h2>
-      <p>
-        What <code>{size.import}</code> adds to a production bundle, <code>react</code> and <code>react-dom</code> left
-        out since they are peers. Tree-shaking keeps only:{' '}
-        {[...kept, ...size.packages].map((module, index) => (
-          <Fragment key={module}>
-            {index > 0 && ', '}
-            <code>{module}</code>
-          </Fragment>
-        ))}
-        .
-      </p>
+      <h2 id="size">{copy.size}</h2>
+      <p>{copy.sizeIntro(<code>{size.import}</code>, modules)}</p>
       <Table
-        label="Bundle size"
-        head={['Asset', 'Minified', 'Gzip', 'Brotli']}
+        label={copy.sizeLabel}
+        head={copy.sizeHead}
         rows={[
-          { key: 'js', cells: ['JavaScript', ...sizeCells(size.js)] },
-          ...(size.css ? [{ key: 'css', cells: ['Stylesheet, inside styles.css', ...sizeCells(size.css)] }] : []),
+          { key: 'js', cells: [copy.javascript, ...sizeCells(size.js)] },
+          ...(size.css ? [{ key: 'css', cells: [copy.stylesheet, ...sizeCells(size.css)] }] : []),
         ]}
       />
       {method && (
         <p>
-          <small>Measured on every build with {method}.</small>
+          <small>{copy.measured(method)}</small>
         </p>
       )}
     </>
@@ -145,24 +266,33 @@ function SizeSection({ size, method }: { size: ComponentSize; method: string | n
 }
 
 /** One component's page, generated from its `*.meta.ts` and its stories. */
-export default function ComponentPage({ meta: { meta }, stories, examples, size, sizeMethod }: ComponentPageProps) {
+export default function ComponentPage({
+  meta: imported,
+  stories,
+  examples,
+  size,
+  sizeMethod,
+  translated,
+}: ComponentPageProps) {
+  const copy = COPY[useI18n().locale];
+  const meta = translated ?? imported.meta;
   const has = (name: string) => stories !== undefined && name in stories;
   const shown = STORIES.filter(has);
   const [first, ...rest] = meta.examples;
   return (
     <>
-      <Deprecated deprecation={meta.deprecated} />
-      <h2 id="usage">Usage</h2>
+      <Deprecated deprecation={meta.deprecated} copy={copy} />
+      <h2 id="usage">{copy.usage}</h2>
       {stories && has('Default') && <Preview stories={stories} name="Default" />}
       {first && <Code html={examples[0]} />}
-      <List title="When to use" items={meta.whenToUse} />
-      <List title="When not to use" items={meta.whenNotToUse} />
+      <List title={copy.whenToUse} items={meta.whenToUse} />
+      <List title={copy.whenNotToUse} items={meta.whenNotToUse} />
 
-      <h2 id="examples">Examples</h2>
+      <h2 id="examples">{copy.examples}</h2>
       {stories &&
         shown.map((name) => (
           <Fragment key={name}>
-            <h3>{name}</h3>
+            <h3>{copy.stories[name]}</h3>
             <Preview stories={stories} name={name} />
           </Fragment>
         ))}
@@ -181,35 +311,29 @@ export default function ComponentPage({ meta: { meta }, stories, examples, size,
             <code>{part.name}</code>
           </h3>
           <p>
-            {part.description} Renders <code>{part.element}</code>
-            {part.className && (
-              <>
-                {' '}
-                with the class <code>{part.className}</code>
-              </>
-            )}
-            .
+            {part.description}{' '}
+            {copy.renders(<code>{part.element}</code>, part.className && <code>{part.className}</code>)}
           </p>
-          <Deprecated deprecation={part.deprecated} />
+          <Deprecated deprecation={part.deprecated} copy={copy} />
           {part.props.length > 0 && (
             <PropsTable
               rows={part.props.map((prop) => ({
                 ...prop,
-                description: `${deprecatedLabel(prop.deprecated)}${prop.description}`,
+                description: `${deprecatedLabel(prop.deprecated, copy)}${prop.description}`,
               }))}
-              label={`Props of ${part.name}`}
+              label={copy.propsOf(part.name)}
             />
           )}
           {part.dataAttributes && part.dataAttributes.length > 0 && (
             <Table
-              label={`Data attributes of ${part.name}`}
-              head={['Data attribute', 'Values', 'Description']}
+              label={copy.dataAttributesOf(part.name)}
+              head={copy.dataAttributeHead}
               rows={part.dataAttributes.map((attribute) => ({
                 key: attribute.name,
                 cells: [
                   <code key="n">{attribute.name}</code>,
                   <code key="v">{attribute.values}</code>,
-                  `${deprecatedLabel(attribute.deprecated)}${attribute.description}`,
+                  `${deprecatedLabel(attribute.deprecated, copy)}${attribute.description}`,
                 ],
               }))}
             />
@@ -217,16 +341,12 @@ export default function ComponentPage({ meta: { meta }, stories, examples, size,
         </Fragment>
       ))}
 
-      <h2 id="accessibility">Accessibility</h2>
-      {meta.accessibility.pattern && (
-        <p>
-          Follows the <a href={meta.accessibility.pattern}>WAI-ARIA Authoring Practices pattern</a>.
-        </p>
-      )}
+      <h2 id="accessibility">{copy.accessibility}</h2>
+      {meta.accessibility.pattern && <p>{copy.follows(<a href={meta.accessibility.pattern}>{copy.pattern}</a>)}</p>}
       {meta.accessibility.keyboard.length > 0 && (
         <Table
-          label="Keyboard"
-          head={['Keys', 'Action']}
+          label={copy.keyboard}
+          head={copy.keyboardHead}
           rows={meta.accessibility.keyboard.map((entry) => ({
             key: entry.keys,
             cells: [<kbd key="k">{entry.keys}</kbd>, entry.description],
@@ -244,19 +364,22 @@ export default function ComponentPage({ meta: { meta }, stories, examples, size,
       {meta.tokens.length > 0 && (
         <>
           <h2 id="tokens">Tokens</h2>
-          <p>Component tokens, declared at the top of the component CSS. Override them on any element.</p>
+          <p>{copy.tokensIntro}</p>
           <Table
-            label="Component tokens"
-            head={['Token', 'Description']}
+            label={copy.tokensLabel}
+            head={copy.tokensHead}
             rows={meta.tokens.map((token) => ({
               key: token.name,
-              cells: [<code key="t">{token.name}</code>, `${deprecatedLabel(token.deprecated)}${token.description}`],
+              cells: [
+                <code key="t">{token.name}</code>,
+                `${deprecatedLabel(token.deprecated, copy)}${token.description}`,
+              ],
             }))}
           />
         </>
       )}
 
-      {size && <SizeSection size={size} method={sizeMethod ?? null} />}
+      {size && <SizeSection size={size} method={sizeMethod ?? null} copy={copy} />}
     </>
   );
 }

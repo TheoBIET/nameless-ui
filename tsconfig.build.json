@@ -12,6 +12,7 @@
     "src/**/*.stories.tsx",
     "src/**/__tests__/**",
     "src/**/*.meta.ts",
+    "src/**/*.meta.*.ts",
     "src/meta/**"
   ]
 }
