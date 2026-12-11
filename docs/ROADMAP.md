@@ -33,7 +33,7 @@ Public components and their release:
 
 ## Phase 2 — Developer experience
 
-Metadata source of truth and registry generator · CLI `nameless` (`init`, `add`, `theme apply`, `diff`) · official site
+Metadata source of truth and registry generator · CLI `nothing` (`init`, `add`, `theme apply`, `diff`) · official site
 (Next static export) · Theme Builder · about ten fictional demo apps with radically different themes.
 
 ## Phase 3 — Icons

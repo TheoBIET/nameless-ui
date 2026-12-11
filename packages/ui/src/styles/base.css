@@ -1,0 +1,19 @@
+/* Minimal document defaults. Layered, so any unlayered rule of the application wins. */
+@layer nothing.base {
+  :where(:root, [data-nt-theme], [data-nt-scope]) {
+    font-family: var(--nt-font-family);
+    font-size: var(--nt-text-md);
+    line-height: var(--nt-leading-normal);
+    color: var(--nt-text);
+    background-color: var(--nt-background);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  :where([class^='nt-'], [class*=' nt-']),
+  :where([class^='nt-'], [class*=' nt-'])::before,
+  :where([class^='nt-'], [class*=' nt-'])::after {
+    box-sizing: border-box;
+  }
+}

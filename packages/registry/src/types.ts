@@ -1,4 +1,4 @@
-import type { ComponentMeta } from '../../nameless-ui/src/meta/types.ts';
+import type { ComponentMeta } from '../../ui/src/meta/types.ts';
 
 export type { ComponentMeta };
 
@@ -6,7 +6,7 @@ export type RegistryFileType = 'component' | 'style' | 'primitive' | 'util';
 export type RegistryItemType = 'component' | 'primitive' | 'util';
 
 export interface RegistryFile {
-  /** Relative to `packages/nameless-ui/src`, e.g. `components/button/button.tsx`. */
+  /** Relative to `packages/ui/src`, e.g. `components/button/button.tsx`. */
   path: string;
   type: RegistryFileType;
   content: string;

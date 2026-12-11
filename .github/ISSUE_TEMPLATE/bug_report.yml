@@ -26,4 +26,4 @@ body:
     id: env
     attributes:
       label: Environment
-      placeholder: Nameless UI 0.x, React 19.x, Next 16 / Vite 8, browser + OS, assistive technology if relevant
+      placeholder: Nothing UI 0.x, React 19.x, Next 16 / Vite 8, browser + OS, assistive technology if relevant

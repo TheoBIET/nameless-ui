@@ -1,0 +1,30 @@
+@layer nothing.components {
+  /* Extends Button: only the geometry changes, colours and states come from button.css. */
+  .nt-button[data-icon-only] {
+    /* Component tokens: override on any ancestor, a class, or inline style. */
+    --nt-icon-button-size: var(--nt-control-height-md);
+    --nt-icon-button-icon-size: 1.25em;
+
+    width: var(--nt-icon-button-size);
+    height: var(--nt-icon-button-size);
+    min-width: var(--nt-icon-button-size);
+    min-height: var(--nt-icon-button-size);
+    padding: 0;
+    flex-shrink: 0;
+    text-decoration: none;
+  }
+
+  .nt-button[data-icon-only][data-size='sm'] {
+    --nt-icon-button-size: var(--nt-control-height-sm);
+  }
+
+  .nt-button[data-icon-only][data-size='lg'] {
+    --nt-icon-button-size: var(--nt-control-height-lg);
+  }
+
+  .nt-button[data-icon-only] > svg {
+    width: var(--nt-icon-button-icon-size);
+    height: var(--nt-icon-button-icon-size);
+    flex-shrink: 0;
+  }
+}

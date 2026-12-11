@@ -1,6 +1,6 @@
-# Nameless UI icons
+# Nothing UI icons
 
-A private build package for the Nameless UI runtime: **1,512 icons, each in six styles** (9,072 drawings).
+A private build package for the Nothing UI runtime: **1,512 icons, each in six styles** (9,072 drawings).
 All published artwork comes from Phosphor 2.1.1. Two incomplete supplemental candidates remain in `staging/`.
 No runtime dependency; React 19 is the only peer dependency.
 
@@ -9,7 +9,7 @@ No runtime dependency; React 19 is the only peer dependency.
 Inside the workspace:
 
 ```tsx
-import { GearIcon, CopyIcon, IconProvider } from '@nameless-ui/icons';
+import { GearIcon, CopyIcon, IconProvider } from '@getnothing/icons';
 
 export function Toolbar() {
   return (
@@ -23,11 +23,11 @@ export function Toolbar() {
 }
 ```
 
-The orchestrator publishes this package's output as `@theobiet/nameless-ui/icons`; the private package itself is
+The orchestrator publishes this package's output as `@getnothing/ui/icons`; the private package itself is
 not released to npm. Static named imports are tree-shakable. A direct module import is also available:
 
 ```tsx
-import { GearIcon } from '@nameless-ui/icons/icons/gear';
+import { GearIcon } from '@getnothing/icons/icons/gear';
 ```
 
 Every icon module contains only its own six variants. There is no global path registry in the static entry.
@@ -47,7 +47,7 @@ Every per-icon component accepts native SVG props, including `ref`, events, `sty
 | `ref`         | `Ref<SVGSVGElement>`                                  | Goes directly to the outer SVG; React 19 plain prop                                                |
 
 Explicit `width` / `height` override `size`. The fixed `viewBox`, `fill`, accessibility role and hidden state preserve
-icon invariants. The base class is `nl-icon`; custom classes are appended. `data-variant` exposes the resolved style.
+icon invariants. The base class is `nt-icon`; custom classes are appended. `data-variant` exposes the resolved style.
 A caller-supplied `id` is forwarded, but the library never creates IDs, masks, or clip paths.
 
 `IconProvider` accepts `variant`, `size`, `strokeWidth` and `children`. Nested providers inherit omitted defaults.
@@ -61,17 +61,17 @@ Duotone opacity inherits this CSS custom property (no stylesheet import is neces
 
 ```css
 .toolbar {
-  --nl-icon-duotone-opacity: 0.35;
+  --nt-icon-duotone-opacity: 0.35;
 }
 ```
 
-The secondary paths use `currentColor` with `opacity: var(--nl-icon-duotone-opacity, 0.2)`. The default is 0.2.
+The secondary paths use `currentColor` with `opacity: var(--nt-icon-duotone-opacity, 0.2)`. The default is 0.2.
 
 ## Dynamic icons
 
 ```tsx
-import { Icon } from '@nameless-ui/icons/dynamic';
-import type { IconName } from '@nameless-ui/icons/dynamic';
+import { Icon } from '@getnothing/icons/dynamic';
+import type { IconName } from '@getnothing/icons/dynamic';
 
 const name: IconName = 'gear';
 <Icon name={name} title="Settings" variant="fill" fallback={<span aria-hidden="true" />} />;
@@ -102,7 +102,7 @@ surrounding text color, including system colors in forced-colors mode.
 
 ## Metadata and naming
 
-`@nameless-ui/icons/metadata.json` exports an array with `name`, `componentName`, `category`, `tags`, `source`,
+`@getnothing/icons/metadata.json` exports an array with `name`, `componentName`, `category`, `tags`, `source`,
 `license`, and `variants`. Names are the descriptive upstream kebab-case glyph names; component names use the
 upstream PascalCase plus `Icon`. Names and component names are checked for uniqueness. Source category `brands`
 and logo glyphs normalize to `brand`; other categories normalize to kebab-case. Search tags retain upstream terms
@@ -115,9 +115,9 @@ Use the repository's Node 26 and pnpm 12 toolchain:
 
 ```sh
 pnpm install
-pnpm --filter @nameless-ui/icons build
-pnpm --filter @nameless-ui/icons test
-pnpm --filter @nameless-ui/icons check-types
+pnpm --filter @getnothing/icons build
+pnpm --filter @getnothing/icons test
+pnpm --filter @getnothing/icons check-types
 pnpm lint
 pnpm format:check
 ```

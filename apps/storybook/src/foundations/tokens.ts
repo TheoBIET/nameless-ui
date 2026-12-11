@@ -1,4 +1,4 @@
-import tokensJson from '@theobiet/nameless-ui/tokens.json';
+import tokensJson from '@getnothing/ui/tokens.json';
 
 export interface Token {
   name: string;

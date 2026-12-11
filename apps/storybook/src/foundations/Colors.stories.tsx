@@ -22,9 +22,9 @@ function Swatches({ tier }: { tier: 'foundation' | 'semantic' }) {
             style={{
               height: '3.5rem',
               background: `var(${token.cssVar})`,
-              border: '1px solid var(--nl-border)',
-              borderRadius: 'var(--nl-radius-md)',
-              marginBlockEnd: 'var(--nl-space-1-5)',
+              border: '1px solid var(--nt-border)',
+              borderRadius: 'var(--nt-radius-md)',
+              marginBlockEnd: 'var(--nt-space-1-5)',
             }}
           />
           <TokenLabel token={token} />
