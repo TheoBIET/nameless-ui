@@ -27,7 +27,7 @@ ui/
 │   ├── styles/        base styles
 │   └── styles.css     generated: layer order + every stylesheet
 ├── registry/          metadata validation, registry JSON and llms files (not published; output on Pages)
-├── scripts/           generate.ts (tokens, themes, styles.css), copy-assets.ts
+├── scripts/           generate.ts (tokens, chart colours, themes, styles.css), copy-assets.ts
 ├── docs/              architecture, decisions, roadmap, progress, known issues, design direction
 ├── skills/            installable agent skill
 └── AGENTS.md          conventions for humans and agents

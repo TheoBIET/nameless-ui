@@ -1,151 +1,75 @@
 import { describe, expect, it } from 'vitest';
 
+import {
+  CHART_MIN_CONTRAST,
+  CHART_SEQUENTIAL_STEPS,
+  CHART_SERIES,
+  CHART_SURFACES,
+  chartPaletteOf,
+  chartTokenNames,
+  themeWithChartTokens,
+  tokenValues,
+} from '../tokens/chart.ts';
+import {
+  contrast,
+  deltaE2000,
+  inSrgbGamut,
+  type Mode,
+  oklchToRgb,
+  parseColor,
+  parseOklch,
+  resolveColor,
+  type Rgb,
+  VISIONS,
+  visionLabs,
+} from '../tokens/color.ts';
 import { allTokens } from '../tokens/definitions.ts';
 import { themes } from './index.ts';
 
-/* A deliberately small CSS colour evaluator: it understands exactly what the token definitions use
- * (hex, rgb(), var(), light-dark(), color-mix() in oklab or srgb) and throws on anything else, so a new syntax
- * cannot silently skip the accessibility gate. */
+/* The evaluator in tokens/color.ts understands exactly what the tokens use (hex, rgb(), oklch(), var(), light-dark(),
+ * color-mix() in oklab or srgb) and throws on anything else, so a new syntax cannot silently skip this gate. */
 
-type Mode = 'light' | 'dark';
-type Rgb = [number, number, number]; // sRGB, 0..1, gamma-encoded
-
-const clamp = (value: number): number => Math.min(1, Math.max(0, value));
-
-function splitArguments(input: string): string[] {
-  const parts: string[] = [];
-  let depth = 0;
-  let current = '';
-  for (const char of input) {
-    if (char === '(') depth++;
-    if (char === ')') depth--;
-    if (char === ',' && depth === 0) {
-      parts.push(current.trim());
-      current = '';
-    } else current += char;
-  }
-  parts.push(current.trim());
-  return parts;
-}
-
-function functionArguments(value: string, name: string): string | undefined {
-  if (!value.startsWith(`${name}(`) || !value.endsWith(')')) return undefined;
-  return value.slice(name.length + 1, -1);
-}
-
-const toLinear = (c: number): number => (c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4);
-const fromLinear = (c: number): number => (c <= 0.0031308 ? c * 12.92 : 1.055 * c ** (1 / 2.4) - 0.055);
-
-function toOklab([r, g, b]: Rgb): Rgb {
-  const [lr, lg, lb] = [toLinear(r), toLinear(g), toLinear(b)];
-  const l = Math.cbrt(0.4122214708 * lr + 0.5363325363 * lg + 0.0514459929 * lb);
-  const m = Math.cbrt(0.2119034982 * lr + 0.6806995451 * lg + 0.1073969566 * lb);
-  const s = Math.cbrt(0.0883024619 * lr + 0.2817188376 * lg + 0.6299787005 * lb);
-  return [
-    0.2104542553 * l + 0.793617785 * m - 0.0040720468 * s,
-    1.9779984951 * l - 2.428592205 * m + 0.4505937099 * s,
-    0.0259040371 * l + 0.7827717662 * m - 0.808675766 * s,
-  ];
-}
-
-function fromOklab([L, a, b]: Rgb): Rgb {
-  const l = (L + 0.3963377774 * a + 0.2158037573 * b) ** 3;
-  const m = (L - 0.1055613458 * a - 0.0638541728 * b) ** 3;
-  const s = (L - 0.0894841775 * a - 1.291485548 * b) ** 3;
-  const linear: Rgb = [
-    4.0767416621 * l - 3.3077115913 * m + 0.2309699292 * s,
-    -1.2684380046 * l + 2.6097574011 * m - 0.3413193965 * s,
-    -0.0041960863 * l - 0.7034186147 * m + 1.707614701 * s,
-  ];
-  return linear.map((c) => clamp(fromLinear(clamp(c)))) as Rgb;
-}
-
-function parseHex(hex: string): Rgb {
-  const digits = hex.slice(1);
-  const full = digits.length === 3 ? [...digits].map((d) => d + d).join('') : digits;
-  if (full.length !== 6) throw new Error(`Unsupported hex colour: ${hex}`);
-  return [0, 2, 4].map((i) => parseInt(full.slice(i, i + 2), 16) / 255) as Rgb;
-}
-
-function mixColors(space: string, a: Rgb, weightA: number, b: Rgb): Rgb {
-  const weightB = 1 - weightA;
-  if (space === 'srgb') return a.map((c, i) => c * weightA + b[i]! * weightB) as Rgb;
-  if (space === 'oklab') {
-    const [la, lb] = [toOklab(a), toOklab(b)];
-    return fromOklab(la.map((c, i) => c * weightA + lb[i]! * weightB) as Rgb);
-  }
-  throw new Error(`Unsupported colour space: ${space}`);
-}
-
-function resolveColor(value: string, mode: Mode, tokens: Map<string, string>, trail: string[] = []): Rgb {
-  const input = value.trim();
-  if (input.startsWith('#')) return parseHex(input);
-
-  const variable = functionArguments(input, 'var');
-  if (variable !== undefined) {
-    const name = variable.trim().replace(/^--nt-/, '');
-    if (trail.includes(name)) throw new Error(`Circular token reference: ${[...trail, name].join(' -> ')}`);
-    const target = tokens.get(name);
-    if (target === undefined) throw new Error(`Unknown token reference: ${name}`);
-    return resolveColor(target, mode, tokens, [...trail, name]);
-  }
-
-  const lightDark = functionArguments(input, 'light-dark');
-  if (lightDark !== undefined) {
-    const [light, dark] = splitArguments(lightDark);
-    return resolveColor(mode === 'light' ? light! : dark!, mode, tokens, trail);
-  }
-
-  const colorMix = functionArguments(input, 'color-mix');
-  if (colorMix !== undefined) {
-    const [space, first, second] = splitArguments(colorMix);
-    const match = /^in (oklab|srgb)$/.exec(space!);
-    if (!match) throw new Error(`Unsupported color-mix: ${input}`);
-    const [firstColor, firstPercent] = splitPercent(first!);
-    const [secondColor, secondPercent] = splitPercent(second!);
-    const weight = firstPercent ?? (secondPercent === undefined ? 0.5 : 1 - secondPercent);
-    return mixColors(
-      match[1]!,
-      resolveColor(firstColor, mode, tokens, trail),
-      weight,
-      resolveColor(secondColor, mode, tokens, trail),
-    );
-  }
-
-  const rgb = functionArguments(input, 'rgb');
-  if (rgb !== undefined) {
-    const [r, g, b] = rgb.split(/[\s,/]+/).map((part) => Number(part) / 255);
-    return [r!, g!, b!];
-  }
-  throw new Error(`Unsupported colour: ${input}`);
-}
-
-/** Splits `<color> <percentage>?` (percentage may be a `calc()` of plain numbers and `var()`s). */
-function splitPercent(input: string): [string, number | undefined] {
-  const match = /^(.*?)\s+(-?[\d.]+)%$/.exec(input.trim());
-  if (match) return [match[1]!, Number(match[2]) / 100];
-  if (/\scalc\(/.test(input)) throw new Error(`Percentages with calc() are not supported on colours: ${input}`);
-  return [input.trim(), undefined];
-}
-
-const luminance = (rgb: Rgb): number => {
-  const [r, g, b] = rgb.map(toLinear) as Rgb;
-  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
-};
-
-function contrast(a: Rgb, b: Rgb): number {
-  const [hi, lo] = [luminance(a), luminance(b)].sort((x, y) => y - x) as [number, number];
-  return (hi + 0.05) / (lo + 0.05);
-}
+const MODES = ['light', 'dark'] as const;
 
 const TONES = ['primary', 'success', 'warning', 'danger', 'info'] as const;
 const TEXTS = ['text', 'text-muted', 'text-subtle'] as const;
 const SURFACES = ['background', 'surface-subtle', 'surface-raised'] as const;
 
-describe.each(themes)('contrast of the $name theme', (theme) => {
-  describe.each(['light', 'dark'] as const)('%s mode', (mode) => {
-    const tokens = new Map(allTokens.map((token) => [token.name, theme.tokens[token.name] ?? token.value]));
-    const color = (name: string): Rgb => resolveColor(`var(--nt-${name})`, mode, tokens, []);
+/** ADR-022 §3: pairs of series apart by this CIEDE2000 under every vision, adjacent ramp steps by the second. */
+const MIN_SERIES_DELTA_E = 9;
+const MIN_RAMP_DELTA_E = 8;
+
+const SERIES = chartTokenNames().slice(0, CHART_SERIES);
+const RAMP = chartTokenNames().slice(CHART_SERIES);
+
+/** Themes as shipped: with the chart tokens scripts/generate.ts writes into their CSS. */
+const shipped = themes.map((theme) => themeWithChartTokens(theme, allTokens));
+
+/** Every token's value in one theme, resolved in one mode. */
+function resolver(theme: (typeof shipped)[number], mode: Mode): (name: string) => Rgb {
+  const values = tokenValues(allTokens, theme.tokens);
+  return (name) => resolveColor(`var(--nt-${name})`, mode, values);
+}
+
+/** The literal of one mode inside a chart token's `light-dark()`. */
+function chartLiteral(value: string, mode: Mode): string {
+  const match = /^light-dark\((oklch\([^)]*\)), (oklch\([^)]*\))\)$/.exec(value);
+  if (!match) throw new Error(`A chart token must be light-dark() of two oklch() literals: ${value}`);
+  return mode === 'light' ? match[1]! : match[2]!;
+}
+
+/** Smallest CIEDE2000 over the given pairs of colours, for each vision in the order of VISIONS. */
+function smallestDeltaE(pairs: Array<[Rgb, Rgb]>): number[] {
+  return VISIONS.map((_, i) => Math.min(...pairs.map(([a, b]) => deltaE2000(visionLabs(a)[i]!, visionLabs(b)[i]!))));
+}
+
+const allPairs = <T>(items: T[]): Array<[T, T]> =>
+  items.flatMap((a, i) => items.slice(i + 1).map((b): [T, T] => [a, b]));
+const adjacent = <T>(items: T[]): Array<[T, T]> => items.slice(1).map((b, i): [T, T] => [items[i]!, b]);
+
+describe.each(shipped)('contrast of the $name theme', (theme) => {
+  describe.each(MODES)('%s mode', (mode) => {
+    const color = resolver(theme, mode);
     const ratio = (foreground: string, background: string): number => contrast(color(foreground), color(background));
 
     const pairs: Array<[string, string, number]> = [
@@ -158,10 +82,84 @@ describe.each(themes)('contrast of the $name theme', (theme) => {
       ]),
       ['border-control', 'background', 3],
       ['focus-ring-color', 'background', 3],
+      ...SERIES.flatMap((series) => SURFACES.map((surface): [string, string, number] => [series, surface, 3])),
+      ...SURFACES.map((surface): [string, string, number] => [RAMP.at(-1)!, surface, 3]),
     ];
 
     it.each(pairs)('%s on %s is at least %s:1', (foreground, background, minimum) => {
       expect(ratio(foreground, background)).toBeGreaterThanOrEqual(minimum);
     });
+
+    describe('chart colours', () => {
+      const values = tokenValues(allTokens, theme.tokens);
+      const literal = (name: string): string => chartLiteral(values.get(name) ?? '', mode);
+
+      it.each(chartTokenNames())('%s is an oklch() literal inside sRGB', (name) => {
+        const parsed = parseOklch(literal(name));
+        expect(parsed).toBeDefined();
+        expect(inSrgbGamut(parsed!)).toBe(true);
+      });
+
+      it.each(VISIONS)('keeps every pair of series %s apart by a ΔE2000 of 9', (vision) => {
+        const smallest = smallestDeltaE(allPairs(SERIES.map(color)))[VISIONS.indexOf(vision)];
+        expect(smallest).toBeGreaterThanOrEqual(MIN_SERIES_DELTA_E);
+      });
+
+      it.each(VISIONS)('keeps adjacent sequential steps %s apart by a ΔE2000 of 8', (vision) => {
+        const smallest = smallestDeltaE(adjacent(RAMP.map(color)))[VISIONS.indexOf(vision)];
+        expect(smallest).toBeGreaterThanOrEqual(MIN_RAMP_DELTA_E);
+      });
+
+      it('orders the sequential ramp from faint to strong', () => {
+        const lightness = RAMP.map((name) => parseOklch(literal(name))!.l);
+        const sorted = [...lightness].sort((a, b) => (mode === 'light' ? b - a : a - b));
+        expect(new Set(lightness).size).toBe(CHART_SEQUENTIAL_STEPS);
+        expect(lightness).toEqual(sorted);
+      });
+    });
+  });
+});
+
+/** Worst case over every hue, on the surfaces of every shipped theme (ADR-022 §3, "every hue"). */
+describe.each(MODES)('chart palette over every hue, %s mode', (mode) => {
+  const surfaces = shipped.flatMap((theme) => CHART_SURFACES.map(resolver(theme, mode)));
+  const ink = mode === 'light' ? parseColor('#18181b') : parseColor('#f4f4f5');
+  const hues = Array.from({ length: 72 }, (_, i) => i * 5);
+  const anchors: Array<[string, (hue: number) => Rgb]> = [
+    ['an accent of that hue', (h) => oklchToRgb(mode === 'light' ? { l: 0.55, c: 0.15, h } : { l: 0.78, c: 0.12, h })],
+    ['grey ink seeded with that hue', () => ink],
+  ];
+
+  it.each(anchors)('passes every rule with %s', (_, anchor) => {
+    const failures: string[] = [];
+    let worstSeries = Infinity;
+    for (const hue of hues) {
+      const palette = chartPaletteOf(anchor(hue), surfaces, hue);
+      const series = palette.categorical.map(parseColor);
+      const ramp = palette.sequential.map(parseColor);
+      const lowContrast = [...series, ramp.at(-1)!].some((rgb) =>
+        surfaces.some((surface) => contrast(rgb, surface) < CHART_MIN_CONTRAST),
+      );
+      const seriesDeltaE = Math.min(...smallestDeltaE(allPairs(series)));
+      const rampDeltaE = Math.min(...smallestDeltaE(adjacent(ramp)));
+      const lightness = palette.sequential.map((value) => parseOklch(value)!.l);
+      const monotonic = adjacent(lightness).every(([a, b]) => (mode === 'light' ? b < a : b > a));
+      const outOfGamut = [...palette.categorical, ...palette.sequential].some(
+        (value) => !inSrgbGamut(parseOklch(value)!),
+      );
+      worstSeries = Math.min(worstSeries, seriesDeltaE);
+      if (
+        lowContrast ||
+        outOfGamut ||
+        !monotonic ||
+        seriesDeltaE < MIN_SERIES_DELTA_E ||
+        rampDeltaE < MIN_RAMP_DELTA_E
+      ) {
+        failures.push(`${hue}°: series ΔE ${seriesDeltaE.toFixed(1)}, ramp ΔE ${rampDeltaE.toFixed(1)}`);
+      }
+    }
+    expect(failures).toEqual([]);
+    // The worst case of the prototype behind ADR-022 was 13.5 (light) and 13.9 (dark): a regression below it shows here.
+    expect(worstSeries).toBeGreaterThanOrEqual(mode === 'light' ? 13.5 : 13.9);
   });
 });

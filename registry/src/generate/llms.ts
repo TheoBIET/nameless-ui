@@ -182,6 +182,7 @@ export function renderLlmsFull(input: LlmsInput): string {
     ...foundationTokens.map((token) => `- \`${token.cssVar}\`: ${token.description}`),
     '',
     'Component tokens (`--nt-<component>-<property>`) are listed per component and can be set on the element or a class.',
+    'Chart colours `--nt-chart-1…5` and `--nt-chart-sequential-1…5` are generated per theme from `--nt-primary`; after changing the accent, regenerate them with `chartPalette({ anchor, surfaces })` from `@getnothing/ui/tokens`.',
     'Styling hooks are data attributes: `data-variant`, `data-size`, `data-tone`, `data-state`, `data-disabled`, `data-side`, `data-orientation`.',
     '',
     '## Components',

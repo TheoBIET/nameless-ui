@@ -51,5 +51,15 @@
     --nt-shadow-lg: 0 8px 24px -8px color-mix(in srgb, var(--nt-shadow-color) calc(var(--nt-shadow-strength) * 180%), transparent);
     --nt-shadow-xl: 0 16px 40px -12px color-mix(in srgb, var(--nt-shadow-color) calc(var(--nt-shadow-strength) * 250%), transparent);
     --nt-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+    --nt-chart-1: light-dark(oklch(0.442 0.127 26.2), oklch(0.762 0.086 46.4));
+    --nt-chart-2: light-dark(oklch(0.62 0.18 266.2), oklch(0.6 0.18 256.4));
+    --nt-chart-3: light-dark(oklch(0.32 0.18 266.2), oklch(0.95 0.024 256.4));
+    --nt-chart-4: light-dark(oklch(0.62 0.126 86.2), oklch(0.95 0.18 106.4));
+    --nt-chart-5: light-dark(oklch(0.47 0.06 206.2), oklch(0.6 0.167 46.4));
+    --nt-chart-sequential-1: light-dark(oklch(0.92 0.03 26.2), oklch(0.3 0.05 46.4));
+    --nt-chart-sequential-2: light-dark(oklch(0.79 0.06 26.2), oklch(0.43 0.075 46.4));
+    --nt-chart-sequential-3: light-dark(oklch(0.66 0.09 26.2), oklch(0.56 0.1 46.4));
+    --nt-chart-sequential-4: light-dark(oklch(0.53 0.12 26.2), oklch(0.69 0.125 46.4));
+    --nt-chart-sequential-5: light-dark(oklch(0.4 0.15 26.2), oklch(0.82 0.109 46.4));
   }
 }

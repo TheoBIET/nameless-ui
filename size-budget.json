@@ -29,15 +29,15 @@
   "entries": {
     "@getnothing/ui": 32200,
     "@getnothing/ui/primitives": 22000,
-    "@getnothing/ui/tokens": 3800
+    "@getnothing/ui/tokens": 7000
   },
   "css": {
     "@getnothing/ui/styles.css": 13500,
     "@getnothing/ui/tailwind.css": 14200,
     "@getnothing/ui/tokens.css": 2200,
     "@getnothing/ui/themes/editorial.css": 1100,
-    "@getnothing/ui/themes/neo-brutalist.css": 1000,
+    "@getnothing/ui/themes/neo-brutalist.css": 1100,
     "@getnothing/ui/themes/neutral.css": 700,
-    "@getnothing/ui/themes/site.css": 1000
+    "@getnothing/ui/themes/site.css": 1100
   }
 }

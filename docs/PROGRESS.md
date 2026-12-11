@@ -5,6 +5,13 @@ pick up the thread.
 
 ## 2026-12-11
 
+- Chart colour tokens (UIL-178, ADR-022 §3): `--nt-chart-1…5` and `--nt-chart-sequential-1…5`, `light-dark()` pairs of
+  `oklch()` literals that `scripts/generate.ts` writes for every theme with `chartPalette()` (exported from `./tokens`).
+  Series 1 is `--nt-primary`, darkened or lightened only under 3:1; series 2 to 5 are picked greedily from a hue ×
+  lightness × chroma grid for the largest colour-vision ΔE2000. `ThemeDefinition.chartHue` seeds a grey accent
+  (Neutral: 255). Colour maths moved from `contrast.test.ts` to `src/tokens/color.ts`, which now parses `oklch()`;
+  the gate adds 3:1 per series, ΔE2000 ≥ 9 per pair under Machado protan/deutan/tritan, the sequential ramp, and a
+  sweep over every 5° of hue (worst pair ΔE 13.96 light, 16.23 dark).
 - Meter (0.19.0, experimental): APG meter on a styled `div` (`role="meter"`, `aria-valuetext` from `getValueLabel`),
   `low` / `high` / `optimum` resolved like `<meter>` into `data-state` optimum, suboptimal or critical, each non-optimum
   state with its own icon shape. Optional stacked `segments` described in text by `MeterLegend`, a separate list so

@@ -77,6 +77,22 @@ The mode follows `color-scheme`: the system by default, forced with `data-nt-mod
   ))}
 </div>
 
+## Chart colours
+
+`--nt-chart-1` to `--nt-chart-5` colour chart series, and `--nt-chart-sequential-1` to `-5` form a one-hue ramp from
+faint to strong. The build generates them for every theme from `--nt-primary` (series 1) and the theme's surfaces, as
+`oklch()` literals that CI checks: 3:1 on the surfaces, and series kept apart under protanopia, deuteranopia and
+tritanopia. A theme whose accent is grey sets `chartHue` to seed the other series.
+
+Charts do not follow an accent you change in CSS. Generate the matching tokens with `chartPalette`, once per mode:
+
+```ts
+import { chartPalette } from '@getnothing/ui/tokens';
+
+const light = chartPalette({ anchor: '#5b2bd6', surfaces: ['#ffffff', '#f7f7f8'] });
+// light.categorical → --nt-chart-1…5, light.sequential → --nt-chart-sequential-1…5
+```
+
 ## Cascade layers
 
 Every rule of the library lives in a layer:

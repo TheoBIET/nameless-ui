@@ -35,6 +35,11 @@ export interface ThemeDefinition {
   label: string;
   description: string;
   tokens: Record<string, string>;
+  /**
+   * Seed hue of the chart palette, in degrees, used when the accent is achromatic (ADR-022 §3). A theme with a grey
+   * accent must set it; the build generates its `--nt-chart-*` tokens from the accent and its surfaces.
+   */
+  chartHue?: number;
   /** Extra CSS appended inside the theme scope (e.g. font imports are not allowed; component token overrides are). */
   css?: string;
 }

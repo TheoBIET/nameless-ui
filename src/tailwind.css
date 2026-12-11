@@ -70,6 +70,16 @@
   --color-nt-info-soft-hover: var(--nt-info-soft-hover);
   --color-nt-info-text: var(--nt-info-text);
   --color-nt-info-border: var(--nt-info-border);
+  --color-nt-chart-1: var(--nt-chart-1);
+  --color-nt-chart-2: var(--nt-chart-2);
+  --color-nt-chart-3: var(--nt-chart-3);
+  --color-nt-chart-4: var(--nt-chart-4);
+  --color-nt-chart-5: var(--nt-chart-5);
+  --color-nt-chart-sequential-1: var(--nt-chart-sequential-1);
+  --color-nt-chart-sequential-2: var(--nt-chart-sequential-2);
+  --color-nt-chart-sequential-3: var(--nt-chart-sequential-3);
+  --color-nt-chart-sequential-4: var(--nt-chart-sequential-4);
+  --color-nt-chart-sequential-5: var(--nt-chart-sequential-5);
   --text-nt-xs: var(--nt-text-xs);
   --text-nt-sm: var(--nt-text-sm);
   --text-nt-md: var(--nt-text-md);
