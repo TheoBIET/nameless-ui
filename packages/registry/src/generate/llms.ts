@@ -3,8 +3,8 @@ import type { ComponentMeta, RegistryIndex } from '../types.ts';
 
 type PartMeta = ComponentMeta['parts'][number];
 
-/** llms-full.txt budget: ~40 KB per 12 components, i.e. this many bytes per component... */
-export const LLMS_FULL_BYTES_PER_COMPONENT = Math.round((40 * 1024) / 12);
+/** llms-full.txt budget: ~48 KB per 12 components (overlays carry many parts), i.e. this many bytes per component... */
+export const LLMS_FULL_BYTES_PER_COMPONENT = Math.round((48 * 1024) / 12);
 /** ...plus a fixed allowance for the shared sections (install, theming, themes). */
 export const LLMS_FULL_FIXED_BYTES = 8 * 1024;
 
