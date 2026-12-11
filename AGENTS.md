@@ -78,7 +78,9 @@ A component is done only when all of this is true — working visually is not en
 5. Stories and `*.meta.ts` metadata complete; registry and docs regenerate without errors.
 6. Renders on the server without errors (SSR test) and carries `'use client'` only where needed.
 7. Exported from the package entry; bundle size recorded in the PR.
-8. A changeset (`minor` for a new public component), a reviewed PR with green CI, no known regression.
+8. Its stories pass the Storybook reflow checks at 200 % and 400 % zoom (`pnpm test:stories`, 320 px wide): grids use
+   `minmax(min(Npx, 100%), 1fr)`, fixed widths `min(Npx, 100%)`, wide demos `layout: 'fullscreen'`.
+9. A changeset (`minor` for a new public component), a reviewed PR with green CI, no known regression.
 
 ## Workflow
 

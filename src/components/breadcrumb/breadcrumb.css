@@ -12,6 +12,8 @@
     --nt-breadcrumb-item-max-width: 100%;
     --nt-breadcrumb-radius: var(--nt-radius-sm);
 
+    /* In a grid or flex layout, shrink to the space given instead of the longest label: items truncate or wrap. */
+    min-width: 0;
     font-size: var(--nt-breadcrumb-font-size);
     line-height: var(--nt-leading-snug);
   }
