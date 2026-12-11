@@ -30,11 +30,19 @@
       "kind": "component",
       "status": "stable"
     },
+    "component heading": {
+      "kind": "component",
+      "status": "stable"
+    },
     "component icon-button": {
       "kind": "component",
       "status": "stable"
     },
     "component input": {
+      "kind": "component",
+      "status": "stable"
+    },
+    "component link": {
       "kind": "component",
       "status": "stable"
     },
@@ -55,6 +63,10 @@
       "status": "stable"
     },
     "component tabs": {
+      "kind": "component",
+      "status": "stable"
+    },
+    "component text": {
       "kind": "component",
       "status": "stable"
     },
@@ -497,6 +509,36 @@
       "status": "stable",
       "parent": "component field"
     },
+    "component-token heading --nt-heading-color": {
+      "kind": "component-token",
+      "status": "stable",
+      "parent": "component heading"
+    },
+    "component-token heading --nt-heading-font-family": {
+      "kind": "component-token",
+      "status": "stable",
+      "parent": "component heading"
+    },
+    "component-token heading --nt-heading-font-size": {
+      "kind": "component-token",
+      "status": "stable",
+      "parent": "component heading"
+    },
+    "component-token heading --nt-heading-font-weight": {
+      "kind": "component-token",
+      "status": "stable",
+      "parent": "component heading"
+    },
+    "component-token heading --nt-heading-line-clamp": {
+      "kind": "component-token",
+      "status": "stable",
+      "parent": "component heading"
+    },
+    "component-token heading --nt-heading-line-height": {
+      "kind": "component-token",
+      "status": "stable",
+      "parent": "component heading"
+    },
     "component-token icon-button --nt-icon-button-icon-size": {
       "kind": "component-token",
       "status": "stable",
@@ -576,6 +618,51 @@
       "kind": "component-token",
       "status": "stable",
       "parent": "component input"
+    },
+    "component-token link --nt-link-color": {
+      "kind": "component-token",
+      "status": "stable",
+      "parent": "component link"
+    },
+    "component-token link --nt-link-color-hover": {
+      "kind": "component-token",
+      "status": "stable",
+      "parent": "component link"
+    },
+    "component-token link --nt-link-icon-gap": {
+      "kind": "component-token",
+      "status": "stable",
+      "parent": "component link"
+    },
+    "component-token link --nt-link-icon-size": {
+      "kind": "component-token",
+      "status": "stable",
+      "parent": "component link"
+    },
+    "component-token link --nt-link-radius": {
+      "kind": "component-token",
+      "status": "stable",
+      "parent": "component link"
+    },
+    "component-token link --nt-link-underline-color": {
+      "kind": "component-token",
+      "status": "stable",
+      "parent": "component link"
+    },
+    "component-token link --nt-link-underline-color-hover": {
+      "kind": "component-token",
+      "status": "stable",
+      "parent": "component link"
+    },
+    "component-token link --nt-link-underline-offset": {
+      "kind": "component-token",
+      "status": "stable",
+      "parent": "component link"
+    },
+    "component-token link --nt-link-underline-thickness": {
+      "kind": "component-token",
+      "status": "stable",
+      "parent": "component link"
     },
     "component-token pagination --nt-pagination-bg-hover": {
       "kind": "component-token",
@@ -907,6 +994,31 @@
       "status": "stable",
       "parent": "component tabs"
     },
+    "component-token text --nt-typography-color": {
+      "kind": "component-token",
+      "status": "stable",
+      "parent": "component text"
+    },
+    "component-token text --nt-typography-font-size": {
+      "kind": "component-token",
+      "status": "stable",
+      "parent": "component text"
+    },
+    "component-token text --nt-typography-font-weight": {
+      "kind": "component-token",
+      "status": "stable",
+      "parent": "component text"
+    },
+    "component-token text --nt-typography-line-clamp": {
+      "kind": "component-token",
+      "status": "stable",
+      "parent": "component text"
+    },
+    "component-token text --nt-typography-line-height": {
+      "kind": "component-token",
+      "status": "stable",
+      "parent": "component text"
+    },
     "component-token tooltip --nt-tooltip-bg": {
       "kind": "component-token",
       "status": "stable",
@@ -1092,6 +1204,36 @@
       "status": "stable",
       "parent": "part field/Label"
     },
+    "data heading/Heading[data-level]": {
+      "kind": "data",
+      "status": "stable",
+      "parent": "part heading/Heading"
+    },
+    "data heading/Heading[data-line-clamp]": {
+      "kind": "data",
+      "status": "stable",
+      "parent": "part heading/Heading"
+    },
+    "data heading/Heading[data-size]": {
+      "kind": "data",
+      "status": "stable",
+      "parent": "part heading/Heading"
+    },
+    "data heading/Heading[data-tone]": {
+      "kind": "data",
+      "status": "stable",
+      "parent": "part heading/Heading"
+    },
+    "data heading/Heading[data-truncate]": {
+      "kind": "data",
+      "status": "stable",
+      "parent": "part heading/Heading"
+    },
+    "data heading/Heading[data-weight]": {
+      "kind": "data",
+      "status": "stable",
+      "parent": "part heading/Heading"
+    },
     "data icon-button/IconButton[data-disabled]": {
       "kind": "data",
       "status": "stable",
@@ -1141,6 +1283,21 @@
       "kind": "data",
       "status": "stable",
       "parent": "part input/Input"
+    },
+    "data link/Link[data-external]": {
+      "kind": "data",
+      "status": "stable",
+      "parent": "part link/Link"
+    },
+    "data link/Link[data-tone]": {
+      "kind": "data",
+      "status": "stable",
+      "parent": "part link/Link"
+    },
+    "data link/Link[data-underline]": {
+      "kind": "data",
+      "status": "stable",
+      "parent": "part link/Link"
     },
     "data pagination/PaginationLink[data-current]": {
       "kind": "data",
@@ -1256,6 +1413,31 @@
       "kind": "data",
       "status": "stable",
       "parent": "part tabs/Tabs"
+    },
+    "data text/Text[data-line-clamp]": {
+      "kind": "data",
+      "status": "stable",
+      "parent": "part text/Text"
+    },
+    "data text/Text[data-size]": {
+      "kind": "data",
+      "status": "stable",
+      "parent": "part text/Text"
+    },
+    "data text/Text[data-tone]": {
+      "kind": "data",
+      "status": "stable",
+      "parent": "part text/Text"
+    },
+    "data text/Text[data-truncate]": {
+      "kind": "data",
+      "status": "stable",
+      "parent": "part text/Text"
+    },
+    "data text/Text[data-weight]": {
+      "kind": "data",
+      "status": "stable",
+      "parent": "part text/Text"
     },
     "data tooltip/TooltipContent[data-align]": {
       "kind": "data",
@@ -1487,6 +1669,141 @@
       "status": "stable",
       "parent": "data dialog/DialogTrigger[data-state]"
     },
+    "data-value heading/Heading[data-level=1]": {
+      "kind": "data-value",
+      "status": "stable",
+      "parent": "data heading/Heading[data-level]"
+    },
+    "data-value heading/Heading[data-level=2]": {
+      "kind": "data-value",
+      "status": "stable",
+      "parent": "data heading/Heading[data-level]"
+    },
+    "data-value heading/Heading[data-level=3]": {
+      "kind": "data-value",
+      "status": "stable",
+      "parent": "data heading/Heading[data-level]"
+    },
+    "data-value heading/Heading[data-level=4]": {
+      "kind": "data-value",
+      "status": "stable",
+      "parent": "data heading/Heading[data-level]"
+    },
+    "data-value heading/Heading[data-level=5]": {
+      "kind": "data-value",
+      "status": "stable",
+      "parent": "data heading/Heading[data-level]"
+    },
+    "data-value heading/Heading[data-level=6]": {
+      "kind": "data-value",
+      "status": "stable",
+      "parent": "data heading/Heading[data-level]"
+    },
+    "data-value heading/Heading[data-size=2xl]": {
+      "kind": "data-value",
+      "status": "stable",
+      "parent": "data heading/Heading[data-size]"
+    },
+    "data-value heading/Heading[data-size=3xl]": {
+      "kind": "data-value",
+      "status": "stable",
+      "parent": "data heading/Heading[data-size]"
+    },
+    "data-value heading/Heading[data-size=4xl]": {
+      "kind": "data-value",
+      "status": "stable",
+      "parent": "data heading/Heading[data-size]"
+    },
+    "data-value heading/Heading[data-size=5xl]": {
+      "kind": "data-value",
+      "status": "stable",
+      "parent": "data heading/Heading[data-size]"
+    },
+    "data-value heading/Heading[data-size=lg]": {
+      "kind": "data-value",
+      "status": "stable",
+      "parent": "data heading/Heading[data-size]"
+    },
+    "data-value heading/Heading[data-size=md]": {
+      "kind": "data-value",
+      "status": "stable",
+      "parent": "data heading/Heading[data-size]"
+    },
+    "data-value heading/Heading[data-size=sm]": {
+      "kind": "data-value",
+      "status": "stable",
+      "parent": "data heading/Heading[data-size]"
+    },
+    "data-value heading/Heading[data-size=xl]": {
+      "kind": "data-value",
+      "status": "stable",
+      "parent": "data heading/Heading[data-size]"
+    },
+    "data-value heading/Heading[data-size=xs]": {
+      "kind": "data-value",
+      "status": "stable",
+      "parent": "data heading/Heading[data-size]"
+    },
+    "data-value heading/Heading[data-tone=danger]": {
+      "kind": "data-value",
+      "status": "stable",
+      "parent": "data heading/Heading[data-tone]"
+    },
+    "data-value heading/Heading[data-tone=info]": {
+      "kind": "data-value",
+      "status": "stable",
+      "parent": "data heading/Heading[data-tone]"
+    },
+    "data-value heading/Heading[data-tone=muted]": {
+      "kind": "data-value",
+      "status": "stable",
+      "parent": "data heading/Heading[data-tone]"
+    },
+    "data-value heading/Heading[data-tone=neutral]": {
+      "kind": "data-value",
+      "status": "stable",
+      "parent": "data heading/Heading[data-tone]"
+    },
+    "data-value heading/Heading[data-tone=primary]": {
+      "kind": "data-value",
+      "status": "stable",
+      "parent": "data heading/Heading[data-tone]"
+    },
+    "data-value heading/Heading[data-tone=subtle]": {
+      "kind": "data-value",
+      "status": "stable",
+      "parent": "data heading/Heading[data-tone]"
+    },
+    "data-value heading/Heading[data-tone=success]": {
+      "kind": "data-value",
+      "status": "stable",
+      "parent": "data heading/Heading[data-tone]"
+    },
+    "data-value heading/Heading[data-tone=warning]": {
+      "kind": "data-value",
+      "status": "stable",
+      "parent": "data heading/Heading[data-tone]"
+    },
+    "data-value heading/Heading[data-weight=bold]": {
+      "kind": "data-value",
+      "status": "stable",
+      "parent": "data heading/Heading[data-weight]"
+    },
+    "data-value heading/Heading[data-weight=medium]": {
+      "kind": "data-value",
+      "status": "stable",
+      "parent": "data heading/Heading[data-weight]"
+    },
+    "data-value heading/Heading[data-weight=regular]": {
+      "kind": "data-value",
+      "status": "stable",
+      "parent": "data heading/Heading[data-weight]"
+    },
+    "data-value heading/Heading[data-weight=semibold]": {
+      "kind": "data-value",
+      "status": "stable",
+      "parent": "data heading/Heading[data-weight]"
+    },
     "data-value icon-button/IconButton[data-size=lg]": {
       "kind": "data-value",
       "status": "stable",
@@ -1556,6 +1873,31 @@
       "kind": "data-value",
       "status": "stable",
       "parent": "data input/Input[data-size]"
+    },
+    "data-value link/Link[data-tone=inherit]": {
+      "kind": "data-value",
+      "status": "stable",
+      "parent": "data link/Link[data-tone]"
+    },
+    "data-value link/Link[data-tone=neutral]": {
+      "kind": "data-value",
+      "status": "stable",
+      "parent": "data link/Link[data-tone]"
+    },
+    "data-value link/Link[data-tone=primary]": {
+      "kind": "data-value",
+      "status": "stable",
+      "parent": "data link/Link[data-tone]"
+    },
+    "data-value link/Link[data-underline=always]": {
+      "kind": "data-value",
+      "status": "stable",
+      "parent": "data link/Link[data-underline]"
+    },
+    "data-value link/Link[data-underline=hover]": {
+      "kind": "data-value",
+      "status": "stable",
+      "parent": "data link/Link[data-underline]"
     },
     "data-value pagination/PaginationLink[data-current=present]": {
       "kind": "data-value",
@@ -1751,6 +2093,111 @@
       "kind": "data-value",
       "status": "stable",
       "parent": "data tabs/Tabs[data-variant]"
+    },
+    "data-value text/Text[data-size=2xl]": {
+      "kind": "data-value",
+      "status": "stable",
+      "parent": "data text/Text[data-size]"
+    },
+    "data-value text/Text[data-size=3xl]": {
+      "kind": "data-value",
+      "status": "stable",
+      "parent": "data text/Text[data-size]"
+    },
+    "data-value text/Text[data-size=4xl]": {
+      "kind": "data-value",
+      "status": "stable",
+      "parent": "data text/Text[data-size]"
+    },
+    "data-value text/Text[data-size=5xl]": {
+      "kind": "data-value",
+      "status": "stable",
+      "parent": "data text/Text[data-size]"
+    },
+    "data-value text/Text[data-size=lg]": {
+      "kind": "data-value",
+      "status": "stable",
+      "parent": "data text/Text[data-size]"
+    },
+    "data-value text/Text[data-size=md]": {
+      "kind": "data-value",
+      "status": "stable",
+      "parent": "data text/Text[data-size]"
+    },
+    "data-value text/Text[data-size=sm]": {
+      "kind": "data-value",
+      "status": "stable",
+      "parent": "data text/Text[data-size]"
+    },
+    "data-value text/Text[data-size=xl]": {
+      "kind": "data-value",
+      "status": "stable",
+      "parent": "data text/Text[data-size]"
+    },
+    "data-value text/Text[data-size=xs]": {
+      "kind": "data-value",
+      "status": "stable",
+      "parent": "data text/Text[data-size]"
+    },
+    "data-value text/Text[data-tone=danger]": {
+      "kind": "data-value",
+      "status": "stable",
+      "parent": "data text/Text[data-tone]"
+    },
+    "data-value text/Text[data-tone=info]": {
+      "kind": "data-value",
+      "status": "stable",
+      "parent": "data text/Text[data-tone]"
+    },
+    "data-value text/Text[data-tone=muted]": {
+      "kind": "data-value",
+      "status": "stable",
+      "parent": "data text/Text[data-tone]"
+    },
+    "data-value text/Text[data-tone=neutral]": {
+      "kind": "data-value",
+      "status": "stable",
+      "parent": "data text/Text[data-tone]"
+    },
+    "data-value text/Text[data-tone=primary]": {
+      "kind": "data-value",
+      "status": "stable",
+      "parent": "data text/Text[data-tone]"
+    },
+    "data-value text/Text[data-tone=subtle]": {
+      "kind": "data-value",
+      "status": "stable",
+      "parent": "data text/Text[data-tone]"
+    },
+    "data-value text/Text[data-tone=success]": {
+      "kind": "data-value",
+      "status": "stable",
+      "parent": "data text/Text[data-tone]"
+    },
+    "data-value text/Text[data-tone=warning]": {
+      "kind": "data-value",
+      "status": "stable",
+      "parent": "data text/Text[data-tone]"
+    },
+    "data-value text/Text[data-weight=bold]": {
+      "kind": "data-value",
+      "status": "stable",
+      "parent": "data text/Text[data-weight]"
+    },
+    "data-value text/Text[data-weight=medium]": {
+      "kind": "data-value",
+      "status": "stable",
+      "parent": "data text/Text[data-weight]"
+    },
+    "data-value text/Text[data-weight=regular]": {
+      "kind": "data-value",
+      "status": "stable",
+      "parent": "data text/Text[data-weight]"
+    },
+    "data-value text/Text[data-weight=semibold]": {
+      "kind": "data-value",
+      "status": "stable",
+      "parent": "data text/Text[data-weight]"
     },
     "data-value tooltip/TooltipContent[data-align=center]": {
       "kind": "data-value",
@@ -2171,6 +2618,36 @@
       "status": "stable",
       "parent": "component field"
     },
+    "export @getnothing/ui#Heading": {
+      "kind": "export",
+      "status": "stable",
+      "parent": "part heading/Heading"
+    },
+    "export @getnothing/ui#HeadingLevel": {
+      "kind": "export",
+      "status": "stable",
+      "parent": "component heading"
+    },
+    "export @getnothing/ui#HeadingProps": {
+      "kind": "export",
+      "status": "stable",
+      "parent": "component heading"
+    },
+    "export @getnothing/ui#HeadingSize": {
+      "kind": "export",
+      "status": "stable",
+      "parent": "component heading"
+    },
+    "export @getnothing/ui#HeadingTone": {
+      "kind": "export",
+      "status": "stable",
+      "parent": "component heading"
+    },
+    "export @getnothing/ui#HeadingWeight": {
+      "kind": "export",
+      "status": "stable",
+      "parent": "component heading"
+    },
     "export @getnothing/ui#IconButton": {
       "kind": "export",
       "status": "stable",
@@ -2205,6 +2682,26 @@
       "kind": "export",
       "status": "stable",
       "parent": "component field"
+    },
+    "export @getnothing/ui#Link": {
+      "kind": "export",
+      "status": "stable",
+      "parent": "part link/Link"
+    },
+    "export @getnothing/ui#LinkProps": {
+      "kind": "export",
+      "status": "stable",
+      "parent": "component link"
+    },
+    "export @getnothing/ui#LinkTone": {
+      "kind": "export",
+      "status": "stable",
+      "parent": "component link"
+    },
+    "export @getnothing/ui#LinkUnderline": {
+      "kind": "export",
+      "status": "stable",
+      "parent": "component link"
     },
     "export @getnothing/ui#Pagination": {
       "kind": "export",
@@ -2430,6 +2927,36 @@
       "kind": "export",
       "status": "stable",
       "parent": "component tabs"
+    },
+    "export @getnothing/ui#Text": {
+      "kind": "export",
+      "status": "stable",
+      "parent": "part text/Text"
+    },
+    "export @getnothing/ui#TextElement": {
+      "kind": "export",
+      "status": "stable",
+      "parent": "component text"
+    },
+    "export @getnothing/ui#TextProps": {
+      "kind": "export",
+      "status": "stable",
+      "parent": "component text"
+    },
+    "export @getnothing/ui#TextSize": {
+      "kind": "export",
+      "status": "stable",
+      "parent": "component text"
+    },
+    "export @getnothing/ui#TextTone": {
+      "kind": "export",
+      "status": "stable",
+      "parent": "component text"
+    },
+    "export @getnothing/ui#TextWeight": {
+      "kind": "export",
+      "status": "stable",
+      "parent": "component text"
     },
     "export @getnothing/ui#Tooltip": {
       "kind": "export",
@@ -2975,6 +3502,11 @@
       "status": "stable",
       "parent": "component field"
     },
+    "part heading/Heading": {
+      "kind": "part",
+      "status": "stable",
+      "parent": "component heading"
+    },
     "part icon-button/IconButton": {
       "kind": "part",
       "status": "stable",
@@ -2984,6 +3516,11 @@
       "kind": "part",
       "status": "stable",
       "parent": "component input"
+    },
+    "part link/Link": {
+      "kind": "part",
+      "status": "stable",
+      "parent": "component link"
     },
     "part pagination/Pagination": {
       "kind": "part",
@@ -3079,6 +3616,11 @@
       "kind": "part",
       "status": "stable",
       "parent": "component tabs"
+    },
+    "part text/Text": {
+      "kind": "part",
+      "status": "stable",
+      "parent": "component text"
     },
     "part tooltip/Tooltip": {
       "kind": "part",
@@ -3702,6 +4244,72 @@
         "required": false
       }
     },
+    "prop heading/Heading.asChild": {
+      "kind": "prop",
+      "status": "stable",
+      "parent": "part heading/Heading",
+      "detail": {
+        "type": "boolean",
+        "default": "false",
+        "required": false
+      }
+    },
+    "prop heading/Heading.level": {
+      "kind": "prop",
+      "status": "stable",
+      "parent": "part heading/Heading",
+      "detail": {
+        "type": "1 | 2 | 3 | 4 | 5 | 6",
+        "default": "2",
+        "required": false
+      }
+    },
+    "prop heading/Heading.lineClamp": {
+      "kind": "prop",
+      "status": "stable",
+      "parent": "part heading/Heading",
+      "detail": {
+        "type": "number",
+        "required": false
+      }
+    },
+    "prop heading/Heading.size": {
+      "kind": "prop",
+      "status": "stable",
+      "parent": "part heading/Heading",
+      "detail": {
+        "type": "'xs' | 'sm' | 'md' | 'lg' | 'xl' | '2xl' | '3xl' | '4xl' | '5xl'",
+        "required": false
+      }
+    },
+    "prop heading/Heading.tone": {
+      "kind": "prop",
+      "status": "stable",
+      "parent": "part heading/Heading",
+      "detail": {
+        "type": "'neutral' | 'muted' | 'subtle' | 'primary' | 'success' | 'warning' | 'danger' | 'info'",
+        "required": false
+      }
+    },
+    "prop heading/Heading.truncate": {
+      "kind": "prop",
+      "status": "stable",
+      "parent": "part heading/Heading",
+      "detail": {
+        "type": "boolean",
+        "default": "false",
+        "required": false
+      }
+    },
+    "prop heading/Heading.weight": {
+      "kind": "prop",
+      "status": "stable",
+      "parent": "part heading/Heading",
+      "detail": {
+        "type": "'regular' | 'medium' | 'semibold' | 'bold'",
+        "required": false
+      }
+    },
     "prop icon-button/IconButton.aria-label": {
       "kind": "prop",
       "status": "stable",
@@ -3842,6 +4450,56 @@
       "parent": "part input/Input",
       "detail": {
         "type": "CSSProperties",
+        "required": false
+      }
+    },
+    "prop link/Link.asChild": {
+      "kind": "prop",
+      "status": "stable",
+      "parent": "part link/Link",
+      "detail": {
+        "type": "boolean",
+        "default": "false",
+        "required": false
+      }
+    },
+    "prop link/Link.external": {
+      "kind": "prop",
+      "status": "stable",
+      "parent": "part link/Link",
+      "detail": {
+        "type": "boolean",
+        "default": "false",
+        "required": false
+      }
+    },
+    "prop link/Link.externalLabel": {
+      "kind": "prop",
+      "status": "stable",
+      "parent": "part link/Link",
+      "detail": {
+        "type": "ReactNode",
+        "default": "'(opens in a new tab)'",
+        "required": false
+      }
+    },
+    "prop link/Link.tone": {
+      "kind": "prop",
+      "status": "stable",
+      "parent": "part link/Link",
+      "detail": {
+        "type": "'primary' | 'neutral' | 'inherit'",
+        "default": "'primary'",
+        "required": false
+      }
+    },
+    "prop link/Link.underline": {
+      "kind": "prop",
+      "status": "stable",
+      "parent": "part link/Link",
+      "detail": {
+        "type": "'always' | 'hover'",
+        "default": "'always'",
         "required": false
       }
     },
@@ -4482,6 +5140,72 @@
         "required": true
       }
     },
+    "prop text/Text.as": {
+      "kind": "prop",
+      "status": "stable",
+      "parent": "part text/Text",
+      "detail": {
+        "type": "'span' | 'p' | 'div'",
+        "default": "'span'",
+        "required": false
+      }
+    },
+    "prop text/Text.asChild": {
+      "kind": "prop",
+      "status": "stable",
+      "parent": "part text/Text",
+      "detail": {
+        "type": "boolean",
+        "default": "false",
+        "required": false
+      }
+    },
+    "prop text/Text.lineClamp": {
+      "kind": "prop",
+      "status": "stable",
+      "parent": "part text/Text",
+      "detail": {
+        "type": "number",
+        "required": false
+      }
+    },
+    "prop text/Text.size": {
+      "kind": "prop",
+      "status": "stable",
+      "parent": "part text/Text",
+      "detail": {
+        "type": "'xs' | 'sm' | 'md' | 'lg' | 'xl' | '2xl' | '3xl' | '4xl' | '5xl'",
+        "required": false
+      }
+    },
+    "prop text/Text.tone": {
+      "kind": "prop",
+      "status": "stable",
+      "parent": "part text/Text",
+      "detail": {
+        "type": "'neutral' | 'muted' | 'subtle' | 'primary' | 'success' | 'warning' | 'danger' | 'info'",
+        "required": false
+      }
+    },
+    "prop text/Text.truncate": {
+      "kind": "prop",
+      "status": "stable",
+      "parent": "part text/Text",
+      "detail": {
+        "type": "boolean",
+        "default": "false",
+        "required": false
+      }
+    },
+    "prop text/Text.weight": {
+      "kind": "prop",
+      "status": "stable",
+      "parent": "part text/Text",
+      "detail": {
+        "type": "'regular' | 'medium' | 'semibold' | 'bold'",
+        "required": false
+      }
+    },
     "prop tooltip/Tooltip.align": {
       "kind": "prop",
       "status": "stable",
@@ -4898,6 +5622,11 @@
       "status": "stable",
       "parent": "component field"
     },
+    "registry heading": {
+      "kind": "registry",
+      "status": "stable",
+      "parent": "component heading"
+    },
     "registry icon-button": {
       "kind": "registry",
       "status": "stable",
@@ -4907,6 +5636,11 @@
       "kind": "registry",
       "status": "stable",
       "parent": "component input"
+    },
+    "registry link": {
+      "kind": "registry",
+      "status": "stable",
+      "parent": "component link"
     },
     "registry pagination": {
       "kind": "registry",
@@ -4997,6 +5731,11 @@
       "status": "stable",
       "parent": "component tabs"
     },
+    "registry text": {
+      "kind": "registry",
+      "status": "stable",
+      "parent": "component text"
+    },
     "registry tooltip": {
       "kind": "registry",
       "status": "stable",
@@ -5035,6 +5774,10 @@
       "status": "stable"
     },
     "registry util:hide-others": {
+      "kind": "registry",
+      "status": "stable"
+    },
+    "registry util:line-clamp": {
       "kind": "registry",
       "status": "stable"
     },

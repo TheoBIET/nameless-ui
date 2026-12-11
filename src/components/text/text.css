@@ -1,0 +1,135 @@
+@layer nothing.components {
+  .nt-text {
+    /*
+     * Component tokens: override with a class or inline style. The defaults inherit (1em, currentColor), so a Text
+     * without props looks like the text around it.
+     */
+    --nt-typography-font-size: 1em;
+    --nt-typography-color: currentColor;
+    --nt-typography-line-clamp: none;
+
+    margin: 0;
+    font-size: var(--nt-typography-font-size);
+    color: var(--nt-typography-color);
+  }
+
+  /* Size: a step of the type scale, with a line height that tightens as the text grows. */
+  .nt-text[data-size] {
+    --nt-typography-line-height: var(--nt-leading-normal);
+
+    line-height: var(--nt-typography-line-height);
+  }
+
+  .nt-text[data-size='xs'] {
+    --nt-typography-font-size: var(--nt-text-xs);
+  }
+
+  .nt-text[data-size='sm'] {
+    --nt-typography-font-size: var(--nt-text-sm);
+  }
+
+  .nt-text[data-size='md'] {
+    --nt-typography-font-size: var(--nt-text-md);
+  }
+
+  .nt-text[data-size='lg'] {
+    --nt-typography-font-size: var(--nt-text-lg);
+    --nt-typography-line-height: var(--nt-leading-snug);
+  }
+
+  .nt-text[data-size='xl'] {
+    --nt-typography-font-size: var(--nt-text-xl);
+    --nt-typography-line-height: var(--nt-leading-snug);
+  }
+
+  .nt-text[data-size='2xl'] {
+    --nt-typography-font-size: var(--nt-text-2xl);
+    --nt-typography-line-height: var(--nt-leading-tight);
+  }
+
+  .nt-text[data-size='3xl'] {
+    --nt-typography-font-size: var(--nt-text-3xl);
+    --nt-typography-line-height: var(--nt-leading-tight);
+  }
+
+  .nt-text[data-size='4xl'] {
+    --nt-typography-font-size: var(--nt-text-4xl);
+    --nt-typography-line-height: var(--nt-leading-tight);
+  }
+
+  .nt-text[data-size='5xl'] {
+    --nt-typography-font-size: var(--nt-text-5xl);
+    --nt-typography-line-height: var(--nt-leading-tight);
+  }
+
+  /* Weight. */
+  .nt-text[data-weight] {
+    font-weight: var(--nt-typography-font-weight);
+  }
+
+  .nt-text[data-weight='regular'] {
+    --nt-typography-font-weight: var(--nt-weight-regular);
+  }
+
+  .nt-text[data-weight='medium'] {
+    --nt-typography-font-weight: var(--nt-weight-medium);
+  }
+
+  .nt-text[data-weight='semibold'] {
+    --nt-typography-font-weight: var(--nt-weight-semibold);
+  }
+
+  .nt-text[data-weight='bold'] {
+    --nt-typography-font-weight: var(--nt-weight-bold);
+  }
+
+  /* Tone: only the semantic text tokens, each checked for contrast on the page surfaces in every theme. */
+  .nt-text[data-tone='neutral'] {
+    --nt-typography-color: var(--nt-text);
+  }
+
+  .nt-text[data-tone='muted'] {
+    --nt-typography-color: var(--nt-text-muted);
+  }
+
+  .nt-text[data-tone='subtle'] {
+    --nt-typography-color: var(--nt-text-subtle);
+  }
+
+  .nt-text[data-tone='primary'] {
+    --nt-typography-color: var(--nt-primary-text);
+  }
+
+  .nt-text[data-tone='success'] {
+    --nt-typography-color: var(--nt-success-text);
+  }
+
+  .nt-text[data-tone='warning'] {
+    --nt-typography-color: var(--nt-warning-text);
+  }
+
+  .nt-text[data-tone='danger'] {
+    --nt-typography-color: var(--nt-danger-text);
+  }
+
+  .nt-text[data-tone='info'] {
+    --nt-typography-color: var(--nt-info-text);
+  }
+
+  /* Truncation is a block-level effect: an inline span becomes a block (a flex item already is one). */
+  .nt-text[data-truncate] {
+    display: block;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .nt-text[data-line-clamp] {
+    display: -webkit-box;
+    min-width: 0;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: var(--nt-typography-line-clamp);
+  }
+}

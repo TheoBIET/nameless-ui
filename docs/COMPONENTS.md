@@ -7,20 +7,20 @@ Status: `planned` · `in progress` · `released (version)`.
 
 ## Foundations
 
-| Component      | Primitives                 | Phase | Status           |
-| -------------- | -------------------------- | ----- | ---------------- |
-| Button         | Slot                       | 1     | released (0.1.0) |
-| IconButton     | Button                     | 1     | released (0.2.0) |
-| Badge          | Slot                       | 1     | released (0.3.0) |
-| Separator      | Primitive                  | 1     | released (0.4.0) |
-| Text           | Slot                       | 5     | planned          |
-| Heading        | Slot                       | 5     | planned          |
-| Link           | Slot                       | 5     | planned          |
-| Avatar         | Primitive                  | 5     | planned          |
-| Spinner        | —                          | 5     | planned          |
-| Skeleton       | —                          | 5     | planned          |
-| Kbd            | —                          | 5     | planned          |
-| VisuallyHidden | VisuallyHidden (re-export) | 1     | planned          |
+| Component      | Primitives                 | Phase | Status            |
+| -------------- | -------------------------- | ----- | ----------------- |
+| Button         | Slot                       | 1     | released (0.1.0)  |
+| IconButton     | Button                     | 1     | released (0.2.0)  |
+| Badge          | Slot                       | 1     | released (0.3.0)  |
+| Separator      | Primitive                  | 1     | released (0.4.0)  |
+| Text           | Slot                       | 5     | released (0.14.0) |
+| Heading        | Slot                       | 5     | released (0.14.0) |
+| Link           | Slot, VisuallyHidden       | 5     | released (0.14.0) |
+| Avatar         | Primitive                  | 5     | planned           |
+| Spinner        | —                          | 5     | planned           |
+| Skeleton       | —                          | 5     | planned           |
+| Kbd            | —                          | 5     | planned           |
+| VisuallyHidden | VisuallyHidden (re-export) | 1     | planned           |
 
 ## Forms
 
