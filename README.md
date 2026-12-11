@@ -1,58 +1,102 @@
 <div align="center">
-  <h1>nothing</h1>
+  <img src=".github/logo.svg" width="96" alt="nothing ui" />
+  <h1>nothing ui</h1>
   <p><strong>Accessible React components whose whole look lives in one CSS file.</strong></p>
-  <p>Headless primitives, styled components, 1,512 icons and themes made of plain CSS custom properties.<br />Change a dozen values in <code>:root</code> and every button, dialog and menu follows.</p>
+  <p>Headless primitives, styled components and themes made of plain CSS custom properties.<br />Change a dozen values in <code>:root</code> and every button, dialog and menu follows.</p>
   <p><a href="https://getnothing.github.io/ui/">Website</a> · <a href="https://getnothing.github.io/ui/storybook/">Storybook</a> · <a href="https://getnothing.github.io/ui/changelog/">Changelog</a> · <a href="docs/ROADMAP.md">Roadmap</a></p>
 
-[![License: MIT](https://img.shields.io/badge/license-MIT-0e5a85)](LICENSE)
+[![Release](https://img.shields.io/github/v/release/getnothing/ui?color=0e5a85)](https://github.com/getnothing/ui/releases)
+[![License: MIT](https://img.shields.io/badge/license-MIT-44474a)](LICENSE)
 [![CI](https://github.com/getnothing/ui/actions/workflows/ci.yml/badge.svg)](https://github.com/getnothing/ui/actions/workflows/ci.yml)
-[![Built by AI agents](https://img.shields.io/badge/built%20by-AI%20agents-585b5d)](#built-by-ai)
+[![Built by AI](https://img.shields.io/badge/built%20by-AI%20agents-8ccfe8)](#-built-by-ai)
 
 </div>
 
-<!--
-  TODO(orchestrator): hero capture of the home page Seam (the same panel wiped from one theme to another).
-  Capture spec in docs/DESIGN.md, "Imagery and screenshots". Uncomment once docs/media/hero.webp exists.
-<p align="center"><img src="docs/media/hero.webp" width="900" alt="The same settings panel, half in the Neutral theme and half in Neo Brutalist, split by a draggable line" /></p>
--->
+<p align="center"><img src=".github/assets/hero.webp" width="860" alt="The same confirmation dialog six times: neutral, neo-brutalist and editorial themes, each in light and dark" /></p>
 
 > [!NOTE]
-> Early development — 0.x, APIs may change. Part of [getnothing](https://github.com/getnothing), a set of open-source
-> libraries for shipping products fast.
+> Early development: 0.x, APIs may change between minor versions. Releases and their notes are on the
+> [releases page](https://github.com/getnothing/ui/releases). Part of [getnothing](https://github.com/getnothing), a set
+> of open-source libraries for shipping products fast.
 
-## What it is
+## 📖 Table of Contents
 
-Nothing UI is an open-source design system for React 19. It ships as one package with three layers you can stop at:
+- [✨ What it is](#-what-it-is)
+- [🖼️ A look inside](#%EF%B8%8F-a-look-inside)
+- [⚙️ How it works](#%EF%B8%8F-how-it-works)
+- [💾 Install](#-install)
+- [🚀 Usage](#-usage)
+- [🎨 Themes](#-themes)
+- [🧠 For agents and tools](#-for-agents-and-tools)
+- [🛠️ Build from source](#%EF%B8%8F-build-from-source)
+- [📂 Project layout](#-project-layout)
+- [🤖 Built by AI](#-built-by-ai)
+- [🤝 Contributing](#-contributing)
+- [📄 License](#-license)
+- [⭐ Star History](#-star-history)
+
+## ✨ What it is
+
+nothing ui is an open-source design system for React 19. It ships as one package with three layers you can stop at:
 
 - **Primitives.** Headless, accessible building blocks (focus scope, dismissable layer, roving focus, popper, portal,
   presence…) that follow the WAI-ARIA Authoring Practices and carry no styles.
 - **Components.** Styled components built on those primitives, in plain CSS inside cascade layers. Variants and states
   are data attributes (`data-variant`, `data-state`), so any styling tool can target them.
-- **Tokens and themes.** 158 CSS custom properties in three tiers, 32 of them foundation knobs. A theme is one CSS
-  file that re-declares a few of them; light and dark come from `light-dark()` in the same declaration.
+- **Tokens and themes.** CSS custom properties in three tiers, a few dozen of them foundation knobs. A theme is one CSS
+  file that re-declares some of them; light and dark come from `light-dark()` in the same declaration.
 
 No CSS-in-JS, no theme provider, no build step on your side. Unlayered CSS, including Tailwind utilities, always wins
 over the library without `!important`.
 
-## Why
+What it stands for:
 
 - **Primitive first.** Every component is a thin styled shell over a headless primitive. Keep the behaviour and drop
   the styles whenever a design calls for it, or copy a component's source into your project with the CLI.
-- **AI first.** Each component has a metadata file (description, props, examples, accessibility notes, tokens) from
-  which the docs, the registry, `llms.txt` and an MCP server are generated. Agents read the same source of truth as
-  people, and the generated token and theme files are committed so they can be read without running anything.
-- **Your identity, not ours.** The default theme is deliberately plain. The library's job is to disappear under your
-  brand: colours, type, radius, density and motion are a handful of foundation tokens, and everything else derives
-  from them.
+- **AI first.** Each component has a metadata file from which the docs, the registry, `llms.txt` and an MCP server are
+  generated. Agents read the same source of truth as people.
+- **Your identity, not ours.** The default theme is deliberately plain: colours, type, radius, density and motion are
+  a handful of foundation tokens, and everything else derives from them.
 
-## Quick start
+## 🖼️ A look inside
+
+<table>
+  <tr>
+    <td width="50%"><img src=".github/assets/buttons.webp" alt="Button variants and tones in three themes, light and dark" /><br /><sub><b>Button</b>: five variants and three tones, the same markup in every theme.</sub></td>
+    <td width="50%"><img src=".github/assets/popover.webp" alt="A dimensions popover with two inputs in three themes, light and dark" /><br /><sub><b>Popover</b>: positioned, dismissable and focus-managed, with an arrow that follows the side.</sub></td>
+  </tr>
+</table>
+
+Every component, state and theme is in the [Storybook](https://getnothing.github.io/ui/storybook/).
+
+## ⚙️ How it works
+
+```text
+@getnothing/ui/primitives   behaviour, focus, keyboard, ARIA      no styles
+        ↓
+@getnothing/ui              styled components                    nt-* classes, data-* states
+        ↓
+styles.css                  @layer nothing.tokens, nothing.components
+        ↓
+themes/<name>.css           re-declares foundation tokens         [data-nt-theme="<name>"]
+```
+
+Foundation tokens (colours, font, radius, density, motion) feed semantic tokens through `calc()` and `color-mix()`;
+components only read semantic and component tokens. Each component's `*.meta.ts` is validated against its code at
+build time and generates the registry, `llms.txt` and the MCP server's data. The only third-party runtime dependency is
+`@floating-ui/dom`, behind the library's own `Popper` primitive. Read [ARCHITECTURE.md](docs/ARCHITECTURE.md) for the
+layering and [DECISIONS.md](docs/DECISIONS.md) for why it is built this way.
+
+## 💾 Install
 
 ```sh
 pnpm add @getnothing/ui
 ```
 
 Until the package is on the npm registry, install the tarball attached to the latest
-[GitHub Release](https://github.com/getnothing/ui/releases/latest) — each release notes the exact command.
+[GitHub Release](https://github.com/getnothing/ui/releases/latest): each release notes the exact command.
+
+## 🚀 Usage
 
 Import the stylesheet once, at the root of your app:
 
@@ -65,11 +109,8 @@ export function Save() {
 }
 ```
 
-The headless primitives live at `@getnothing/ui/primitives`.
-
-### Theming
-
-Your identity is one `:root` block. Each colour is a light and dark pair:
+The headless primitives live at `@getnothing/ui/primitives`. Your identity is one `:root` block; each colour is a light
+and dark pair:
 
 ```css
 :root {
@@ -84,23 +125,21 @@ Your identity is one `:root` block. Each colour is a light and dark pair:
 }
 ```
 
-Hover states, soft backgrounds, borders, the type scale, spacing and shadows are derived from these with `calc()` and
-`color-mix()`. Override any derived token directly when you need to. Mode follows the system; force it with
-`data-nt-mode="light"` or `"dark"` on any element.
+Hover states, soft backgrounds, borders, the type scale, spacing and shadows derive from these. Mode follows the
+system; force it with `data-nt-mode="light"` or `"dark"` on any element.
 
-### Tailwind v4
-
-Import the bridge **after** Tailwind, and instead of `styles.css`, not in addition to it:
+With Tailwind v4, import the bridge **after** Tailwind and instead of `styles.css`:
 
 ```css
 @import 'tailwindcss';
 @import '@getnothing/ui/tailwind.css';
 ```
 
-The bridge loads the library inside Tailwind's `components` layer (above preflight, below utilities) and exposes the
-tokens as utilities: `bg-nt-primary`, `text-nt-primary-foreground`, `rounded-nt-md`, `shadow-nt-lg`.
+It loads the library inside Tailwind's `components` layer and exposes the tokens as utilities: `bg-nt-primary`,
+`text-nt-primary-foreground`, `rounded-nt-md`, `shadow-nt-lg`. Icons come from
+[`@getnothing/icons`](https://github.com/getnothing/icons).
 
-## Themes
+## 🎨 Themes
 
 A theme is one CSS file, applied with an attribute on any element. Several themes can live on the same page.
 
@@ -117,24 +156,9 @@ import '@getnothing/ui/themes/editorial.css';
 | `editorial`     | Serif type on warm paper, hairline borders, generous density and calm motion.          |
 | `site`          | The theme of the official site: primer grey, graphite ink and a non-photo-blue accent. |
 
-Every theme passes a WCAG contrast test in light and dark mode in CI. More are on the [roadmap](docs/ROADMAP.md).
+Every theme passes a WCAG contrast test in light and dark mode in CI.
 
-## Icons
-
-Icons are their own package, [`@getnothing/icons`](https://github.com/getnothing/icons): 1,512 icons, each in six
-styles (`thin`, `light`, `regular`, `bold`, `fill`, `duotone`), drawn from [Phosphor](https://phosphoricons.com) and
-normalised so every icon exists in every style. They are tree-shakable React components; `IconProvider` sets the
-defaults for a subtree.
-
-```tsx
-import { GearIcon, IconProvider } from '@getnothing/icons';
-
-<IconProvider variant="duotone" size={20}>
-  <GearIcon title="Settings" />
-</IconProvider>;
-```
-
-## For agents and tools
+## 🧠 For agents and tools
 
 Every component's metadata is validated against its code and published as a registry:
 [`r/index.json`](https://getnothing.github.io/ui/r/index.json), one `r/<slug>.json` per component (metadata, sources,
@@ -143,13 +167,27 @@ dependencies), tokens, themes and icons, plus [`llms.txt`](https://getnothing.gi
 installs components as source from it, and the [MCP server](https://github.com/getnothing/mcp) serves it to coding
 agents. An installable agent skill lives in [`skills/nothing-ui`](skills/nothing-ui/SKILL.md).
 
-## Repository layout
+## 🛠️ Build from source
+
+This repository is the `packages/ui` submodule of [getnothing/monorepo](https://github.com/getnothing/monorepo); work
+from the monorepo root (Node 26, pnpm 12). Changes hot-reload in [Storybook](https://github.com/getnothing/storybook).
+
+```sh
+git clone https://github.com/getnothing/monorepo.git getnothing && cd getnothing
+git submodule update --init packages/config packages/icons packages/ui apps/storybook
+pnpm install
+pnpm --filter @getnothing/ui build
+pnpm --filter @getnothing/ui test
+pnpm --filter @getnothing/storybook dev
+```
+
+## 📂 Project layout
 
 ```text
 ui/
 ├── src/
 │   ├── utils/          cx, composeRefs, useControllableState…
-│   ├── primitives/     headless primitives (slot, focus-scope, dismissable-layer, popper, tabs, tooltip…)
+│   ├── primitives/     headless primitives (slot, focus-scope, dismissable-layer, popper, tabs, tooltip, dialog…)
 │   ├── components/     styled components: <name>.tsx, .css, .meta.ts, .test.tsx, .stories.tsx
 │   ├── tokens/         token definitions and generated tokens.css / tokens.json
 │   └── themes/         theme definitions and generated CSS / JSON
@@ -159,47 +197,24 @@ ui/
 └── docs/               architecture, decisions, roadmap, progress, design direction
 ```
 
-The only third-party runtime dependency is `@floating-ui/dom`, behind the library's own `Popper` primitive. Read
-[ARCHITECTURE.md](docs/ARCHITECTURE.md) for the layering and [DECISIONS.md](docs/DECISIONS.md) for why it is built this
-way.
+## 🤖 Built by AI
 
-## Develop
+nothing ui is written by AI coding agents. An orchestrator ([Claude Code](https://claude.com/claude-code)) splits the
+work into tasks, gives each to an agent on its own branch, and merges the pull request once CI and an agent code review
+pass. The icon set is built by a [Codex](https://openai.com/codex) agent, sole writer of
+[getnothing/icons](https://github.com/getnothing/icons). The maintainer decides what gets built and reviews the work.
+Humans and agents follow the same rules: [AGENTS.md](AGENTS.md).
 
-This repository is the `packages/ui` submodule of [getnothing/monorepo](https://github.com/getnothing/monorepo).
-Clone the monorepo with the submodules you need, and changes here hot-reload in
-[Storybook](https://github.com/getnothing/storybook):
+## 🤝 Contributing
 
-```sh
-git clone https://github.com/getnothing/monorepo.git getnothing && cd getnothing
-git submodule update --init packages/config packages/icons packages/ui apps/storybook
-pnpm install
-pnpm --filter @getnothing/storybook dev
-pnpm --filter @getnothing/ui test
-```
+Issues and pull requests are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md) and [AGENTS.md](AGENTS.md) first: commits
+follow [gitmoji](https://gitmoji.dev) (`✨ add the thing`), one logical change per pull request, tests included. The
+plan is in [ROADMAP.md](docs/ROADMAP.md), the current state in [PROGRESS.md](docs/PROGRESS.md).
 
-## Built by AI
+## 📄 License
 
-Nothing UI is developed by AI agents. An orchestrator ([Claude Code](https://claude.com/claude-code)) splits the work
-into tasks, gives each one to an agent in its own git worktree and branch, and merges the pull request once CI and an
-agent code review pass. The icon set is built by a [Codex](https://openai.com/codex) agent, sole writer of
-[getnothing/icons](https://github.com/getnothing/icons). The maintainer decides what gets built and reviews each session's work as a whole. Humans and agents
-follow the same rules: [AGENTS.md](AGENTS.md).
+[MIT](LICENSE)
 
-## Roadmap
+## ⭐ Star History
 
-Foundations, then the core components one release at a time (Button in 0.1.0 through Select in 0.12.0), then the CLI,
-the site and Theme Builder, icons, and the AI tooling. The plan is in [docs/ROADMAP.md](docs/ROADMAP.md), the current
-state in [docs/PROGRESS.md](docs/PROGRESS.md).
-
-## Contributing
-
-Issues and pull requests are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md) and [AGENTS.md](AGENTS.md) first, then:
-
-```sh
-pnpm install
-pnpm check   # format, lint, typecheck, tests, build
-```
-
-## License
-
-[MIT](LICENSE) © Théo BIET. Third-party notices are in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+[![Star History Chart](https://api.star-history.com/svg?repos=getnothing/ui&type=Date)](https://star-history.com/#getnothing/ui&Date)
