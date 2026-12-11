@@ -78,8 +78,12 @@ Status: `planned` · `in progress` · `released (version)`.
 
 ## Data display
 
-Card · Table · DataTable · List · TreeView · Timeline · Carousel · Progress · EmptyState · Stat · Collapsible ·
-ScrollArea · AspectRatio — all Phase 5.
+| Component | Primitives | Phase | Status            |
+| --------- | ---------- | ----- | ----------------- |
+| Card      | Slot       | 5     | released (0.12.0) |
+
+Table · DataTable · List · TreeView · Timeline · Carousel · Progress · EmptyState · Stat · Collapsible · ScrollArea ·
+AspectRatio — all Phase 5, planned.
 
 ## Feedback
 

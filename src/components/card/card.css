@@ -1,0 +1,156 @@
+@layer nothing.components {
+  .nt-card {
+    /* Component tokens: override on any ancestor, a class, or inline style. */
+    --nt-card-bg: var(--nt-surface-raised);
+    --nt-card-fg: var(--nt-text);
+    --nt-card-border-color: var(--nt-border);
+    --nt-card-border-width: var(--nt-border-width);
+    --nt-card-radius: var(--nt-radius-surface);
+    --nt-card-shadow: none;
+    --nt-card-padding: var(--nt-space-6);
+    --nt-card-gap: var(--nt-space-4);
+    --nt-card-header-gap: var(--nt-space-1-5);
+    --nt-card-title-size: var(--nt-text-lg);
+    --nt-card-title-weight: var(--nt-font-weight-heading);
+    --nt-card-description-color: var(--nt-text-muted);
+    --nt-card-description-size: var(--nt-text-sm);
+    --nt-card-hover-border-color: var(--nt-border-strong);
+    --nt-card-hover-shadow: var(--nt-card-shadow);
+
+    /* Containing block of the stretched CardLink; isolated so lifted actions never climb above the page. */
+    position: relative;
+    isolation: isolate;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    gap: var(--nt-card-gap);
+    min-width: 0;
+    padding: var(--nt-card-padding);
+    border: var(--nt-card-border-width) solid var(--nt-card-border-color);
+    border-radius: var(--nt-card-radius);
+    background-color: var(--nt-card-bg);
+    color: var(--nt-card-fg);
+    box-shadow: var(--nt-card-shadow);
+    transition-property: border-color, box-shadow;
+    transition-duration: var(--nt-duration-fast);
+    transition-timing-function: var(--nt-ease-standard);
+  }
+
+  .nt-card[data-variant='elevated'] {
+    --nt-card-shadow: var(--nt-shadow-sm);
+    --nt-card-hover-shadow: var(--nt-shadow-md);
+  }
+
+  .nt-card[data-variant='filled'] {
+    --nt-card-bg: var(--nt-surface-muted);
+    --nt-card-border-color: transparent;
+    --nt-card-hover-border-color: var(--nt-border-strong);
+  }
+
+  .nt-card[data-size='sm'] {
+    --nt-card-padding: var(--nt-space-4);
+    --nt-card-gap: var(--nt-space-3);
+    --nt-card-header-gap: var(--nt-space-1);
+    --nt-card-title-size: var(--nt-text-md);
+  }
+
+  .nt-card[data-size='lg'] {
+    --nt-card-padding: var(--nt-space-8);
+    --nt-card-gap: var(--nt-space-6);
+    --nt-card-header-gap: var(--nt-space-2);
+    --nt-card-title-size: var(--nt-text-xl);
+  }
+
+  .nt-card-header {
+    display: flex;
+    flex-direction: column;
+    gap: var(--nt-card-header-gap);
+    min-width: 0;
+  }
+
+  .nt-card-title {
+    margin: 0;
+    font-family: var(--nt-font-family-display);
+    font-size: var(--nt-card-title-size);
+    font-weight: var(--nt-card-title-weight);
+    letter-spacing: var(--nt-heading-letter-spacing);
+    line-height: var(--nt-leading-snug);
+    overflow-wrap: anywhere;
+  }
+
+  .nt-card-description {
+    margin: 0;
+    color: var(--nt-card-description-color);
+    font-size: var(--nt-card-description-size);
+    line-height: var(--nt-leading-normal);
+  }
+
+  .nt-card-content {
+    min-width: 0;
+  }
+
+  /* `margin-top: auto` lines the footers up when cards of a grid row stretch to the same height. */
+  .nt-card-footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--nt-space-2);
+    margin-top: auto;
+  }
+
+  /*
+   * Interactive card: one link, its hit area stretched over the card by a pseudo-element. No link wraps the card, so
+   * nothing interactive is nested and the link's name stays short. The ring moves from the link to the card.
+   */
+  .nt-card-link {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .nt-card-link::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    border-radius: var(--nt-card-radius);
+  }
+
+  .nt-card-link:focus-visible {
+    outline: none;
+  }
+
+  .nt-card:has(.nt-card-link:focus-visible) {
+    outline: var(--nt-focus-ring);
+    outline-offset: var(--nt-focus-ring-offset);
+  }
+
+  /* Other actions of an interactive card sit above the stretched hit area and stay their own targets. */
+  .nt-card:has(.nt-card-link)
+    :is(a[href], button, input, select, textarea, summary, label, [tabindex]):not(.nt-card-link) {
+    position: relative;
+    z-index: 1;
+  }
+
+  @media (hover: hover) {
+    .nt-card:has(.nt-card-link):hover {
+      border-color: var(--nt-card-hover-border-color);
+      box-shadow: var(--nt-card-hover-shadow);
+    }
+
+    .nt-card:has(.nt-card-link):hover .nt-card-link {
+      text-decoration: underline;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 0.2em;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .nt-card {
+      border-color: CanvasText;
+    }
+
+    .nt-card-link {
+      color: LinkText;
+    }
+  }
+}
