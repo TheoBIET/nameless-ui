@@ -3,7 +3,7 @@
 import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 
-import type { ComponentMeta } from '../types.ts';
+import type { ComponentMeta, Deprecation } from '../types.ts';
 import type { DiscoveredComponent } from './discover.ts';
 import { SRC, readText } from './discover.ts';
 import type { RegistryBuild } from './registry.ts';
@@ -11,7 +11,8 @@ import { declaredProps, exportedValueNames, type ModuleReader } from './source.t
 
 const SEMVER = /^\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?(?:\+[0-9A-Za-z.-]+)?$/;
 const CATEGORIES = ['foundations', 'forms', 'overlays', 'navigation', 'data-display', 'feedback', 'advanced'];
-const STATUSES = ['experimental', 'stable'];
+const STATUSES = ['experimental', 'stable', 'deprecated'];
+const PART_CLASS = /^nt-[a-z0-9]+(?:-[a-z0-9]+)*$/;
 
 function readSiblingSync(dir: string, specifier: string): string | undefined {
   try {
@@ -29,6 +30,111 @@ function moduleReader(dir: string): ModuleReader {
     const content = readSiblingSync(dir, specifier);
     return content === undefined ? undefined : { content, read: moduleReader(dirname(path)) };
   };
+}
+
+/** Compares two semver strings on major, minor and patch (prereleases rank as their release). */
+export function compareVersions(a: string, b: string): number {
+  const parse = (version: string): number[] => version.split(/[-+]/)[0]!.split('.').map(Number);
+  const [left, right] = [parse(a), parse(b)];
+  for (let i = 0; i < 3; i++) {
+    const delta = (left[i] ?? 0) - (right[i] ?? 0);
+    if (delta !== 0) return delta;
+  }
+  return 0;
+}
+
+/**
+ * Checks one `deprecated` field (ADR-020 §2): semver `since` before `removeIn`, a reason, and a `replacement` that is
+ * one of `known` (the names of the same scope) when given.
+ */
+export function checkDeprecation(
+  deprecation: Deprecation | undefined,
+  where: string,
+  known: string[],
+  problems: string[],
+): void {
+  if (deprecation === undefined) return;
+  if (typeof deprecation !== 'object' || deprecation === null) {
+    problems.push(`${where}: \`deprecated\` must be an object with \`since\`, \`removeIn\` and \`reason\``);
+    return;
+  }
+  const { since, removeIn, reason, replacement } = deprecation;
+  for (const [key, value] of [
+    ['since', since],
+    ['removeIn', removeIn],
+  ] as const) {
+    if (typeof value !== 'string' || !SEMVER.test(value))
+      problems.push(`${where}: \`deprecated.${key}\` must be a semver string, got ${JSON.stringify(value)}`);
+  }
+  if (SEMVER.test(String(since)) && SEMVER.test(String(removeIn)) && compareVersions(since, removeIn) >= 0)
+    problems.push(`${where}: \`deprecated.removeIn\` (${removeIn}) must come after \`deprecated.since\` (${since})`);
+  if (typeof reason !== 'string' || reason.trim() === '')
+    problems.push(`${where}: \`deprecated.reason\` must be a non-empty string`);
+  if (replacement !== undefined && !known.includes(replacement))
+    problems.push(`${where}: \`deprecated.replacement\` "${replacement}" does not exist`);
+}
+
+/** Deprecation fields of a component and everything it documents, and the part class names. */
+export function checkDeprecations(meta: ComponentMeta, slugs: string[], css: string, problems: string[]): void {
+  const where = `components/${meta.slug}`;
+  if (meta.status === 'deprecated' && !meta.deprecated)
+    problems.push(`${where}: \`status: 'deprecated'\` requires a \`deprecated\` field`);
+  if (meta.deprecated && meta.status !== 'deprecated')
+    problems.push(`${where}: a \`deprecated\` field requires \`status: 'deprecated'\``);
+  checkDeprecation(
+    meta.deprecated,
+    where,
+    slugs.filter((slug) => slug !== meta.slug),
+    problems,
+  );
+  if (!Array.isArray(meta.parts)) return;
+  const partNames = meta.parts.map((part) => part.name);
+  for (const part of meta.parts) {
+    const at = `${where} ${part.name}`;
+    checkDeprecation(
+      part.deprecated,
+      at,
+      partNames.filter((name) => name !== part.name),
+      problems,
+    );
+    const props = (part.props ?? []).map((prop) => prop.name);
+    for (const prop of part.props ?? []) {
+      checkDeprecation(
+        prop.deprecated,
+        `${at}.${prop.name}`,
+        props.filter((name) => name !== prop.name),
+        problems,
+      );
+    }
+    const attributes = (part.dataAttributes ?? []).map((attribute) => attribute.name);
+    for (const attribute of part.dataAttributes ?? []) {
+      checkDeprecation(
+        attribute.deprecated,
+        `${at}[${attribute.name}]`,
+        attributes.filter((name) => name !== attribute.name),
+        problems,
+      );
+    }
+    if (part.className !== undefined) {
+      const own = part.className === `nt-${meta.slug}` || part.className.startsWith(`nt-${meta.slug}-`);
+      if (!PART_CLASS.test(part.className) || !own)
+        problems.push(
+          `${at}: \`className\` "${part.className}" must be \`nt-${meta.slug}\` or \`nt-${meta.slug}-<part>\``,
+        );
+      else if (!new RegExp(`\\.${part.className}(?![\\w-])`).test(css))
+        problems.push(`${at}: \`className\` "${part.className}" is not styled in the component CSS`);
+    }
+  }
+  if (!Array.isArray(meta.tokens)) return;
+  const tokens = meta.tokens.map((token) => token.name);
+  for (const token of meta.tokens) {
+    checkDeprecation(
+      token.deprecated,
+      `${where} token ${token.name}`,
+      tokens.filter((name) => name !== token.name),
+      problems,
+    );
+  }
 }
 
 function sameSet(a: string[], b: string[]): boolean {
@@ -144,6 +250,15 @@ export async function validateComponents(discovered: DiscoveredComponent[], buil
     // Documented props must exist in the code.
     const built = build.components.find((entry) => entry.discovered.folder === component.folder);
     if (!built) continue;
+    checkDeprecations(
+      meta,
+      [...slugs],
+      built.item.files
+        .filter((file) => file.path.endsWith('.css'))
+        .map((file) => file.content)
+        .join('\n'),
+      problems,
+    );
     checkProps(
       meta,
       built.item.files.filter((file) => /\.tsx?$/.test(file.path)),
