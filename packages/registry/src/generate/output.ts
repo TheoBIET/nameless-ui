@@ -82,7 +82,7 @@ export async function generate(): Promise<{ files: Map<string, string>; problems
     index,
     metas,
     packageName,
-    tarballUrl: `https://github.com/TheoBIET/nameless-ui/releases/download/v${manifest.version}/theobiet-nameless-ui-${manifest.version}.tgz`,
+    tarballUrl: `https://github.com/getnothing/ui/releases/download/v${manifest.version}/theobiet-nameless-ui-${manifest.version}.tgz`,
     foundationTokens: tokens.tokens.filter((token) => token.tier === 'foundation'),
   };
   files.set('llms.txt', renderLlmsTxt(input));

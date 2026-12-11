@@ -45,7 +45,7 @@ const notes = section ? section.slice(version.length).trim() : `Release ${tag}`;
 run('git', ['tag', tag]);
 run('git', ['push', 'origin', tag]);
 // The installable tarball is attached to every release, so the package can be used without the npm registry:
-// pnpm add https://github.com/TheoBIET/nameless-ui/releases/download/<tag>/<file>.tgz
+// pnpm add https://github.com/getnothing/ui/releases/download/<tag>/<file>.tgz
 const artifacts = join(process.cwd(), 'release-artifacts');
 run('pnpm', ['--filter', '@theobiet/nameless-ui', 'pack', '--pack-destination', artifacts]);
 const tarballs = run('ls', ['release-artifacts'])
@@ -53,7 +53,7 @@ const tarballs = run('ls', ['release-artifacts'])
   .filter((file) => file.endsWith('.tgz'))
   .map((file) => `release-artifacts/${file}`);
 const install = tarballs
-  .map((file) => `pnpm add https://github.com/TheoBIET/nameless-ui/releases/download/${tag}/${file.split('/').at(-1)}`)
+  .map((file) => `pnpm add https://github.com/getnothing/ui/releases/download/${tag}/${file.split('/').at(-1)}`)
   .join('\n');
 const body = `${notes}\n\n### Install from this release\n\n\`\`\`sh\n${install}\n\`\`\``;
 run('gh', ['release', 'create', tag, '--title', tag, '--notes', body, '--verify-tag', ...tarballs]);
