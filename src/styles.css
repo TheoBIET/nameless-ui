@@ -17,7 +17,10 @@
 @import './components/link/link.css';
 @import './components/pagination/pagination.css';
 @import './components/popover/popover.css';
+@import './components/progress/progress.css';
 @import './components/separator/separator.css';
+@import './components/skeleton/skeleton.css';
+@import './components/spinner/spinner.css';
 @import './components/switch/switch.css';
 @import './components/tabs/tabs.css';
 @import './components/text/text.css';

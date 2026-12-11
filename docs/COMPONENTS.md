@@ -17,8 +17,8 @@ Status: `planned` · `in progress` · `released (version)`.
 | Heading        | Slot                       | 5     | released (0.14.0) |
 | Link           | Slot, VisuallyHidden       | 5     | released (0.14.0) |
 | Avatar         | Avatar                     | 5     | released (0.14.0) |
-| Spinner        | —                          | 5     | planned           |
-| Skeleton       | —                          | 5     | planned           |
+| Spinner        | VisuallyHidden             | 5     | released (0.14.0) |
+| Skeleton       | Slot                       | 5     | released (0.14.0) |
 | Kbd            | —                          | 5     | planned           |
 | VisuallyHidden | VisuallyHidden (re-export) | 1     | planned           |
 
@@ -82,10 +82,12 @@ Status: `planned` · `in progress` · `released (version)`.
 | --------- | ---------- | ----- | ----------------- |
 | Card      | Slot       | 5     | released (0.12.0) |
 
-Table · DataTable · List · TreeView · Timeline · Carousel · Progress · Meter · EmptyState · Stat · Collapsible ·
+Table · DataTable · List · TreeView · Timeline · Carousel · Meter · EmptyState · Stat · Collapsible ·
 ScrollArea · AspectRatio · Feed (primitive) — all Phase 5, planned.
 
 ## Feedback
+
+Progress — released (0.14.0), linear only.
 
 Alert · Toast · Notification · LoadingState · ErrorState · SuccessState — all Phase 5.
 

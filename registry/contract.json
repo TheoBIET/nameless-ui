@@ -58,7 +58,19 @@
       "kind": "component",
       "status": "stable"
     },
+    "component progress": {
+      "kind": "component",
+      "status": "stable"
+    },
     "component separator": {
+      "kind": "component",
+      "status": "stable"
+    },
+    "component skeleton": {
+      "kind": "component",
+      "status": "stable"
+    },
+    "component spinner": {
       "kind": "component",
       "status": "stable"
     },
@@ -862,6 +874,36 @@
       "status": "stable",
       "parent": "component popover"
     },
+    "component-token progress --nt-progress-height": {
+      "kind": "component-token",
+      "status": "stable",
+      "parent": "component progress"
+    },
+    "component-token progress --nt-progress-indeterminate-duration": {
+      "kind": "component-token",
+      "status": "stable",
+      "parent": "component progress"
+    },
+    "component-token progress --nt-progress-indeterminate-width": {
+      "kind": "component-token",
+      "status": "stable",
+      "parent": "component progress"
+    },
+    "component-token progress --nt-progress-indicator": {
+      "kind": "component-token",
+      "status": "stable",
+      "parent": "component progress"
+    },
+    "component-token progress --nt-progress-radius": {
+      "kind": "component-token",
+      "status": "stable",
+      "parent": "component progress"
+    },
+    "component-token progress --nt-progress-track": {
+      "kind": "component-token",
+      "status": "stable",
+      "parent": "component progress"
+    },
     "component-token separator --nt-separator-color": {
       "kind": "component-token",
       "status": "stable",
@@ -891,6 +933,61 @@
       "kind": "component-token",
       "status": "stable",
       "parent": "component separator"
+    },
+    "component-token skeleton --nt-skeleton-bg": {
+      "kind": "component-token",
+      "status": "stable",
+      "parent": "component skeleton"
+    },
+    "component-token skeleton --nt-skeleton-circle-size": {
+      "kind": "component-token",
+      "status": "stable",
+      "parent": "component skeleton"
+    },
+    "component-token skeleton --nt-skeleton-duration": {
+      "kind": "component-token",
+      "status": "stable",
+      "parent": "component skeleton"
+    },
+    "component-token skeleton --nt-skeleton-height": {
+      "kind": "component-token",
+      "status": "stable",
+      "parent": "component skeleton"
+    },
+    "component-token skeleton --nt-skeleton-radius": {
+      "kind": "component-token",
+      "status": "stable",
+      "parent": "component skeleton"
+    },
+    "component-token skeleton --nt-skeleton-width": {
+      "kind": "component-token",
+      "status": "stable",
+      "parent": "component skeleton"
+    },
+    "component-token spinner --nt-spinner-color": {
+      "kind": "component-token",
+      "status": "stable",
+      "parent": "component spinner"
+    },
+    "component-token spinner --nt-spinner-duration": {
+      "kind": "component-token",
+      "status": "stable",
+      "parent": "component spinner"
+    },
+    "component-token spinner --nt-spinner-size": {
+      "kind": "component-token",
+      "status": "stable",
+      "parent": "component spinner"
+    },
+    "component-token spinner --nt-spinner-thickness": {
+      "kind": "component-token",
+      "status": "stable",
+      "parent": "component spinner"
+    },
+    "component-token spinner --nt-spinner-track": {
+      "kind": "component-token",
+      "status": "stable",
+      "parent": "component spinner"
     },
     "component-token switch --nt-switch-border-color": {
       "kind": "component-token",
@@ -1507,6 +1604,31 @@
       "status": "stable",
       "parent": "part popover/PopoverTrigger"
     },
+    "data progress/Progress[data-max]": {
+      "kind": "data",
+      "status": "stable",
+      "parent": "part progress/Progress"
+    },
+    "data progress/Progress[data-size]": {
+      "kind": "data",
+      "status": "stable",
+      "parent": "part progress/Progress"
+    },
+    "data progress/Progress[data-state]": {
+      "kind": "data",
+      "status": "stable",
+      "parent": "part progress/Progress"
+    },
+    "data progress/Progress[data-tone]": {
+      "kind": "data",
+      "status": "stable",
+      "parent": "part progress/Progress"
+    },
+    "data progress/Progress[data-value]": {
+      "kind": "data",
+      "status": "stable",
+      "parent": "part progress/Progress"
+    },
     "data separator/Separator[data-labelled]": {
       "kind": "data",
       "status": "stable",
@@ -1516,6 +1638,21 @@
       "kind": "data",
       "status": "stable",
       "parent": "part separator/Separator"
+    },
+    "data skeleton/Skeleton[data-content]": {
+      "kind": "data",
+      "status": "stable",
+      "parent": "part skeleton/Skeleton"
+    },
+    "data skeleton/Skeleton[data-shape]": {
+      "kind": "data",
+      "status": "stable",
+      "parent": "part skeleton/Skeleton"
+    },
+    "data spinner/Spinner[data-size]": {
+      "kind": "data",
+      "status": "stable",
+      "parent": "part spinner/Spinner"
     },
     "data switch/Switch[data-disabled]": {
       "kind": "data",
@@ -2272,6 +2409,76 @@
       "status": "stable",
       "parent": "data popover/PopoverTrigger[data-state]"
     },
+    "data-value progress/Progress[data-max=number]": {
+      "kind": "data-value",
+      "status": "stable",
+      "parent": "data progress/Progress[data-max]"
+    },
+    "data-value progress/Progress[data-size=lg]": {
+      "kind": "data-value",
+      "status": "stable",
+      "parent": "data progress/Progress[data-size]"
+    },
+    "data-value progress/Progress[data-size=md]": {
+      "kind": "data-value",
+      "status": "stable",
+      "parent": "data progress/Progress[data-size]"
+    },
+    "data-value progress/Progress[data-size=sm]": {
+      "kind": "data-value",
+      "status": "stable",
+      "parent": "data progress/Progress[data-size]"
+    },
+    "data-value progress/Progress[data-state=complete]": {
+      "kind": "data-value",
+      "status": "stable",
+      "parent": "data progress/Progress[data-state]"
+    },
+    "data-value progress/Progress[data-state=indeterminate]": {
+      "kind": "data-value",
+      "status": "stable",
+      "parent": "data progress/Progress[data-state]"
+    },
+    "data-value progress/Progress[data-state=loading]": {
+      "kind": "data-value",
+      "status": "stable",
+      "parent": "data progress/Progress[data-state]"
+    },
+    "data-value progress/Progress[data-tone=danger]": {
+      "kind": "data-value",
+      "status": "stable",
+      "parent": "data progress/Progress[data-tone]"
+    },
+    "data-value progress/Progress[data-tone=info]": {
+      "kind": "data-value",
+      "status": "stable",
+      "parent": "data progress/Progress[data-tone]"
+    },
+    "data-value progress/Progress[data-tone=neutral]": {
+      "kind": "data-value",
+      "status": "stable",
+      "parent": "data progress/Progress[data-tone]"
+    },
+    "data-value progress/Progress[data-tone=primary]": {
+      "kind": "data-value",
+      "status": "stable",
+      "parent": "data progress/Progress[data-tone]"
+    },
+    "data-value progress/Progress[data-tone=success]": {
+      "kind": "data-value",
+      "status": "stable",
+      "parent": "data progress/Progress[data-tone]"
+    },
+    "data-value progress/Progress[data-tone=warning]": {
+      "kind": "data-value",
+      "status": "stable",
+      "parent": "data progress/Progress[data-tone]"
+    },
+    "data-value progress/Progress[data-value=number]": {
+      "kind": "data-value",
+      "status": "stable",
+      "parent": "data progress/Progress[data-value]"
+    },
     "data-value separator/Separator[data-orientation=horizontal]": {
       "kind": "data-value",
       "status": "stable",
@@ -2281,6 +2488,36 @@
       "kind": "data-value",
       "status": "stable",
       "parent": "data separator/Separator[data-orientation]"
+    },
+    "data-value skeleton/Skeleton[data-shape=circle]": {
+      "kind": "data-value",
+      "status": "stable",
+      "parent": "data skeleton/Skeleton[data-shape]"
+    },
+    "data-value skeleton/Skeleton[data-shape=rect]": {
+      "kind": "data-value",
+      "status": "stable",
+      "parent": "data skeleton/Skeleton[data-shape]"
+    },
+    "data-value skeleton/Skeleton[data-shape=text]": {
+      "kind": "data-value",
+      "status": "stable",
+      "parent": "data skeleton/Skeleton[data-shape]"
+    },
+    "data-value spinner/Spinner[data-size=lg]": {
+      "kind": "data-value",
+      "status": "stable",
+      "parent": "data spinner/Spinner[data-size]"
+    },
+    "data-value spinner/Spinner[data-size=md]": {
+      "kind": "data-value",
+      "status": "stable",
+      "parent": "data spinner/Spinner[data-size]"
+    },
+    "data-value spinner/Spinner[data-size=sm]": {
+      "kind": "data-value",
+      "status": "stable",
+      "parent": "data spinner/Spinner[data-size]"
     },
     "data-value switch/Switch[data-size=md]": {
       "kind": "data-value",
@@ -3196,6 +3433,31 @@
       "status": "stable",
       "parent": "component popover"
     },
+    "export @getnothing/ui#Progress": {
+      "kind": "export",
+      "status": "stable",
+      "parent": "part progress/Progress"
+    },
+    "export @getnothing/ui#ProgressProps": {
+      "kind": "export",
+      "status": "stable",
+      "parent": "component progress"
+    },
+    "export @getnothing/ui#ProgressSize": {
+      "kind": "export",
+      "status": "stable",
+      "parent": "component progress"
+    },
+    "export @getnothing/ui#ProgressState": {
+      "kind": "export",
+      "status": "stable",
+      "parent": "component progress"
+    },
+    "export @getnothing/ui#ProgressTone": {
+      "kind": "export",
+      "status": "stable",
+      "parent": "component progress"
+    },
     "export @getnothing/ui#Separator": {
       "kind": "export",
       "status": "stable",
@@ -3210,6 +3472,36 @@
       "kind": "export",
       "status": "stable",
       "parent": "component separator"
+    },
+    "export @getnothing/ui#Skeleton": {
+      "kind": "export",
+      "status": "stable",
+      "parent": "part skeleton/Skeleton"
+    },
+    "export @getnothing/ui#SkeletonProps": {
+      "kind": "export",
+      "status": "stable",
+      "parent": "component skeleton"
+    },
+    "export @getnothing/ui#SkeletonShape": {
+      "kind": "export",
+      "status": "stable",
+      "parent": "component skeleton"
+    },
+    "export @getnothing/ui#Spinner": {
+      "kind": "export",
+      "status": "stable",
+      "parent": "part spinner/Spinner"
+    },
+    "export @getnothing/ui#SpinnerProps": {
+      "kind": "export",
+      "status": "stable",
+      "parent": "component spinner"
+    },
+    "export @getnothing/ui#SpinnerSize": {
+      "kind": "export",
+      "status": "stable",
+      "parent": "component spinner"
     },
     "export @getnothing/ui#Switch": {
       "kind": "export",
@@ -3960,10 +4252,25 @@
       "status": "stable",
       "parent": "component popover"
     },
+    "part progress/Progress": {
+      "kind": "part",
+      "status": "stable",
+      "parent": "component progress"
+    },
     "part separator/Separator": {
       "kind": "part",
       "status": "stable",
       "parent": "component separator"
+    },
+    "part skeleton/Skeleton": {
+      "kind": "part",
+      "status": "stable",
+      "parent": "component skeleton"
+    },
+    "part spinner/Spinner": {
+      "kind": "part",
+      "status": "stable",
+      "parent": "component spinner"
     },
     "part switch/Switch": {
       "kind": "part",
@@ -5406,6 +5713,55 @@
         "required": false
       }
     },
+    "prop progress/Progress.getValueLabel": {
+      "kind": "prop",
+      "status": "stable",
+      "parent": "part progress/Progress",
+      "detail": {
+        "type": "(value: number, max: number) => string",
+        "default": "`${percent}%`",
+        "required": false
+      }
+    },
+    "prop progress/Progress.max": {
+      "kind": "prop",
+      "status": "stable",
+      "parent": "part progress/Progress",
+      "detail": {
+        "type": "number",
+        "default": "100",
+        "required": false
+      }
+    },
+    "prop progress/Progress.size": {
+      "kind": "prop",
+      "status": "stable",
+      "parent": "part progress/Progress",
+      "detail": {
+        "type": "'sm' | 'md' | 'lg'",
+        "default": "'md'",
+        "required": false
+      }
+    },
+    "prop progress/Progress.tone": {
+      "kind": "prop",
+      "status": "stable",
+      "parent": "part progress/Progress",
+      "detail": {
+        "type": "'neutral' | 'primary' | 'success' | 'warning' | 'danger' | 'info'",
+        "default": "'primary'",
+        "required": false
+      }
+    },
+    "prop progress/Progress.value": {
+      "kind": "prop",
+      "status": "stable",
+      "parent": "part progress/Progress",
+      "detail": {
+        "type": "number | null",
+        "required": false
+      }
+    },
     "prop separator/Separator.asChild": {
       "kind": "prop",
       "status": "stable",
@@ -5442,6 +5798,46 @@
       "detail": {
         "type": "'horizontal' | 'vertical'",
         "default": "'horizontal'",
+        "required": false
+      }
+    },
+    "prop skeleton/Skeleton.loading": {
+      "kind": "prop",
+      "status": "stable",
+      "parent": "part skeleton/Skeleton",
+      "detail": {
+        "type": "boolean",
+        "default": "true",
+        "required": false
+      }
+    },
+    "prop skeleton/Skeleton.shape": {
+      "kind": "prop",
+      "status": "stable",
+      "parent": "part skeleton/Skeleton",
+      "detail": {
+        "type": "'rect' | 'text' | 'circle'",
+        "default": "'rect'",
+        "required": false
+      }
+    },
+    "prop spinner/Spinner.label": {
+      "kind": "prop",
+      "status": "stable",
+      "parent": "part spinner/Spinner",
+      "detail": {
+        "type": "ReactNode",
+        "default": "'Loading'",
+        "required": false
+      }
+    },
+    "prop spinner/Spinner.size": {
+      "kind": "prop",
+      "status": "stable",
+      "parent": "part spinner/Spinner",
+      "detail": {
+        "type": "'sm' | 'md' | 'lg'",
+        "default": "'md'",
         "required": false
       }
     },
@@ -6357,10 +6753,25 @@
       "kind": "registry",
       "status": "stable"
     },
+    "registry progress": {
+      "kind": "registry",
+      "status": "stable",
+      "parent": "component progress"
+    },
     "registry separator": {
       "kind": "registry",
       "status": "stable",
       "parent": "component separator"
+    },
+    "registry skeleton": {
+      "kind": "registry",
+      "status": "stable",
+      "parent": "component skeleton"
+    },
+    "registry spinner": {
+      "kind": "registry",
+      "status": "stable",
+      "parent": "component spinner"
     },
     "registry switch": {
       "kind": "registry",

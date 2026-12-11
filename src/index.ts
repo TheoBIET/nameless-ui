@@ -47,6 +47,12 @@ export type {
 } from './components/avatar/index.ts';
 export { Separator } from './components/separator/index.ts';
 export type { SeparatorOrientation, SeparatorProps } from './components/separator/index.ts';
+export { Spinner } from './components/spinner/index.ts';
+export type { SpinnerProps, SpinnerSize } from './components/spinner/index.ts';
+export { Skeleton } from './components/skeleton/index.ts';
+export type { SkeletonProps, SkeletonShape } from './components/skeleton/index.ts';
+export { Progress } from './components/progress/index.ts';
+export type { ProgressProps, ProgressSize, ProgressState, ProgressTone } from './components/progress/index.ts';
 export { Field, FieldDescription, FieldError, FieldLabel, Label } from './components/field/index.ts';
 export type {
   FieldDescriptionProps,

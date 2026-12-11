@@ -186,17 +186,20 @@ share of it. Each component's page on the site repeats its numbers, and the full
 | [link](https://ui.getnothing.dev/components/link/)               |          1.3 kB |           0.6 kB |
 | [pagination](https://ui.getnothing.dev/components/pagination/)   |          1.7 kB |           1.0 kB |
 | [popover](https://ui.getnothing.dev/components/popover/)         |         13.8 kB |           0.8 kB |
+| [progress](https://ui.getnothing.dev/components/progress/)       |          0.5 kB |           0.6 kB |
 | [separator](https://ui.getnothing.dev/components/separator/)     |          1.0 kB |           0.5 kB |
+| [skeleton](https://ui.getnothing.dev/components/skeleton/)       |          0.8 kB |           0.6 kB |
+| [spinner](https://ui.getnothing.dev/components/spinner/)         |          1.0 kB |           0.5 kB |
 | [switch](https://ui.getnothing.dev/components/switch/)           |          2.5 kB |           1.0 kB |
 | [tabs](https://ui.getnothing.dev/components/tabs/)               |          3.7 kB |           1.5 kB |
 | [text](https://ui.getnothing.dev/components/text/)               |          0.9 kB |           0.5 kB |
 | [textarea](https://ui.getnothing.dev/components/textarea/)       |          2.5 kB |           1.0 kB |
 | [tooltip](https://ui.getnothing.dev/components/tooltip/)         |         13.5 kB |           0.7 kB |
-| `@getnothing/ui` (every export)                                  |         26.3 kB |                — |
+| `@getnothing/ui` (every export)                                  |         26.8 kB |                — |
 | `@getnothing/ui/primitives` (every export)                       |         20.5 kB |                — |
 | `@getnothing/ui/tokens` (every export)                           |          3.4 kB |                — |
-| `@getnothing/ui/styles.css`                                      |               — |          11.5 kB |
-| `@getnothing/ui/tailwind.css`                                    |               — |          12.2 kB |
+| `@getnothing/ui/styles.css`                                      |               — |          12.2 kB |
+| `@getnothing/ui/tailwind.css`                                    |               — |          12.9 kB |
 | `@getnothing/ui/tokens.css`                                      |               — |           1.9 kB |
 | `@getnothing/ui/themes/editorial.css`                            |               — |           0.9 kB |
 | `@getnothing/ui/themes/neo-brutalist.css`                        |               — |           0.9 kB |
