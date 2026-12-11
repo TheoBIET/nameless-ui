@@ -1,8 +1,10 @@
 'use client';
 
-import type { ComponentProps, MouseEvent, ReactNode } from 'react';
+import { useEffect, useId, useRef, type ComponentProps, type MouseEvent, type ReactNode } from 'react';
 
 import { Slot, Slottable } from '../../primitives/slot/slot.tsx';
+import { announce } from '../../utils/announce.ts';
+import { useComposedRefs } from '../../utils/compose-refs.ts';
 import { cx } from '../../utils/cx.ts';
 
 export type ButtonVariant = 'solid' | 'soft' | 'outline' | 'ghost' | 'link';
@@ -17,6 +19,11 @@ export interface ButtonProps extends ComponentProps<'button'> {
   size?: ButtonSize | undefined;
   /** Shows a spinner, keeps the width and the accessible name, and ignores clicks while focus stays put. */
   loading?: boolean | undefined;
+  /**
+   * Announced when `loading` turns on while the button has focus (`aria-busy` alone is not spoken). When it turns off,
+   * the button's name is announced. Translate it with the rest of the interface.
+   */
+  loadingLabel?: string | undefined;
   /** Icon or element before the label. Decorative: hidden from assistive technology. */
   startIcon?: ReactNode;
   /** Icon or element after the label. Decorative: hidden from assistive technology. */
@@ -38,6 +45,7 @@ export function Button({
   tone = 'primary',
   size = 'md',
   loading = false,
+  loadingLabel = 'Loading',
   startIcon,
   endIcon,
   fullWidth = false,
@@ -48,8 +56,12 @@ export function Button({
   className,
   children,
   onClick,
+  ref,
   ...props
 }: ButtonProps) {
+  const nodeRef = useRef<HTMLButtonElement>(null);
+  const composedRef = useComposedRefs(ref, nodeRef);
+  useLoadingAnnouncement(nodeRef, loading, loadingLabel);
   const inert = disabled || loading;
   const softDisabled = loading || (disabled && focusableWhenDisabled);
   const Comp = asChild ? Slot : 'button';
@@ -68,6 +80,7 @@ export function Button({
       // A <button> inside a <form> submits by default; make the safe choice explicit unless asked otherwise.
       {...(asChild ? {} : { type: type ?? 'button' })}
       {...props}
+      ref={composedRef}
       className={cx('nt-button', className)}
       data-variant={variant}
       data-tone={tone}
@@ -94,4 +107,51 @@ export function Button({
       )}
     </Comp>
   );
+}
+
+/**
+ * Screen readers do not speak `aria-busy` on a button. When `loading` toggles while the button has focus, announce it:
+ * `loadingLabel` when it starts, the button's name when it ends. Both share an id, so a short load coalesces into the
+ * name alone instead of two messages.
+ */
+function useLoadingAnnouncement(nodeRef: { current: HTMLElement | null }, loading: boolean, loadingLabel: string) {
+  const id = useId();
+  const previous = useRef(loading);
+  useEffect(() => {
+    if (previous.current === loading) return;
+    previous.current = loading;
+    const node = nodeRef.current;
+    if (!node || node.ownerDocument.activeElement !== node) return;
+    const message = loading ? loadingLabel : accessibleName(node);
+    announce(message, { politeness: 'assertive', id: `nt-button-loading-${id}`, document: node.ownerDocument });
+  }, [loading, loadingLabel, nodeRef, id]);
+}
+
+/** A good-enough accessible name: `aria-label`, then `aria-labelledby`, then the text not hidden with `aria-hidden`. */
+function accessibleName(node: HTMLElement): string {
+  const label = node.getAttribute('aria-label')?.trim();
+  if (label) return label;
+  const labelledBy = node.getAttribute('aria-labelledby');
+  if (labelledBy) {
+    const text = labelledBy
+      .split(/\s+/)
+      .map((id) => node.ownerDocument.getElementById(id)?.textContent.trim() ?? '')
+      .filter(Boolean)
+      .join(' ');
+    if (text) return text;
+  }
+  const parts: string[] = [];
+  const walk = (parent: Node) => {
+    for (const child of parent.childNodes) {
+      if (child.nodeType === Node.TEXT_NODE) parts.push(child.textContent ?? '');
+      else if (isElement(child) && child.getAttribute('aria-hidden') !== 'true') walk(child);
+    }
+  };
+  walk(node);
+  return parts.join('').replace(/\s+/g, ' ').trim();
+}
+
+/** `nodeType`, not `instanceof`: a button inside an iframe has the iframe's `Element` class. */
+function isElement(node: Node): node is Element {
+  return node.nodeType === Node.ELEMENT_NODE;
 }

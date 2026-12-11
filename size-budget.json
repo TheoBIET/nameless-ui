@@ -4,13 +4,13 @@
     "avatar": 2500,
     "badge": 900,
     "breadcrumb": 1500,
-    "button": 1200,
+    "button": 2700,
     "card": 1000,
     "checkbox": 3000,
     "dialog": 6300,
     "field": 1300,
     "heading": 1100,
-    "icon-button": 1200,
+    "icon-button": 2800,
     "input": 1300,
     "link": 1400,
     "meter": 1500,
@@ -27,7 +27,7 @@
     "tooltip": 14900
   },
   "entries": {
-    "@getnothing/ui": 28000,
+    "@getnothing/ui": 32200,
     "@getnothing/ui/primitives": 22000,
     "@getnothing/ui/tokens": 3800
   },

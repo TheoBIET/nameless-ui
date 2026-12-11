@@ -19,7 +19,7 @@ submodules for development (ADR-017).
 ```text
 ui/
 ├── src/
-│   ├── utils/         cx, composeRefs, composeEventHandlers, useControllableState…
+│   ├── utils/         cx, composeRefs, composeEventHandlers, useControllableState, announce…
 │   ├── primitives/    headless, unstyled, accessible building blocks
 │   ├── components/    styled components, one folder each
 │   ├── tokens/        token source (TS) → generated tokens.css / tokens.json

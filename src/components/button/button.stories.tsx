@@ -1,7 +1,7 @@
 import { ArrowRightIcon, DownloadSimpleIcon, PlusIcon, TrashIcon } from '@getnothing/icons';
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import type { CSSProperties, ReactNode } from 'react';
-import { expect, fn, userEvent, within } from 'storybook/test';
+import { useState, type CSSProperties, type ReactNode } from 'react';
+import { expect, fn, userEvent, waitFor, within } from 'storybook/test';
 
 import { Button } from './button.tsx';
 
@@ -126,6 +126,36 @@ export const Loading: Story = {
     await userEvent.keyboard('{Enter}');
     await expect(args.onClick).not.toHaveBeenCalled();
     await expect(button).toHaveFocus();
+  },
+};
+
+function SaveButton() {
+  const [saving, setSaving] = useState(false);
+  const save = () => {
+    setSaving(true);
+    setTimeout(() => setSaving(false), 2000);
+  };
+  return (
+    <Button loading={saving} loadingLabel="Saving" onClick={save}>
+      Save
+    </Button>
+  );
+}
+
+/**
+ * Screen readers do not speak `aria-busy`. Press the button with a screen reader on: it says "Saving", then "Save" two
+ * seconds later, through the shared live announcer.
+ */
+export const LoadingAnnouncement: Story = {
+  render: () => <SaveButton />,
+  play: async ({ canvasElement }) => {
+    const button = within(canvasElement).getByRole('button', { name: 'Save' });
+    const region = () => document.querySelector('[data-nt-announcer] [aria-live="assertive"]');
+    await userEvent.click(button);
+    await expect(button).toHaveAttribute('aria-busy', 'true');
+    await waitFor(() => expect(region()).toHaveTextContent('Saving'));
+    await waitFor(() => expect(region()).toHaveTextContent('Save'), { timeout: 4000 });
+    await expect(button).not.toHaveAttribute('aria-busy');
   },
 };
 

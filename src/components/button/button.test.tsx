@@ -1,9 +1,11 @@
-import { render, screen } from '@testing-library/react';
+import { act, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { createRef } from 'react';
 import { renderToString } from 'react-dom/server';
-import { describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
+import { Portal } from '../../primitives/portal/portal.tsx';
+import { ANNOUNCER_ATTRIBUTE, announce, clearAnnouncer, mountAnnouncer } from '../../utils/announce.ts';
 import { Button } from './button.tsx';
 
 describe('Button', () => {
@@ -125,5 +127,123 @@ describe('Button', () => {
     const html = renderToString(<Button loading>Save</Button>);
     expect(html).toContain('nt-button');
     expect(html).toContain('aria-busy="true"');
+  });
+});
+
+describe('Button loading announcements', () => {
+  const assertive = () => document.querySelector(`[${ANNOUNCER_ATTRIBUTE}] [aria-live="assertive"]`)?.textContent ?? '';
+  // Long enough for the first-message delay, the clear-to-set gap and one interval.
+  const settle = () => act(() => vi.advanceTimersByTimeAsync(1500));
+
+  // A fresh announcer per test: timers created under fake timers do not survive the switch back to real ones.
+  beforeEach(() => {
+    for (const container of document.querySelectorAll(`[${ANNOUNCER_ATTRIBUTE}]`)) container.remove();
+  });
+
+  afterEach(() => {
+    clearAnnouncer();
+    vi.useRealTimers();
+  });
+
+  it('announces loadingLabel when loading starts on the focused button, then its name when it ends', async () => {
+    vi.useFakeTimers();
+    const { rerender } = render(
+      <Button loadingLabel="Saving" startIcon={<svg />}>
+        Save
+      </Button>,
+    );
+    screen.getByRole('button').focus();
+    rerender(
+      <Button loading loadingLabel="Saving" startIcon={<svg />}>
+        Save
+      </Button>,
+    );
+    await settle();
+    expect(assertive()).toBe('Saving');
+    rerender(
+      <Button loadingLabel="Saving" startIcon={<svg />}>
+        Save
+      </Button>,
+    );
+    await settle();
+    expect(assertive()).toBe('Save');
+  });
+
+  it('says "Loading" by default and uses aria-label for the name', async () => {
+    vi.useFakeTimers();
+    const { rerender } = render(<Button aria-label="Send message">→</Button>);
+    screen.getByRole('button').focus();
+    rerender(
+      <Button aria-label="Send message" loading>
+        →
+      </Button>,
+    );
+    await settle();
+    expect(assertive()).toBe('Loading');
+    rerender(<Button aria-label="Send message">→</Button>);
+    await settle();
+    expect(assertive()).toBe('Send message');
+  });
+
+  it('coalesces a load that ends before its start was spoken into the name alone', async () => {
+    vi.useFakeTimers();
+    mountAnnouncer();
+    await settle();
+    const spoken: string[] = [];
+    const region = document.querySelector(`[${ANNOUNCER_ATTRIBUTE}] [aria-live="assertive"]`)!;
+    const observer = new MutationObserver(() => region.textContent && spoken.push(region.textContent));
+    observer.observe(region, { childList: true, subtree: true, characterData: true });
+    // Another assertive message holds the region for the interval: both loading messages wait in the queue.
+    announce('Draft restored', { politeness: 'assertive' });
+    const { rerender } = render(<Button>Save</Button>);
+    screen.getByRole('button').focus();
+    rerender(<Button loading>Save</Button>);
+    rerender(<Button>Save</Button>);
+    await settle();
+    observer.disconnect();
+    expect(spoken).toEqual(['Draft restored', 'Save']);
+  });
+
+  it('stays silent when the button does not have focus, and on mount', async () => {
+    vi.useFakeTimers();
+    const { rerender } = render(<Button loading>Save</Button>);
+    await settle();
+    rerender(<Button>Save</Button>);
+    rerender(<Button loading>Save</Button>);
+    await settle();
+    expect(assertive()).toBe('');
+  });
+
+  it('announces from inside a portal and a theme scope', async () => {
+    vi.useFakeTimers();
+    const { rerender } = render(
+      <Portal>
+        <div data-nt-scope="">
+          <Button>Pay</Button>
+        </div>
+      </Portal>,
+    );
+    await act(() => vi.advanceTimersByTimeAsync(0));
+    screen.getByRole('button').focus();
+    rerender(
+      <Portal>
+        <div data-nt-scope="">
+          <Button loading>Pay</Button>
+        </div>
+      </Portal>,
+    );
+    await settle();
+    expect(assertive()).toBe('Loading');
+    expect(document.querySelector(`[data-nt-scope] [${ANNOUNCER_ATTRIBUTE}]`)).toBeNull();
+  });
+
+  it('still forwards the ref and composes it with asChild', () => {
+    const ref = createRef<HTMLButtonElement>();
+    render(
+      <Button ref={ref} asChild>
+        <a href="/x">Go</a>
+      </Button>,
+    );
+    expect(ref.current).toBeInstanceOf(HTMLAnchorElement);
   });
 });

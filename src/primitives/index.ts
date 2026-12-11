@@ -10,6 +10,7 @@ export { Separator } from './separator/separator.tsx';
 export type { SeparatorOrientation, SeparatorProps } from './separator/separator.tsx';
 export { Portal } from './portal/portal.tsx';
 export type { PortalProps } from './portal/portal.tsx';
+export { LiveAnnouncer } from './live-announcer/live-announcer.tsx';
 export { Presence, usePresence } from './presence/presence.tsx';
 export type { PresenceProps } from './presence/presence.tsx';
 export { FocusScope } from './focus-scope/focus-scope.tsx';
@@ -48,6 +49,19 @@ export * as DialogPrimitive from './dialog/index.ts';
 export * as AvatarPrimitive from './avatar/index.ts';
 
 // Hooks and helpers primitives are built from, public for custom components.
+export {
+  ANNOUNCER_ATTRIBUTE,
+  announce,
+  clearAnnouncer,
+  configureAnnouncer,
+  mountAnnouncer,
+} from '../utils/announce.ts';
+export type {
+  AnnounceOptions,
+  AnnouncePoliteness,
+  AnnouncerSettings,
+  ClearAnnouncerOptions,
+} from '../utils/announce.ts';
 export { BubbleInput } from '../utils/bubble-input.tsx';
 export type { BubbleInputProps } from '../utils/bubble-input.tsx';
 export { queryCollection } from '../utils/collection.ts';

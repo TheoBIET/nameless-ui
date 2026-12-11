@@ -185,3 +185,11 @@ export type {
 
 export { cx } from './utils/cx.ts';
 export type { ClassValue } from './utils/cx.ts';
+export { LiveAnnouncer } from './primitives/live-announcer/live-announcer.tsx';
+export { announce, clearAnnouncer, configureAnnouncer, mountAnnouncer } from './utils/announce.ts';
+export type {
+  AnnounceOptions,
+  AnnouncePoliteness,
+  AnnouncerSettings,
+  ClearAnnouncerOptions,
+} from './utils/announce.ts';

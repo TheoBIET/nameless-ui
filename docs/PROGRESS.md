@@ -9,6 +9,12 @@ pick up the thread.
   `low` / `high` / `optimum` resolved like `<meter>` into `data-state` optimum, suboptimal or critical, each non-optimum
   state with its own icon shape. Optional stacked `segments` described in text by `MeterLegend`, a separate list so
   ContextMeter (UIL-170) can put it in a Popover. Server-safe, tabular numbers, no tween under reduced motion.
+- Shared live announcer (UIL-162): `announce(message, { politeness, id })` speaks through two visually hidden regions,
+  polite and assertive, mounted once per document (`<LiveAnnouncer />` mounts them up front) and skipped by
+  `hideOthers`. Each region queues in order, one message per second at most (`configureAnnouncer`), replaces a queued
+  message with the same id, clears then sets so a repeat is spoken again, and drops the same text within 500 ms.
+  `Button` uses it: `loadingLabel` when `loading` starts on the focused button, its name when it ends. The AI
+  components (UIL-161) build on it; the VoiceOver and NVDA run is recorded in the pull request.
 - Progress, Spinner and Skeleton (0.14.0), all server-safe. Progress: linear `role="progressbar"`, determinate or
   indeterminate (no `value`), `getValueLabel` for `aria-valuetext`, `data-state` loading/complete/indeterminate, six
   tones, fills from the inline start. Spinner: `role="status"` with a visually hidden label (`null` = decorative).

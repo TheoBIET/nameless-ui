@@ -1,9 +1,11 @@
+import { ANNOUNCER_ATTRIBUTE } from './announce.ts';
 import { shared } from './shared.ts';
 
 /**
  * Hides everything outside `targets` from assistive technology (`aria-hidden="true"` on the siblings of each
  * ancestor, up to <body>). Nested calls are ref-counted. Returns an undo function. Elements added to the DOM later
- * (e.g. a popover portaled from inside a modal) are left untouched.
+ * (e.g. a popover portaled from inside a modal) are left untouched. Live regions and the shared announcer stay
+ * visible, so messages still reach the user while a modal is open.
  */
 const counts = shared('hide-others-counts.v1', () => new WeakMap<Element, number>());
 const original = shared('hide-others-original.v1', () => new WeakMap<Element, string | null>());
@@ -21,7 +23,7 @@ export function hideOthers(...targets: Element[]): () => void {
         if (!targets.includes(child)) walk(child);
         continue;
       }
-      if (child.matches('script, style, template, [aria-live]')) continue;
+      if (child.matches(`script, style, template, [aria-live], [${ANNOUNCER_ATTRIBUTE}]`)) continue;
       const count = counts.get(child) ?? 0;
       if (count === 0) original.set(child, child.getAttribute('aria-hidden'));
       counts.set(child, count + 1);
