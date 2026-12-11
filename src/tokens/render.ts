@@ -1,4 +1,4 @@
-import { allTokens, foundationTokens, semanticTokens } from './definitions.ts';
+import { allTokens } from './definitions.ts';
 import { LAYER, PREFIX, cssVar } from './prefix.ts';
 import type { ThemeDefinition, TokenDefinition } from './types.ts';
 
@@ -13,11 +13,49 @@ export const LAYER_ORDER = `@layer ${LAYER}.reset, ${LAYER}.tokens, ${LAYER}.the
  */
 export const SCOPE_SELECTOR = `:root, :host, [data-${PREFIX}-theme], [data-${PREFIX}-scope]`;
 
-function declarations(tokens: TokenDefinition[], indent: string): string {
-  return tokens.map((token) => `${indent}${cssVar(token.name)}: ${token.value};`).join('\n');
+/** A deprecated token with a replacement is an alias: it is never declared, its replacement reads it first. */
+function isAlias(token: TokenDefinition): boolean {
+  return token.deprecated?.replacement !== undefined;
 }
 
-export function renderTokensCss(): string {
+/**
+ * Old names per replacement, checked: the replacement must exist, must not be deprecated itself, and must share the
+ * tier and category of the old name (an alias cannot turn a length into a colour, ADR-020 §1).
+ */
+export function tokenAliases(tokens: TokenDefinition[] = allTokens): Map<string, string[]> {
+  const byName = new Map(tokens.map((token) => [token.name, token]));
+  const aliases = new Map<string, string[]>();
+  for (const token of tokens.filter(isAlias)) {
+    const name = token.deprecated?.replacement as string;
+    const target = byName.get(name);
+    if (!target) throw new Error(`Token "${token.name}" is deprecated for unknown token "${name}"`);
+    if (target.deprecated)
+      throw new Error(`Token "${token.name}" is deprecated for "${name}", which is deprecated too`);
+    if (target.tier !== token.tier || target.category !== token.category) {
+      throw new Error(`Token "${token.name}" and its replacement "${name}" must share tier and category`);
+    }
+    aliases.set(name, [...(aliases.get(name) ?? []), token.name]);
+  }
+  return aliases;
+}
+
+/** `var(--nt-old, <value>)`, nested when several old names lead to the same token. */
+function aliasedValue(name: string, value: string, aliases: Map<string, string[]>): string {
+  return (aliases.get(name) ?? []).reduceRight((fallback, old) => `var(${cssVar(old)}, ${fallback})`, value);
+}
+
+function declarations(tokens: TokenDefinition[], aliases: Map<string, string[]>, indent: string): string {
+  return tokens
+    .filter((token) => !isAlias(token))
+    .map((token) => `${indent}${cssVar(token.name)}: ${aliasedValue(token.name, token.value, aliases)};`)
+    .join('\n');
+}
+
+const tier = (tokens: TokenDefinition[], name: TokenDefinition['tier']): TokenDefinition[] =>
+  tokens.filter((token) => token.tier === name);
+
+export function renderTokensCss(tokens: TokenDefinition[] = allTokens): string {
+  const aliases = tokenAliases(tokens);
   return `${HEADER}
 ${LAYER_ORDER}
 
@@ -25,11 +63,11 @@ ${LAYER_ORDER}
   :root,
   :host {
     color-scheme: light;
-${declarations(foundationTokens, '    ')}
+${declarations(tier(tokens, 'foundation'), aliases, '    ')}
   }
 
   ${SCOPE_SELECTOR} {
-${declarations(semanticTokens, '    ')}
+${declarations(tier(tokens, 'semantic'), aliases, '    ')}
   }
 
   [data-${PREFIX}-mode='light'] {
@@ -57,16 +95,21 @@ ${declarations(semanticTokens, '    ')}
  * A theme re-declares every foundation token (its overrides on top of the defaults) so it is self-contained: nesting
  * `data-nt-theme="neutral"` inside another theme fully resets the subtree. Semantic overrides follow.
  */
-export function renderThemeCss(theme: ThemeDefinition): string {
-  const known = new Set(allTokens.map((token) => token.name));
+export function renderThemeCss(theme: ThemeDefinition, tokens: TokenDefinition[] = allTokens): string {
+  const foundationTokens = tier(tokens, 'foundation');
+  const known = new Map(tokens.map((token) => [token.name, token]));
   for (const name of Object.keys(theme.tokens)) {
-    if (!known.has(name)) throw new Error(`Theme "${theme.name}" sets unknown token "${name}"`);
+    const token = known.get(name);
+    if (!token) throw new Error(`Theme "${theme.name}" sets unknown token "${name}"`);
+    if (isAlias(token)) {
+      throw new Error(`Theme "${theme.name}" sets deprecated token "${name}": use "${token.deprecated?.replacement}"`);
+    }
   }
   const foundationNames = new Set(foundationTokens.map((token) => token.name));
-  const resolvedFoundation = foundationTokens.map((token): [string, string] => [
-    token.name,
-    theme.tokens[token.name] ?? token.value,
-  ]);
+  // Themes declare replacements plainly: inside a theme the theme wins, for old and new names alike.
+  const resolvedFoundation = foundationTokens
+    .filter((token) => !isAlias(token))
+    .map((token): [string, string] => [token.name, theme.tokens[token.name] ?? token.value]);
   const semanticOverrides = Object.entries(theme.tokens).filter(([name]) => !foundationNames.has(name));
   const lines = [...resolvedFoundation, ...semanticOverrides].map(([name, value]) => `    ${cssVar(name)}: ${value};`);
   const extra = theme.css ? `\n${theme.css.trim().replace(/^/gm, '  ')}\n` : '';
@@ -104,11 +147,13 @@ function tailwindName(token: TokenDefinition): string | undefined {
  * Tailwind v4 bridge. Import it after Tailwind: it loads the library inside Tailwind's `components` layer (above
  * preflight, below utilities) and exposes the tokens as utilities: `bg-nt-primary`, `rounded-nt-md`, `shadow-nt-lg`…
  */
-export function renderTailwindCss(): string {
-  const mapped = allTokens
+export function renderTailwindCss(tokens: TokenDefinition[] = allTokens): string {
+  tokenAliases(tokens);
+  const mapped = tokens
     .map((token) => [tailwindName(token), token] as const)
     .filter((entry): entry is readonly [string, TokenDefinition] => entry[0] !== undefined)
-    .map(([name, token]) => `  ${name}: var(${cssVar(token.name)});`);
+    // The old utility of a renamed token keeps working: it reads the replacement, which reads the old name first.
+    .map(([name, token]) => `  ${name}: var(${cssVar(token.deprecated?.replacement ?? token.name)});`);
   return `${HEADER}
 @import './styles.css' layer(components);
 
@@ -124,10 +169,11 @@ export interface TokensJson {
   tokens: Array<TokenDefinition & { cssVar: string }>;
 }
 
-export function renderTokensJson(): TokensJson {
+export function renderTokensJson(tokens: TokenDefinition[] = allTokens): TokensJson {
+  tokenAliases(tokens);
   return {
     prefix: PREFIX,
     layer: LAYER,
-    tokens: allTokens.map((token) => ({ ...token, cssVar: cssVar(token.name) })),
+    tokens: tokens.map((token) => ({ ...token, cssVar: cssVar(token.name) })),
   };
 }
