@@ -21,7 +21,7 @@ function record(politeness: 'polite' | 'assertive' = 'polite') {
   const spoken: string[] = [];
   const node = region(politeness);
   const observer = new MutationObserver(() => {
-    const text = node.textContent ?? '';
+    const text = node.textContent;
     if (spoken.at(-1) !== text) spoken.push(text);
   });
   observer.observe(node, { childList: true, characterData: true, subtree: true });

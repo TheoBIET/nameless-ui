@@ -135,7 +135,7 @@ function accessibleName(node: HTMLElement): string {
   if (labelledBy) {
     const text = labelledBy
       .split(/\s+/)
-      .map((id) => node.ownerDocument.getElementById(id)?.textContent?.trim() ?? '')
+      .map((id) => node.ownerDocument.getElementById(id)?.textContent.trim() ?? '')
       .filter(Boolean)
       .join(' ');
     if (text) return text;
@@ -143,11 +143,15 @@ function accessibleName(node: HTMLElement): string {
   const parts: string[] = [];
   const walk = (parent: Node) => {
     for (const child of parent.childNodes) {
-      // nodeType, not instanceof: a button inside an iframe has the iframe's Node and Element classes.
-      if (child.nodeType === 3) parts.push(child.textContent ?? '');
-      else if (child.nodeType === 1 && (child as Element).getAttribute('aria-hidden') !== 'true') walk(child);
+      if (child.nodeType === Node.TEXT_NODE) parts.push(child.textContent ?? '');
+      else if (isElement(child) && child.getAttribute('aria-hidden') !== 'true') walk(child);
     }
   };
   walk(node);
   return parts.join('').replace(/\s+/g, ' ').trim();
+}
+
+/** `nodeType`, not `instanceof`: a button inside an iframe has the iframe's `Element` class. */
+function isElement(node: Node): node is Element {
+  return node.nodeType === Node.ELEMENT_NODE;
 }

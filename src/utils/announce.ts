@@ -138,6 +138,7 @@ function ensureAnnouncer(doc: Document): Announcer | undefined {
   const existing = announcers.get(doc);
   if (existing?.root.isConnected) return existing;
   if (existing) for (const politeness of POLITENESS) resetRegion(existing.regions[politeness], true);
+  // oxlint-disable-next-line typescript/no-unnecessary-condition -- a script in <head> runs before <body> exists
   if (!doc.body) return undefined;
 
   // A container left by a copy of the library whose state we cannot see would duplicate every region: drop it.
