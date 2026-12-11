@@ -5,6 +5,10 @@ pick up the thread.
 
 ## 2026-12-11
 
+- EmptyState (0.21.0): icon tile, title, one line of text, up to two actions; `inline` (table, list, chart plot area)
+  and `page` variants. `EmptyStateTitle` takes `level` (default 2) or `asChild` with a `<p>` out of the outline. No live
+  region: the consumer announces an emptied result with `announce()`. Server-safe parts, no context. Feeds UIL-101's
+  empty-state block and the charts package (UIL-147).
 - Feed primitive (UIL-164): headless APG Feed as `FeedPrimitive` (`Root`, `Article`, `Label`, `Description`).
   `role="feed"` with `article`s carrying `aria-posinset` / `aria-setsize` (`-1` when unknown) and named and described
   by their parts; `busy` sets `aria-busy`; never a live region. Page Down / Page Up between articles (no wrap, the
