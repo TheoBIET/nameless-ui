@@ -1,5 +1,5 @@
 import type { ComponentMeta } from '../types.ts';
-import { checkDeprecation, checkDeprecations, compareVersions } from './validate.ts';
+import { checkDeprecation, checkDeprecations, compareVersions, earliestRemoval } from './validate.ts';
 
 const deprecation = { since: '0.12.0', removeIn: '0.13.0', reason: 'Renamed.' };
 
@@ -47,6 +47,13 @@ describe('compareVersions', () => {
   });
 });
 
+describe('earliestRemoval', () => {
+  it('is the next minor in 0.x and the next major from 1.0', () => {
+    expect(earliestRemoval('0.11.3')).toBe('0.12.0');
+    expect(earliestRemoval('1.4.0')).toBe('2.0.0');
+  });
+});
+
 describe('checkDeprecation', () => {
   const run = (value: unknown, known: string[] = []): string[] => {
     const problems: string[] = [];
@@ -63,8 +70,15 @@ describe('checkDeprecation', () => {
       'here: `deprecated.since` must be a semver string, got "soon"',
     ]);
     expect(run({ since: '0.13.0', removeIn: '0.13.0', reason: 'x' })).toEqual([
-      'here: `deprecated.removeIn` (0.13.0) must come after `deprecated.since` (0.13.0)',
+      'here: `deprecated.removeIn` (0.13.0) must be 0.14.0 or later, for `since` 0.13.0 (ADR-020 §4)',
     ]);
+    expect(run({ since: '0.13.0', removeIn: '0.13.2', reason: 'x' })).toEqual([
+      'here: `deprecated.removeIn` (0.13.2) must be 0.14.0 or later, for `since` 0.13.0 (ADR-020 §4)',
+    ]);
+    expect(run({ since: '1.2.0', removeIn: '1.9.0', reason: 'x' })).toEqual([
+      'here: `deprecated.removeIn` (1.9.0) must be 2.0.0 or later, for `since` 1.2.0 (ADR-020 §4)',
+    ]);
+    expect(run({ since: '1.2.0', removeIn: '2.0.0', reason: 'x' })).toEqual([]);
     expect(run({ ...deprecation, reason: ' ' })).toEqual(['here: `deprecated.reason` must be a non-empty string']);
     expect(run({ ...deprecation, replacement: 'hue' }, ['tone'])).toEqual([
       'here: `deprecated.replacement` "hue" does not exist',

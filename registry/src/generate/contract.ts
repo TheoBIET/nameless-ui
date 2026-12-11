@@ -10,7 +10,7 @@ import type { ComponentMeta, Deprecation } from '../types.ts';
 import { REPO_ROOT, SRC } from './discover.ts';
 import { buildRegistry } from './registry.ts';
 import { exportedValueNames } from './source.ts';
-import { compareVersions } from './validate.ts';
+import { compareVersions, earliestRemoval } from './validate.ts';
 
 export const CONTRACT_PATH = join(REPO_ROOT, 'registry', 'contract.json');
 
@@ -46,8 +46,11 @@ export interface Contract {
   entries: Record<string, ContractEntry>;
 }
 
-/** Kinds that have a `deprecated` field in a source of truth: removing one that was never deprecated is refused. */
-const DEPRECATABLE = new Set<ContractKind>(['component', 'part', 'prop', 'data', 'class', 'token', 'component-token']);
+/**
+ * Kinds that have a `deprecated` field in a source of truth: removing one that was never deprecated is refused. A part
+ * class has none (`PartMeta.className` holds one class), so renaming it is breaking only, like a data value.
+ */
+const DEPRECATABLE = new Set<ContractKind>(['component', 'part', 'prop', 'data', 'token', 'component-token']);
 /** `a | b | c`: a closed list of values. Anything else (`present when disabled`) is a presence attribute. */
 const VALUE_LIST = /^[a-z0-9-]+(?:\s*\|\s*[a-z0-9-]+)*$/;
 const ENTRY_POINTS: Array<[string, string]> = [
@@ -278,15 +281,27 @@ export function checkContract({ base, head, changesets, version }: ContractCheck
   const deprecated: string[] = [];
   const tooEarly: string[] = [];
   const neverDeprecated: string[] = [];
+  const badWindow: string[] = [];
   const release = nextVersion(version, changesets);
 
-  // A removed component takes its parts, props and registry id with it: report the topmost removal only.
+  // A removed or demoted component takes its parts, props and registry id with it: report the topmost one only.
   const gone = new Set(Object.keys(base.entries).filter((key) => !head.entries[key]));
+  const demoted = new Set(
+    Object.keys(base.entries).filter(
+      (key) => base.entries[key]?.status !== 'experimental' && head.entries[key]?.status === 'experimental',
+    ),
+  );
   for (const [key, before] of Object.entries(base.entries)) {
-    if (before.status === 'experimental') continue;
     const after = head.entries[key];
+    const covered = before.parent !== undefined && (gone.has(before.parent) || demoted.has(before.parent));
+    // Exemption rests on the base status only: going back to experimental is itself a breaking change.
+    if (before.status === 'experimental') {
+      if (!after && !covered)
+        notices.push(`${key}: experimental entry removed — the changeset should say so in a \`**Breaking:**\` line`);
+      continue;
+    }
     if (!after) {
-      if (before.parent && gone.has(before.parent)) continue;
+      if (covered) continue;
       removed.push(key);
       const deprecation = effectiveDeprecation(base, key);
       if (deprecation && compareVersions(release, deprecation.removeIn) < 0)
@@ -294,8 +309,24 @@ export function checkContract({ base, head, changesets, version }: ContractCheck
       else if (!deprecation && DEPRECATABLE.has(before.kind)) neverDeprecated.push(key);
       continue;
     }
-    if (after.status === 'experimental') continue;
-    if (!before.deprecated && after.deprecated) deprecated.push(key);
+    if (after.status === 'experimental') {
+      if (!covered) breaking.push(`${key}: status ${JSON.stringify(before.status)} → "experimental"`);
+      continue;
+    }
+    if (!before.deprecated && after.deprecated) {
+      deprecated.push(key);
+      // The window counts from the release that ships the warning (ADR-020 §4): `since` must be that release.
+      const { since, removeIn } = after.deprecated;
+      if (since !== release) badWindow.push(`${key}: \`since\` is ${since}, but this change releases ${release}`);
+      else if (compareVersions(removeIn, earliestRemoval(since)) < 0)
+        badWindow.push(`${key}: \`removeIn\` is ${removeIn}, the earliest allowed is ${earliestRemoval(since)}`);
+    } else if (before.deprecated && after.deprecated) {
+      const { since, removeIn } = before.deprecated;
+      if (after.deprecated.since !== since || compareVersions(after.deprecated.removeIn, removeIn) < 0)
+        badWindow.push(
+          `${key}: a shipped deprecation keeps its \`since\` (${since}) and may only push \`removeIn\` (${removeIn}) later`,
+        );
+    }
     const was = before.detail ?? {};
     const now = after.detail ?? {};
     const changed = [...new Set([...Object.keys(was), ...Object.keys(now)])].filter((name) => was[name] !== now[name]);
@@ -326,6 +357,9 @@ export function checkContract({ base, head, changesets, version }: ContractCheck
     errors.push(
       `stable entries removed without a deprecation window: deprecate them first, with a \`deprecated\` field (ADR-020 §4):\n${list(neverDeprecated)}`,
     );
+  }
+  if (badWindow.length > 0) {
+    errors.push(`deprecation window not tied to the release (ADR-020 §4):\n${list(badWindow)}`);
   }
   if (deprecated.length > 0) {
     const ok = marked('**Deprecated:**').some((changeset) => changeset.bump !== 'patch');

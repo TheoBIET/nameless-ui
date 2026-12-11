@@ -44,6 +44,15 @@ export function compareVersions(a: string, b: string): number {
 }
 
 /**
+ * The first version allowed to remove something deprecated in `since` (ADR-020 §4): the next minor in 0.x, the next
+ * major from 1.0. The three months the policy also asks for from 1.0 are checked by the reviewer, not here.
+ */
+export function earliestRemoval(since: string): string {
+  const [major = 0, minor = 0] = (since.split(/[-+]/)[0] ?? since).split('.').map(Number);
+  return major === 0 ? `0.${minor + 1}.0` : `${major + 1}.0.0`;
+}
+
+/**
  * Checks one `deprecated` field (ADR-020 §2): semver `since` before `removeIn`, a reason, and a `replacement` that is
  * one of `known` (the names of the same scope) when given.
  */
@@ -66,8 +75,14 @@ export function checkDeprecation(
     if (typeof value !== 'string' || !SEMVER.test(value))
       problems.push(`${where}: \`deprecated.${key}\` must be a semver string, got ${JSON.stringify(value)}`);
   }
-  if (SEMVER.test(String(since)) && SEMVER.test(String(removeIn)) && compareVersions(since, removeIn) >= 0)
-    problems.push(`${where}: \`deprecated.removeIn\` (${removeIn}) must come after \`deprecated.since\` (${since})`);
+  if (
+    SEMVER.test(String(since)) &&
+    SEMVER.test(String(removeIn)) &&
+    compareVersions(removeIn, earliestRemoval(since)) < 0
+  )
+    problems.push(
+      `${where}: \`deprecated.removeIn\` (${removeIn}) must be ${earliestRemoval(since)} or later, for \`since\` ${since} (ADR-020 §4)`,
+    );
   if (typeof reason !== 'string' || reason.trim() === '')
     problems.push(`${where}: \`deprecated.reason\` must be a non-empty string`);
   if (replacement !== undefined && !known.includes(replacement))

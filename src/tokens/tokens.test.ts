@@ -134,6 +134,24 @@ describe('deprecated tokens (ADR-020)', () => {
     expect(() => renderThemeCss(theme, renamed)).toThrow(/deprecated token "radius-surface": use "radius-panel"/);
   });
 
+  it('keeps overrides of an old name working under a theme, which re-declares the replacement', () => {
+    const foundation = (name: string, extra: Partial<TokenDefinition> = {}): TokenDefinition =>
+      token(name, { tier: 'foundation', ...extra });
+    const tokens = [
+      foundation('radius-base', { value: '12px' }),
+      foundation('radius-round', { deprecated: { ...deprecation, replacement: 'radius-base' } }),
+      token('radius-panel', { value: '12px' }),
+      token('radius-surface', { deprecated: { ...deprecation, replacement: 'radius-panel' } }),
+    ];
+    const plain = { name: 'plain', label: 'Plain', description: 'Defaults', tokens: {} };
+    expect(renderThemeCss(plain, tokens)).toContain('--nt-radius-base: var(--nt-radius-round, 12px);');
+    const themed = { ...plain, tokens: { 'radius-base': '2px', 'radius-panel': '4px' } };
+    const css = renderThemeCss(themed, tokens);
+    expect(css).toContain('--nt-radius-base: var(--nt-radius-round, 2px);');
+    expect(css).toContain('--nt-radius-panel: var(--nt-radius-surface, 4px);');
+    expect(css).not.toContain('--nt-radius-round:');
+  });
+
   it('rejects an alias to an unknown, deprecated or different kind of token', () => {
     const old = (replacement: string, extra: Partial<TokenDefinition> = {}): TokenDefinition =>
       token('radius-old', { deprecated: { ...deprecation, replacement }, ...extra });

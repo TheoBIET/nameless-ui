@@ -105,13 +105,17 @@ export function renderThemeCss(theme: ThemeDefinition, tokens: TokenDefinition[]
       throw new Error(`Theme "${theme.name}" sets deprecated token "${name}": use "${token.deprecated?.replacement}"`);
     }
   }
+  const aliases = tokenAliases(tokens);
   const foundationNames = new Set(foundationTokens.map((token) => token.name));
-  // Themes declare replacements plainly: inside a theme the theme wins, for old and new names alike.
   const resolvedFoundation = foundationTokens
     .filter((token) => !isAlias(token))
     .map((token): [string, string] => [token.name, theme.tokens[token.name] ?? token.value]);
   const semanticOverrides = Object.entries(theme.tokens).filter(([name]) => !foundationNames.has(name));
-  const lines = [...resolvedFoundation, ...semanticOverrides].map(([name, value]) => `    ${cssVar(name)}: ${value};`);
+  // The theme layer beats the tokens layer on the same element, so a replacement re-declared here reads its old names
+  // first too: an app's override of an old name keeps working under a theme (ADR-020 §5).
+  const lines = [...resolvedFoundation, ...semanticOverrides].map(
+    ([name, value]) => `    ${cssVar(name)}: ${aliasedValue(name, value, aliases)};`,
+  );
   const extra = theme.css ? `\n${theme.css.trim().replace(/^/gm, '  ')}\n` : '';
   return `${HEADER}
 ${LAYER_ORDER}

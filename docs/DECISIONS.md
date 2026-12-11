@@ -190,7 +190,8 @@ interface Deprecation {
 ```
 
 - **Experimental** components are outside the policy: they may break in any minor, with a `**Breaking:**` line in
-  the changeset and no deprecation window. A component becomes `stable` only through a changeset that says so.
+  the changeset and no deprecation window. A component becomes `stable` only through a changeset that says so, and
+  going back from `stable` or `deprecated` to `experimental` is itself a breaking change.
 - **Deprecated** items keep working until `removeIn`. The registry index, the docs page, `llms*.txt` and the MCP answers
   show them as deprecated with their replacement, so agents stop generating them.
 
@@ -215,29 +216,33 @@ minor; a `major` changeset would jump to `1.0.0` and is never used before 1.0 is
   warning.
 - **From 1.0:** an item deprecated in `X.y` can be removed in `(X+1).0` at the earliest, and no sooner than three months
   after the deprecation shipped. Removals are batched into majors.
+- The window counts from the release that ships the warning: a new deprecation's `since` is the version the change
+  releases, and `removeIn` is at least the earliest removal above. A shipped deprecation keeps its `since`, and its
+  `removeIn` may only move later. CI checks all of this; the three months from 1.0 are checked by the reviewer.
 - Removing something that was never deprecated is allowed only for experimental components and for changes that cannot
-  be aliased (renaming a `data-*` value), and then always counts as breaking.
+  be aliased (renaming a `data-*` value or a part class), and then always counts as breaking.
 
 ### 5. Aliases and warnings, per contract
 
-| Contract           | Alias during the window                                                                            | Warning                                                                |
-| ------------------ | -------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------- |
-| Export, part       | `export const Old = New` with JSDoc `@deprecated`                                                  | editor strikethrough; dev-only `console.warn`, once per name           |
-| Prop               | old prop still read and mapped to the new one; JSDoc `@deprecated`                                 | dev-only `console.warn`, once per name                                 |
-| Token              | generated: `--nt-new: var(--nt-old, <value>)`; the Tailwind bridge keeps the old utility           | `tokens.json` flag; docs, MCP and a CLI check list uses in project CSS |
-| Component token    | same pattern at the top of the component CSS                                                       | same                                                                   |
-| `data-*` attribute | both attributes rendered                                                                           | docs and changeset only                                                |
-| `data-*` value     | none possible (one attribute holds one value): breaking, batched into a major                      | —                                                                      |
-| Part class         | both classes rendered                                                                              | docs and changeset only                                                |
-| Registry id        | `r/<old>.json` kept with `"deprecated": { replacement }`; `nothing add <old>` installs the new one | CLI warning                                                            |
+| Contract           | Alias during the window                                                                             | Warning                                                                |
+| ------------------ | --------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------- |
+| Export, part       | `export const Old = New` with JSDoc `@deprecated`                                                   | editor strikethrough; dev-only `console.warn`, once per name           |
+| Prop               | old prop still read and mapped to the new one; JSDoc `@deprecated`                                  | dev-only `console.warn`, once per name                                 |
+| Token              | generated: `--nt-new: var(--nt-old, <value>)`; the Tailwind bridge keeps the old utility            | `tokens.json` flag; docs, MCP and a CLI check list uses in project CSS |
+| Component token    | same pattern at the top of the component CSS                                                        | same                                                                   |
+| `data-*` attribute | both attributes rendered                                                                            | docs and changeset only                                                |
+| `data-*` value     | none possible (one attribute holds one value): breaking, batched into a major                       | —                                                                      |
+| Part class         | none yet (`className` holds one class, with no `deprecated` field): breaking, like a `data-*` value | docs and changeset only                                                |
+| Registry id        | `r/<old>.json` kept with `"deprecated": { replacement }`; `nothing add <old>` installs the new one  | CLI warning                                                            |
 
 Dev-only warnings go through one helper, `warnDeprecated(key, message)`, guarded by
 `process.env.NODE_ENV !== 'production'` and deduplicated per key, so production bundles drop them.
 
 **Token alias direction.** CSS cannot alias both ways (`--a: var(--b); --b: var(--a)` is a cycle and both become
 invalid). The generated alias keeps **overrides** of the old token working (`:root { --nt-old: … }` still themes
-every component); CSS that **reads** `var(--nt-old)` gets nothing once the library stops declaring it, so the
-changeset lists such reads under Migration and the CLI check finds them.
+every component, under a theme too: a theme re-declares the replacement with the same `var(--nt-old, <theme value>)`);
+CSS that **reads** `var(--nt-old)` gets nothing once the library stops declaring it, so the changeset lists such reads
+under Migration and the CLI check finds them.
 
 ### 6. Changelog format
 
@@ -264,14 +269,15 @@ Markers: `**Breaking:**`, `**Deprecated:**`. `Migration:` is required after eith
   (exports, parts, props, callbacks, data attributes and values, part classes, tokens with tier and unit, component
   tokens, theme names, subpath exports, registry ids), each with its status and `deprecated` field. It is committed,
   and CI fails when it is stale, like `tokens.css` today.
-- `scripts/check-contract.ts` compares the snapshot with the one on the base branch (`git show origin/main:…`):
+- `registry/scripts/contract.ts --check` compares the snapshot with the base branch's (details under
+  _Implementation_):
   - a name removed or renamed from a stable contract needs a pending `.changeset/*.md` for `@getnothing/ui` with the
     bump of §3 and a `**Breaking:**` marker; a deprecated name may only go once its `removeIn` is reached;
-  - a newly deprecated name needs a `**Deprecated:**` changeset;
-  - experimental components are skipped.
+  - a newly deprecated name needs a `**Deprecated:**` changeset and a window tied to its release (§4);
+  - entries that are experimental on the base branch are skipped.
 - `validate.ts` accepts `status: 'deprecated'`, requires a valid `deprecated` field whenever an item is deprecated,
-  checks that `replacement` exists and that `since < removeIn`, and the registry index and `docs/COMPONENTS.md` show the
-  status.
+  checks that `replacement` exists and that `removeIn` leaves the window of §4, and the registry index and
+  `docs/COMPONENTS.md` show the status.
 
 ### Decisions (maintainer, 2026-12-11)
 
@@ -298,15 +304,17 @@ Markers: `**Breaking:**`, `**Deprecated:**`. `Migration:` is required after eith
   `PropMeta`, `DataAttributeMeta`, component tokens and `TokenDefinition` take an optional `deprecated` field;
   `PartMeta` takes an optional `className`.
 - **Validation** (`registry/src/generate/validate.ts`): `status: 'deprecated'` if and only if a `deprecated` field;
-  `since` and `removeIn` semver with `since < removeIn`; a non-empty `reason`; `replacement` names something in the
+  `since` and `removeIn` semver with `removeIn` at least `earliestRemoval(since)` (next minor in 0.x, next major
+  from 1.0); a non-empty `reason`; `replacement` names something in the
   same scope (another component, part, prop of the part, attribute of the part, component token). A `className` must
   be `nt-<slug>` or `nt-<slug>-<part>` and be styled in the component CSS.
 - **Tokens** (`src/tokens/render.ts`). A deprecated token **with** a replacement is no longer declared: its
   replacement reads it first (`--nt-new: var(--nt-old, <value>)`, nested when several old names lead to one token),
   the Tailwind bridge keeps the old utility on the replacement, and `tokens.json` lists it with its `deprecated` field.
   Replacement and old name share tier and category. A deprecated token **without** a replacement stays declared.
-  Themes must set the new name (an old name throws); inside a theme the theme's value wins for both names, as it
-  already did for every token. The library's own CSS may not read a renamed token (a test scans `src/**/*.css`).
+  Themes must set the new name (an old name throws) and re-declare it as `var(--nt-old, <theme value>)`, because the
+  theme layer beats the tokens layer on the same element: an app's override of the old name keeps working under a
+  theme, as the new name's does. The library's own CSS may not read a renamed token (a test scans `src/**/*.css`).
 - **Catalogue.** `r/index.json` carries a deprecated component's `deprecated` field; `llms.txt`, `llms-full.txt` and
   the docs component page mark deprecated components, parts, props, data attributes and component tokens with their
   replacement.
@@ -317,13 +325,18 @@ Markers: `**Breaking:**`, `**Deprecated:**`. `Migration:` is required after eith
 - **Check** (`registry/scripts/contract.ts --check`, run by `check-types`, so by CI): the committed snapshot must be
   up to date; then it is compared with the base branch's: the pull request's base on GitHub Actions (fetched), else
   `origin/main`, or `$CONTRACT_BASE` (`none` skips). Only changesets added by the change count. Rules:
+  - exemption rests on the base status only: an entry experimental on the base branch is skipped (its removal is
+    printed as a notice asking for the `**Breaking:**` line); a stable or deprecated entry going back to
+    `experimental` is breaking, reported on the topmost entry;
   - a stable entry removed, a prop made required, or a token changing tier or category needs a changeset for
     `@getnothing/ui` marked `**Breaking:**` with at least a `minor` bump (0.x) or a `major` (from 1.0);
   - a removed entry that was deprecated (itself or a parent) needs the release version to reach its `removeIn`;
-  - a removed component, part, prop, data attribute, part class, token or component token that was never deprecated
-    is refused (§4); data values, which cannot be aliased, only need the `**Breaking:**` changeset, and so do exports
-    that are not parts, themes and subpaths, which have no `deprecated` field in a source of truth yet;
-  - a new deprecation needs a `minor` changeset marked `**Deprecated:**`;
+  - a removed component, part, prop, data attribute, token or component token that was never deprecated is refused
+    (§4); data values and part classes, which cannot be aliased, only need the `**Breaking:**` changeset, and so do
+    exports that are not parts, themes and subpaths, which have no `deprecated` field in a source of truth yet;
+  - a new deprecation needs a `minor` changeset marked `**Deprecated:**`, `since` equal to the version the change
+    releases (`nextVersion` of the added changesets) and `removeIn` at least `earliestRemoval(since)`; a shipped
+    deprecation may not change `since` nor move `removeIn` earlier;
   - a marked changeset needs a `Migration:` list;
   - other detail changes (a prop type or default) are printed as notices for the reviewer, not failures.
 - **Not done here:** the CLI parts (deprecated registry ids, `nothing add <old>`, the project CSS check) and filling

@@ -134,14 +134,79 @@ describe('checkContract (ADR-020 §7)', () => {
     expect(check(head, [breaking()]).errors).toEqual([]);
   });
 
-  it('ignores experimental components', () => {
-    expect(check(without('component sheet', 'part sheet/SheetContent')).errors).toEqual([]);
+  it('lets a part class go without a deprecation (it has no deprecated field), with a breaking changeset', () => {
+    const withClass = contract({
+      ...base.entries,
+      'class dialog/DialogContent .nt-dialog-content': {
+        kind: 'class',
+        status: 'stable',
+        parent: 'part dialog/DialogContent',
+      },
+    });
+    const run = (changesets: Changeset[]) =>
+      checkContract({ base: withClass, head: base, changesets, version: '0.11.2' }).errors;
+    expect(run([])).not.toEqual([]);
+    expect(run([breaking()])).toEqual([]);
+  });
+
+  it('lets experimental components break, with a notice asking for the Breaking line', () => {
+    const result = check(without('component sheet', 'part sheet/SheetContent'));
+    expect(result.errors).toEqual([]);
+    expect(result.notices).toEqual([
+      'component sheet: experimental entry removed — the changeset should say so in a `**Breaking:**` line',
+    ]);
+  });
+
+  it('treats a stable component going back to experimental as breaking, and still checks it', () => {
+    const head = contract(
+      Object.fromEntries(
+        Object.entries(base.entries).map(([key, entry]) => {
+          const demoted = entry.status === 'stable' && key.includes('dialog');
+          const next: ContractEntry = demoted ? { ...entry, status: 'experimental' } : entry;
+          return [key, key.startsWith('prop ') ? { ...next, detail: { ...next.detail, required: true } } : next];
+        }),
+      ),
+    );
+    const result = check(head);
+    expect(result.errors.join('\n')).toMatch(
+      /without a `minor` changeset marked `\*\*Breaking:\*\*`[\s\S]*component dialog: status "stable" → "experimental"/,
+    );
+    expect(result.errors.join('\n')).not.toMatch(/DialogContent/);
+    expect(check(head, [breaking()]).errors).toEqual([]);
+  });
+
+  it('ties a new deprecation to the release that ships it, with the minimum window', () => {
+    const deprecate = (value: typeof deprecation): Contract =>
+      contract({
+        ...base.entries,
+        'token --nt-radius-panel': { ...base.entries['token --nt-radius-panel']!, deprecated: value },
+      });
+    const minor = changeset('minor', '**Deprecated:** `--nt-radius-panel`.\n\nMigration:\n\n- nothing to do yet');
+    const early = check(deprecate({ ...deprecation, since: '0.11.0', removeIn: '0.12.0' }), [minor]);
+    expect(early.errors.join('\n')).toMatch(/`since` is 0\.11\.0, but this change releases 0\.12\.0/);
+    const short = check(deprecate({ ...deprecation, since: '0.12.0', removeIn: '0.12.1' }), [minor]);
+    expect(short.errors.join('\n')).toMatch(/`removeIn` is 0\.12\.1, the earliest allowed is 0\.13\.0/);
+    expect(check(deprecate({ ...deprecation, since: '0.12.0', removeIn: '0.13.0' }), [minor]).errors).toEqual([]);
+  });
+
+  it('refuses to shorten a shipped deprecation', () => {
+    const head = contract({
+      ...base.entries,
+      'token --nt-radius-surface': {
+        ...base.entries['token --nt-radius-surface']!,
+        deprecated: { ...deprecation, removeIn: '0.11.5', replacement: 'radius-panel' },
+      },
+    });
+    expect(check(head).errors.join('\n')).toMatch(/may only push `removeIn` \(0\.12\.0\) later/);
   });
 
   it('requires a Deprecated changeset for a new deprecation', () => {
     const head = contract({
       ...base.entries,
-      'token --nt-radius-panel': { ...base.entries['token --nt-radius-panel']!, deprecated: deprecation },
+      'token --nt-radius-panel': {
+        ...base.entries['token --nt-radius-panel']!,
+        deprecated: { ...deprecation, since: '0.12.0', removeIn: '0.13.0' },
+      },
     });
     expect(check(head).errors.join('\n')).toMatch(
       /deprecated without a `minor` changeset marked `\*\*Deprecated:\*\*`/,
