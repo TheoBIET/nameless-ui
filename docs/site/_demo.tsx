@@ -1,4 +1,5 @@
 // The home's live demo: the specimen re-themes in place, and the readout reports the tokens it resolved.
+import { useI18n } from '@getnothing/docs';
 import {
   Badge,
   Button,
@@ -29,6 +30,60 @@ import '../../dist/themes/neo-brutalist.css';
 import '../../dist/themes/editorial.css';
 import './_demo.css';
 
+const en = {
+  theme: 'Theme',
+  dark: 'Dark',
+  mode: (dark: boolean): string => (dark ? 'dark' : 'light'),
+  projectName: 'Project name',
+  projectHint: 'Shown in the header of every page.',
+  publishLlms: 'Publish llms.txt',
+  ready: 'ready',
+  preview: 'Preview',
+  dialogTitle: 'Publish getnothing?',
+  dialogDescription: 'Focus stays in this dialog until you close it.',
+  dialogBody: 'Escape, the Cancel button or a click outside closes it and returns focus.',
+  cancel: 'Cancel',
+  publish: 'Publish',
+  save: 'Save',
+};
+type Copy = typeof en;
+
+const fr: Copy = {
+  theme: 'Thème',
+  dark: 'Sombre',
+  mode: (dark) => (dark ? 'sombre' : 'clair'),
+  projectName: 'Nom du projet',
+  projectHint: 'Affiché dans l’en-tête de chaque page.',
+  publishLlms: 'Publier llms.txt',
+  ready: 'prêt',
+  preview: 'Aperçu',
+  dialogTitle: 'Publier getnothing ?',
+  dialogDescription: 'Le focus reste dans cette boîte de dialogue jusqu’à ce que vous la fermiez.',
+  dialogBody: 'Escape, le bouton Annuler ou un clic à l’extérieur la ferme et rend le focus.',
+  cancel: 'Annuler',
+  publish: 'Publier',
+  save: 'Enregistrer',
+};
+
+const es: Copy = {
+  theme: 'Tema',
+  dark: 'Oscuro',
+  mode: (dark) => (dark ? 'oscuro' : 'claro'),
+  projectName: 'Nombre del proyecto',
+  projectHint: 'Se muestra en la cabecera de cada página.',
+  publishLlms: 'Publicar llms.txt',
+  ready: 'listo',
+  preview: 'Vista previa',
+  dialogTitle: '¿Publicar getnothing?',
+  dialogDescription: 'El foco se queda en este diálogo hasta que lo cierres.',
+  dialogBody: 'Escape, el botón Cancelar o un clic fuera lo cierra y devuelve el foco.',
+  cancel: 'Cancelar',
+  publish: 'Publicar',
+  save: 'Guardar',
+};
+
+const COPY = { en, fr, es };
+
 const THEMES = ['site', 'neutral', 'editorial', 'neo-brutalist'] as const;
 type Theme = (typeof THEMES)[number];
 
@@ -43,6 +98,7 @@ function hex(color: string): string {
 }
 
 export default function Demo() {
+  const copy = COPY[useI18n().locale];
   const [theme, setTheme] = useState<Theme>('site');
   const [dark, setDark] = useState(false);
   const [primary, setPrimary] = useState('');
@@ -75,7 +131,7 @@ export default function Demo() {
     >
       <div className="ui-demo-controls">
         <div data-nd-part="1">
-          <TabsList aria-label="Theme">
+          <TabsList aria-label={copy.theme}>
             {THEMES.map((name) => (
               <TabsTrigger key={name} value={name}>
                 {name}
@@ -85,7 +141,7 @@ export default function Demo() {
         </div>
         <div data-nd-part="2" className="ui-demo-mode">
           <Switch id="ui-demo-dark" checked={dark} onCheckedChange={setDark} size="sm" />
-          <label htmlFor="ui-demo-dark">Dark</label>
+          <label htmlFor="ui-demo-dark">{copy.dark}</label>
         </div>
       </div>
 
@@ -100,15 +156,15 @@ export default function Demo() {
           >
             <div className="ui-demo-form">
               <Field>
-                <FieldLabel>Project name</FieldLabel>
+                <FieldLabel>{copy.projectName}</FieldLabel>
                 <Input defaultValue="getnothing" />
-                <FieldDescription>Shown in the header of every page.</FieldDescription>
+                <FieldDescription>{copy.projectHint}</FieldDescription>
               </Field>
               <div className="ui-demo-row">
                 <Checkbox id="ui-demo-llms" defaultChecked />
-                <label htmlFor="ui-demo-llms">Publish llms.txt</label>
+                <label htmlFor="ui-demo-llms">{copy.publishLlms}</label>
                 <Badge tone="success" variant="soft" size="sm">
-                  ready
+                  {copy.ready}
                 </Badge>
               </div>
             </div>
@@ -117,29 +173,29 @@ export default function Demo() {
                 <div data-nd-part="4">
                   <DialogTrigger asChild>
                     <Button variant="outline" tone="neutral">
-                      Preview
+                      {copy.preview}
                     </Button>
                   </DialogTrigger>
                 </div>
                 <DialogContent container={specimen} size="sm">
                   <DialogHeader>
-                    <DialogTitle>Publish getnothing?</DialogTitle>
-                    <DialogDescription>Focus stays in this dialog until you close it.</DialogDescription>
+                    <DialogTitle>{copy.dialogTitle}</DialogTitle>
+                    <DialogDescription>{copy.dialogDescription}</DialogDescription>
                   </DialogHeader>
-                  <DialogBody>Escape, the Cancel button or a click outside closes it and returns focus.</DialogBody>
+                  <DialogBody>{copy.dialogBody}</DialogBody>
                   <DialogFooter>
                     <DialogClose asChild>
                       <Button variant="ghost" tone="neutral">
-                        Cancel
+                        {copy.cancel}
                       </Button>
                     </DialogClose>
                     <DialogClose asChild>
-                      <Button>Publish</Button>
+                      <Button>{copy.publish}</Button>
                     </DialogClose>
                   </DialogFooter>
                 </DialogContent>
               </Dialog>
-              <Button className="ui-demo-save">Save</Button>
+              <Button className="ui-demo-save">{copy.save}</Button>
             </div>
           </div>
         </TabsContent>
@@ -147,9 +203,9 @@ export default function Demo() {
 
       <dl className="nd-readout" data-nd-part="5" aria-live="polite">
         <div>
-          <dt>Theme</dt>
+          <dt>{copy.theme}</dt>
           <dd>
-            {theme} · {dark ? 'dark' : 'light'}
+            {theme} · {copy.mode(dark)}
           </dd>
         </div>
         <div>
