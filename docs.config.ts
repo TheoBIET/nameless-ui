@@ -55,41 +55,51 @@ export default {
     install: 'pnpm add @getnothing/ui',
     actions: [
       { label: 'Get started', href: '/getting-started/' },
-      { label: 'Storybook', href: '/storybook/' },
+      { label: 'Storybook', href: '/storybook/', variant: 'secondary' },
     ],
+    demo: 'docs/site/_demo.tsx',
     features: [
       {
-        title: 'Primitives first',
+        title: 'Four themes',
         description:
-          'Every component is a thin styled shell over a headless primitive. Keep the behaviour, drop the styles.',
-        icon: 'stack',
-      },
-      {
-        title: 'One CSS file of identity',
-        description: 'A theme re-declares a dozen custom properties. Light and dark come from light-dark().',
+          'Each theme is one CSS file that re-declares a dozen custom properties. Pick one above: the specimen re-themes in place.',
         icon: 'palette',
       },
       {
-        title: 'Accessible by default',
-        description: 'Keyboard, focus and screen-reader behaviour follow the WAI-ARIA Authoring Practices.',
+        title: 'Light and dark',
+        description: 'Every colour token is a light-dark() pair, so one attribute flips the whole tree.',
+        icon: 'circle-half',
+      },
+      {
+        title: 'Primitives inside',
+        description:
+          'Field, Input and Checkbox are thin styled shells over headless primitives. Keep the behaviour, drop the styles.',
+        icon: 'stack',
+      },
+      {
+        title: 'Keyboard first',
+        description:
+          'Tab to Preview and open it: focus stays inside, Escape closes, focus comes back. WAI-ARIA Authoring Practices throughout.',
         icon: 'wheelchair',
       },
       {
-        title: 'No runtime styling',
-        description:
-          'Plain CSS in cascade layers, states as data attributes. Tailwind utilities win without !important.',
-        icon: 'file-css',
+        title: 'Live readout',
+        description: 'Read back from the browser: the colour and radius the active theme resolved to.',
+        icon: 'gauge',
       },
       {
         title: 'Read by agents',
-        description: 'A metadata file per component feeds the docs, the registry, llms.txt and the MCP server.',
+        description: 'A metadata file per component feeds these docs, the registry, llms.txt and the MCP server.',
         icon: 'robot',
       },
-      {
-        title: 'React 19',
-        description: 'ref as a prop, server rendering, controlled and uncontrolled state on every component.',
-        icon: 'atom',
-      },
+    ],
+    specs: [
+      { label: 'Components', value: '12' },
+      { label: 'Themes', value: '4' },
+      { label: 'Runtime dependencies', value: '1' },
+      { label: 'React', value: '19' },
+      { label: 'Cascade layers', value: '5' },
+      { label: 'Licence', value: 'MIT' },
     ],
   },
   nav: [
