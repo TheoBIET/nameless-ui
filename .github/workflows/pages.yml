@@ -13,5 +13,5 @@ jobs:
     with:
       path: packages/ui
       filter: '@getnothing/ui'
-      command: 'node "$GITHUB_WORKSPACE/monorepo/packages/config/scripts/readme-site.ts" README.md dist/site && pnpm registry && cp -R registry/dist/public/. dist/site/'
+      command: 'pnpm build && node "$GITHUB_WORKSPACE/monorepo/packages/config/scripts/readme-site.ts" README.md dist/site && cp -R registry/dist/public/. dist/site/'
       output: dist/site

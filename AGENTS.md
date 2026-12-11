@@ -19,7 +19,8 @@ work from the monorepo root (Node 26, pnpm 12).
 
 ```sh
 pnpm install
-pnpm --filter @getnothing/ui test        # unit tests, registry tests and metadata validation
+pnpm --filter @getnothing/ui build       # also validates every *.meta.ts against the code and builds the registry
+pnpm --filter @getnothing/ui test        # unit and registry tests
 pnpm --filter @getnothing/ui lint
 pnpm --filter @getnothing/ui check-types
 pnpm --filter @getnothing/ui registry    # registry/dist/public: r/*.json, llms.txt, llms-full.txt
