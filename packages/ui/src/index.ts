@@ -30,6 +30,22 @@ export type {
   TabsTriggerProps,
   TabsVariant,
 } from './components/tabs/index.ts';
+export {
+  Tooltip,
+  TooltipArrow,
+  TooltipContent,
+  TooltipProvider,
+  TooltipRoot,
+  TooltipTrigger,
+} from './components/tooltip/index.ts';
+export type {
+  TooltipArrowProps,
+  TooltipContentProps,
+  TooltipProps,
+  TooltipProviderProps,
+  TooltipRootProps,
+  TooltipTriggerProps,
+} from './components/tooltip/index.ts';
 
 export { cx } from './utils/cx.ts';
 export type { ClassValue } from './utils/cx.ts';

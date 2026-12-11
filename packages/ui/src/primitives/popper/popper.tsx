@@ -304,8 +304,9 @@ export interface PopperArrowProps extends PrimitiveProps<'svg'> {
 export function PopperArrow({ width = 10, height = 5, ref, ...props }: PopperArrowProps) {
   const context = usePopperContentContext('PopperArrow');
   const baseSide = OPPOSITE[context.placedSide];
+  // The svg points down: on top it must sit below the content edge, not over the content.
   const rotation = {
-    top: '',
+    top: 'translateY(100%)',
     right: 'translateY(50%) rotate(90deg) translateX(-50%)',
     bottom: 'rotate(180deg)',
     left: 'translateY(50%) rotate(-90deg) translateX(50%)',
