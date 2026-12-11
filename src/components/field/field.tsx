@@ -12,6 +12,8 @@ import {
   type RefObject,
 } from 'react';
 
+import { announce } from '../../utils/announce.ts';
+import { useComposedRefs } from '../../utils/compose-refs.ts';
 import { createContext } from '../../utils/create-context.ts';
 import { cx } from '../../utils/cx.ts';
 import { useIsomorphicLayoutEffect } from '../../utils/use-isomorphic-layout-effect.ts';
@@ -143,7 +145,7 @@ export type FieldErrorProps = Omit<ComponentProps<'p'>, 'id'>;
 
 /**
  * The error message. Rendered only while the field is `invalid`, linked to the control with `aria-describedby` and
- * announced politely (never `role="alert"`, so it does not interrupt typing or get read twice).
+ * announced politely through the shared live announcer (never `role="alert"`, so it does not interrupt typing).
  */
 export function FieldError(props: FieldErrorProps) {
   const field = useFieldContext('FieldError');
@@ -151,23 +153,40 @@ export function FieldError(props: FieldErrorProps) {
   return <FieldErrorMessage {...props} field={field} />;
 }
 
-function FieldErrorMessage({ field, className, children, ...props }: FieldErrorProps & { field: FieldContextValue }) {
-  const { registerError, mountedRef } = field;
+function FieldErrorMessage({
+  field,
+  className,
+  children,
+  ref,
+  ...props
+}: FieldErrorProps & { field: FieldContextValue }) {
+  const { registerError, mountedRef, errorId } = field;
   useIsomorphicLayoutEffect(() => registerError(), [registerError]);
+  const nodeRef = useRef<HTMLParagraphElement>(null);
+  const composedRef = useComposedRefs(ref, nodeRef);
 
-  // Screen readers only announce changes inside a live region that already exists. An error that appears after an
-  // interaction mounts the region empty and fills it on the next frame, so it is announced exactly once. An error
-  // present from the first render (server-rendered validation) is shown at once and read with the control instead.
-  const [filled, setFilled] = useState(() => !mountedRef.current);
+  // An error that appears after an interaction, or whose text changes, is announced through the shared announcer,
+  // which reaches the user even while a modal hides the page. An error present from the field's first render
+  // (server-rendered validation) is read with the control instead. The text is read from the DOM: `children` may be
+  // any React node.
+  const silentFirst = useRef(!mountedRef.current);
+  const spoken = useRef<string | undefined>(undefined);
   useEffect(() => {
-    if (filled) return;
-    const frame = requestAnimationFrame(() => setFilled(true));
-    return () => cancelAnimationFrame(frame);
-  }, [filled]);
+    const node = nodeRef.current;
+    if (!node) return;
+    const text = node.textContent.replace(/\s+/g, ' ').trim();
+    if (text === spoken.current) return;
+    spoken.current = text;
+    if (silentFirst.current) {
+      silentFirst.current = false;
+      return;
+    }
+    announce(text, { id: `nt-field-error-${errorId}`, document: node.ownerDocument });
+  });
 
   return (
-    <p {...props} id={field.errorId} className={cx('nt-field-error', className)} aria-live="polite" aria-atomic="true">
-      {filled ? children : null}
+    <p {...props} ref={composedRef} id={errorId} className={cx('nt-field-error', className)}>
+      {children}
     </p>
   );
 }

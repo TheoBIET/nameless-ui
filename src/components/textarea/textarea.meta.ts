@@ -122,7 +122,7 @@ export const meta: ComponentMeta = {
       'A native `<textarea>`: every browser behaviour (autofill, IME, spellcheck, form submission, validation, `maxLength`) is kept.',
       'Needs an accessible name: a `FieldLabel`, a `Label` with `htmlFor`, or `aria-label`.',
       'Inside a `Field`, `aria-describedby` points at the rendered description, the error and the count, and `aria-invalid` follows the field.',
-      'The visible count (`12/160`) is hidden from assistive technology; a full sentence (“148 characters left”) describes the textarea instead, and with `maxLength` it is announced politely once typing pauses for a second, never on every keystroke.',
+      'The visible count (`12/160`) is hidden from assistive technology; a full sentence (“148 characters left”) describes the textarea instead, and with `maxLength` it is announced politely through the shared live announcer once typing pauses for a second, never on every keystroke.',
       'The count is the length of the value in UTF-16 code units, as `maxLength` counts it; a line break counts as one character, though it is sent as two when the form submits.',
       'Auto-resize uses `field-sizing: content`. Where it is not supported, the component measures `scrollHeight` on input, value changes, form reset and width changes; the bounds (`rows`, `maxRows`) are the same.',
       'Invalid textareas use the danger border and focus ring, and a thicker border in forced-colors mode.',

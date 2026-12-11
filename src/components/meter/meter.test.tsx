@@ -5,8 +5,9 @@ import { fileURLToPath } from 'node:url';
 import { render, screen } from '@testing-library/react';
 import { createRef } from 'react';
 import { renderToString } from 'react-dom/server';
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 
+import { resetDeprecationWarnings } from '../../utils/deprecation.ts';
 import { getMeterState, Meter, MeterLegend } from './meter.tsx';
 import type { MeterSegment } from './meter.tsx';
 
@@ -18,6 +19,27 @@ const SEGMENTS: MeterSegment[] = [
   { label: 'Messages', value: 80_000 },
   { label: 'Tool results', value: 32_000 },
 ];
+
+/**
+ * The width, in px, each segment would take in a track `track` px wide with `gap` px between segments: what a browser
+ * resolves from the inline `inline-size` (jsdom does no layout).
+ */
+function segmentWidths(meter: HTMLElement, track = 400, gap = 2) {
+  return [...meter.querySelectorAll<HTMLElement>('.nt-meter-segment')].map((segment) => {
+    const size = segment.style.inlineSize;
+    const plain = /^([\d.]+)%$/.exec(size);
+    if (plain) return (Number(plain[1]) / 100) * track;
+    const shared = /^calc\(\(([\d.]+)% - (\d+) \* var\(--nt-meter-segment-gap\)\) \* ([\d.]+)\)$/.exec(size);
+    if (!shared) throw new Error(`Unexpected segment size: ${size}`);
+    return ((Number(shared[1]) / 100) * track - Number(shared[2]) * gap) * Number(shared[3]);
+  });
+}
+
+/** The length the drawn segments and the gaps between them cover, in px. */
+function drawnLength(meter: HTMLElement, track = 400, gap = 2) {
+  const drawn = segmentWidths(meter, track, gap).filter((width) => width > 0);
+  return drawn.reduce((sum, width) => sum + width, 0) + Math.max(drawn.length - 1, 0) * gap;
+}
 
 function indicatorWidth(meter: HTMLElement) {
   return (meter.querySelector('.nt-meter-indicator') as HTMLElement).style.inlineSize;
@@ -213,8 +235,47 @@ describe('Meter', () => {
     expect(meter).toHaveAttribute('data-segmented', '');
     expect(meter.querySelector('.nt-meter-indicator')).toBeNull();
     const segments = [...meter.querySelectorAll<HTMLElement>('.nt-meter-segment')];
-    expect(segments.map((segment) => segment.style.inlineSize)).toEqual(['6%', '40%', '16%']);
     expect(segments.map((segment) => segment.dataset.index)).toEqual(['1', '2', '3']);
+    // 62 % of a 400 px track, the two 2 px gaps included, shared 12 : 80 : 32.
+    expect(drawnLength(meter)).toBeCloseTo(248, 3);
+    const [first = 0, second = 0, third = 0] = segmentWidths(meter);
+    expect(second / first).toBeCloseTo(80 / 12, 3);
+    expect(third / first).toBeCloseTo(32 / 12, 3);
+  });
+
+  it('fits the segments and their gaps in the track at 100 %, without clipping the last one', () => {
+    const full = [
+      { label: 'A', value: 25 },
+      { label: 'B', value: 25 },
+      { label: 'C', value: 25 },
+      { label: 'D', value: 25 },
+    ];
+    render(<Meter aria-label="Full" segments={full} />);
+    const meter = screen.getByRole('meter');
+    for (const [track, gap] of [
+      [400, 2],
+      [120, 2],
+      [400, 6],
+    ] as const) {
+      expect(drawnLength(meter, track, gap)).toBeCloseTo(track, 3);
+      for (const width of segmentWidths(meter, track, gap)) {
+        expect(width).toBeCloseTo((track - 3 * gap) / 4, 3);
+      }
+    }
+  });
+
+  it('draws a single visible segment at the value, with no gap to share', () => {
+    render(
+      <Meter
+        aria-label="Single"
+        segments={[
+          { label: 'A', value: 0 },
+          { label: 'B', value: 40 },
+        ]}
+      />,
+    );
+    const segments = [...screen.getByRole('meter').querySelectorAll<HTMLElement>('.nt-meter-segment')];
+    expect(segments.map((segment) => segment.style.inlineSize)).toEqual(['0%', '40%']);
   });
 
   it('cuts segments past the value or the maximum, and ignores negative ones', () => {
@@ -230,9 +291,14 @@ describe('Meter', () => {
         ]}
       />,
     );
-    const segments = [...screen.getByRole('meter').querySelectorAll<HTMLElement>('.nt-meter-segment')];
-    expect(segments.map((segment) => segment.style.inlineSize)).toEqual(['30%', '0%', '20%', '0%']);
+    const meter = screen.getByRole('meter');
+    const segments = [...meter.querySelectorAll<HTMLElement>('.nt-meter-segment')];
     expect(segments.map((segment) => segment.hasAttribute('data-empty'))).toEqual([false, true, false, true]);
+    // A 30 and a cut 20 fill half the track, their one gap included; the empty ones take nothing.
+    expect(drawnLength(meter)).toBeCloseTo(200, 3);
+    const [a = 0, negative, b = 0, c] = segmentWidths(meter);
+    expect([negative, c]).toEqual([0, 0]);
+    expect(a / b).toBeCloseTo(30 / 20, 3);
   });
 
   it('cycles the four palette colours and lets a segment set its own', () => {
@@ -315,5 +381,45 @@ describe('meter.css', () => {
 
   it('has a forced-colors style', () => {
     expect(css).toContain('@media (forced-colors: active)');
+  });
+});
+
+describe('Meter without an accessible name', () => {
+  afterEach(() => {
+    resetDeprecationWarnings();
+    vi.unstubAllEnvs();
+    vi.restoreAllMocks();
+  });
+
+  it('warns once in development when it has no label, aria-label or aria-labelledby', () => {
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    render(
+      <>
+        <Meter value={40} />
+        <Meter value={60} label="  " />
+      </>,
+    );
+    expect(warn).toHaveBeenCalledTimes(1);
+    expect(warn.mock.calls[0]?.[0]).toMatch(/^\[@getnothing\/ui\] Meter has no accessible name: pass `label`/);
+  });
+
+  it('stays silent when it is named, by label, aria-label or aria-labelledby', () => {
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    render(
+      <>
+        <Meter value={40} label="Storage" />
+        <Meter value={40} aria-label="Storage" />
+        <span id="quota">Quota</span>
+        <Meter value={40} aria-labelledby="quota" />
+      </>,
+    );
+    expect(warn).not.toHaveBeenCalled();
+  });
+
+  it('stays silent in production', () => {
+    vi.stubEnv('NODE_ENV', 'production');
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    render(<Meter value={40} />);
+    expect(warn).not.toHaveBeenCalled();
   });
 });

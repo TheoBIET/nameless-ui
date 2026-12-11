@@ -4,6 +4,7 @@ import { createRef, useState } from 'react';
 import { renderToString } from 'react-dom/server';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
+import { ANNOUNCER_ATTRIBUTE, clearAnnouncer } from '../../utils/announce.ts';
 import { Field, FieldDescription, FieldError, FieldLabel } from '../field/field.tsx';
 import { Textarea } from './textarea.tsx';
 
@@ -210,15 +211,18 @@ describe('Textarea', () => {
     it('announces what is left once typing pauses, not on every keystroke', async () => {
       vi.useFakeTimers({ shouldAdvanceTime: true });
       const user = userEvent.setup({ advanceTimers: vi.advanceTimersByTime });
+      for (const container of document.querySelectorAll(`[${ANNOUNCER_ATTRIBUTE}]`)) container.remove();
+      const polite = () => document.querySelector(`[${ANNOUNCER_ATTRIBUTE}] [aria-live="polite"]`)?.textContent ?? '';
       const { container } = render(<Textarea aria-label="Bio" maxLength={20} showCount />);
-      const live = container.querySelector('[aria-live="polite"]');
-      expect(live).toHaveTextContent('');
+      // Through the shared announcer: the textarea has no live region of its own.
+      expect(container.querySelector('[aria-live]')).toBeNull();
       await user.type(screen.getByRole('textbox'), 'abc');
-      expect(live).toHaveTextContent('');
-      act(() => {
-        vi.advanceTimersByTime(1000);
-      });
-      expect(live).toHaveTextContent('17 characters left');
+      await act(() => vi.advanceTimersByTimeAsync(999));
+      expect(polite()).toBe('');
+      // The pause, the announcer's first-message delay and its clear-to-set gap.
+      await act(() => vi.advanceTimersByTimeAsync(1 + 150));
+      expect(polite()).toBe('17 characters left');
+      clearAnnouncer();
     });
 
     it('translates the accessible count with formatCount', () => {
