@@ -27,8 +27,12 @@ export type {
   PopperContentProps,
   Side,
 } from './popper/popper.tsx';
+export { Checkbox, CheckboxIndicator } from './checkbox/checkbox.tsx';
+export type { CheckboxIndicatorProps, CheckboxProps, CheckedState } from './checkbox/checkbox.tsx';
 
 // Hooks and helpers primitives are built from, public for custom components.
+export { BubbleInput } from '../utils/bubble-input.tsx';
+export type { BubbleInputProps } from '../utils/bubble-input.tsx';
 export { queryCollection } from '../utils/collection.ts';
 export { composeEventHandlers } from '../utils/compose-event-handlers.ts';
 export { composeRefs, useComposedRefs } from '../utils/compose-refs.ts';

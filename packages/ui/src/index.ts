@@ -17,6 +17,8 @@ export type {
 } from './components/field/index.ts';
 export { Input } from './components/input/index.ts';
 export type { InputProps, InputSize } from './components/input/index.ts';
+export { Checkbox } from './components/checkbox/index.ts';
+export type { CheckboxProps, CheckedState } from './components/checkbox/index.ts';
 
 export { cx } from './utils/cx.ts';
 export type { ClassValue } from './utils/cx.ts';

@@ -87,7 +87,9 @@ export function checkProps(
     }
     for (const prop of part.props) {
       if (props) {
-        if (!props.has(prop.name)) {
+        // Native element props (`disabled`, `name`…) are inherited from React's types, which the parser does not
+        // read: a documented prop missing from the declarations must then at least be handled in the sources.
+        if (!props.has(prop.name) && !sources.some((source) => new RegExp(`\\b${prop.name}\\b`).test(source.content))) {
           problems.push(
             `${meta.slug}: documented prop \`${prop.name}\` of \`${part.name}\` does not exist on \`${typeName}\` (declared: ${describeSet([...props])})`,
           );

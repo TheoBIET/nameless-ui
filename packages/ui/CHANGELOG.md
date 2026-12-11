@@ -1,5 +1,11 @@
 # @getnothing/ui
 
+## 0.6.0
+
+### Minor Changes
+
+- New component: **Checkbox** — checked, unchecked and indeterminate states (`aria-checked="mixed"`), Space to toggle (Enter does nothing, per the APG), and full native form support through a hidden mirrored input: `name` / `value` in `FormData`, `required` validation that focuses the visible checkbox, and form reset. Integrates with `Field` (label click toggles, description and error wired). The headless `Checkbox` / `CheckboxIndicator` primitives and the `BubbleInput` helper are exported from `@getnothing/ui/primitives`.
+
 ## 0.5.0
 
 ### Minor Changes
