@@ -1,5 +1,11 @@
 # @getnothing/ui
 
+## 0.11.2
+
+### Patch Changes
+
+- 0331e63: Focus traps, layers, scroll lock and hidden siblings are shared by every copy of the library on a page, so two copies no longer fight over focus
+
 ## 0.11.1
 
 ### Patch Changes
