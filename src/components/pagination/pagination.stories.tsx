@@ -133,7 +133,7 @@ export const DarkMode: Story = {
 
 export const Responsive: Story = {
   render: (args) => (
-    <Stack style={{ maxWidth: 320 }}>
+    <Stack style={{ maxWidth: 'min(320px, 100%)' }}>
       <Pages {...args} aria-label="Wrapping" page={50} pageCount={120} />
       <Pages {...args} aria-label="Compact" size="sm" page={50} pageCount={120} siblingCount={0} />
     </Stack>
@@ -250,7 +250,7 @@ const MODES = ['light', 'dark'] as const;
 export const ThemeMatrix: Story = {
   parameters: { layout: 'fullscreen' },
   render: (args) => (
-    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(480px, 1fr))' }}>
+    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(480px, 100%), 1fr))' }}>
       {THEMES.flatMap((theme) =>
         MODES.map((mode) => (
           <section

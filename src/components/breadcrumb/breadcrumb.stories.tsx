@@ -162,7 +162,7 @@ const LONG: Step[] = [
 
 export const Responsive: Story = {
   render: (args) => (
-    <Stack style={{ maxWidth: 320 }}>
+    <Stack style={{ maxWidth: 'min(320px, 100%)' }}>
       <Trail {...args} aria-label="Wrapping" steps={LONG} />
       <Trail
         {...args}
@@ -296,7 +296,7 @@ const MODES = ['light', 'dark'] as const;
 export const ThemeMatrix: Story = {
   parameters: { layout: 'fullscreen' },
   render: (args) => (
-    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(360px, 1fr))' }}>
+    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(360px, 100%), 1fr))' }}>
       {THEMES.flatMap((theme) =>
         MODES.map((mode) => (
           <section
