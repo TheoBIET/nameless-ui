@@ -1,5 +1,11 @@
 # @getnothing/ui
 
+## 0.7.0
+
+### Minor Changes
+
+- New component: **Switch** — an on / off `role="switch"` control in `sm` and `md` sizes, toggled with Space or Enter, whose thumb slides with the motion tokens (instantly under reduced motion, mirrored in right-to-left layouts). It shares Checkbox's hidden-input form support (`name` / `value` in `FormData`, `required` validation, form reset) and integrates with `Field`. The headless `Switch` / `SwitchThumb` primitives are exported from `@getnothing/ui/primitives`.
+
 ## 0.6.0
 
 ### Minor Changes
