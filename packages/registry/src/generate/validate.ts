@@ -1,13 +1,13 @@
 // Validation of the component metadata against the sources. Returns every problem (never throws at the first one) so
 // a contributor can fix them all in one pass.
 import { readFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { dirname, join } from 'node:path';
 
 import type { ComponentMeta } from '../types.ts';
 import type { DiscoveredComponent } from './discover.ts';
-import { readText } from './discover.ts';
+import { SRC, readText } from './discover.ts';
 import type { RegistryBuild } from './registry.ts';
-import { declaredProps, exportedValueNames } from './source.ts';
+import { declaredProps, exportedValueNames, type ModuleReader } from './source.ts';
 
 const SEMVER = /^\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?(?:\+[0-9A-Za-z.-]+)?$/;
 const CATEGORIES = ['foundations', 'forms', 'overlays', 'navigation', 'data-display', 'feedback', 'advanced'];
@@ -19,6 +19,16 @@ function readSiblingSync(dir: string, specifier: string): string | undefined {
   } catch {
     return undefined;
   }
+}
+
+/** Reads relative imports of the runtime sources, starting from `dir` (absolute). */
+function moduleReader(dir: string): ModuleReader {
+  return (specifier) => {
+    if (!specifier.startsWith('.')) return undefined;
+    const path = join(dir, specifier);
+    const content = readSiblingSync(dir, specifier);
+    return content === undefined ? undefined : { content, read: moduleReader(dirname(path)) };
+  };
 }
 
 function sameSet(a: string[], b: string[]): boolean {
@@ -69,7 +79,7 @@ export function checkProps(
     const typeName = `${part.name}Props`;
     let props: Set<string> | undefined;
     for (const source of sources) {
-      const found = declaredProps(source.content, typeName);
+      const found = declaredProps(source.content, typeName, new Set(), moduleReader(dirname(join(SRC, source.path))));
       if (found) {
         props = new Set([...(props ?? []), ...found]);
         break;

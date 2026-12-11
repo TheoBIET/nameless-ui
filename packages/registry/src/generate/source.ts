@@ -104,26 +104,73 @@ function memberNames(body: string): string[] {
 }
 
 /**
- * Prop names declared by `interface <name>` or `type <name> = …` in `source`, including those of locally declared
- * interfaces it extends or intersects. Returns `undefined` when no declaration exists.
+ * Reads the module an import specifier points to, relative to the file being parsed. Returns its source and a reader
+ * bound to that module, so declarations can be followed across files.
  */
-export function declaredProps(source: string, name: string, seen = new Set<string>()): Set<string> | undefined {
-  if (seen.has(name)) return new Set();
-  seen.add(name);
+export type ModuleReader = (specifier: string) => { content: string; read: ModuleReader } | undefined;
+
+/** Specifier of the module `name` is imported from in `code` (`import { A, type B } from '…'`), if any. */
+function importedFrom(code: string, name: string): string | undefined {
+  for (const match of code.matchAll(/import\s+(?:type\s+)?\{([^}]*)\}\s*from\s*['"]([^'"]+)['"]/g)) {
+    for (const entry of (match[1] as string).split(',')) {
+      const local = entry
+        .trim()
+        .replace(/^type\s+/, '')
+        .split(/\s+as\s+/)
+        .at(-1);
+      if (local === name) return match[2];
+    }
+  }
+  return undefined;
+}
+
+/**
+ * Prop names declared by `interface <name>` or `type <name> = …` in `source`, including those of the interfaces it
+ * extends or intersects, declared locally or, when `read` is given, imported from a relative module.
+ * `Omit<X, 'a' | 'b'>` removes those keys from `X`. Returns `undefined` when no declaration is found.
+ */
+export function declaredProps(
+  source: string,
+  name: string,
+  seen = new Set<string>(),
+  read?: ModuleReader,
+): Set<string> | undefined {
   const code = stripComments(source);
   const escaped = name.replace(/\$/g, '\\$');
   const found = new RegExp(`(?:interface\\s+${escaped}\\b|type\\s+${escaped}\\b\\s*(?:<[^=]*>)?\\s*=)`).exec(code);
-  if (!found) return undefined;
+  if (!found) {
+    const specifier = read ? importedFrom(code, name) : undefined;
+    const module = specifier && read ? read(specifier) : undefined;
+    return module ? declaredProps(module.content, name, seen, module.read) : undefined;
+  }
+  if (seen.has(name)) return new Set();
+  seen.add(name);
   const props = new Set<string>();
   const rest = code.slice(found.index + found[0].length);
   // Heritage: `extends A, B<...> {` for interfaces, `A & B & {` for type aliases, up to the first body brace.
   const isInterface = found[0].startsWith('interface');
   const end = rest.search(isInterface ? /\{/ : /[{;]/);
-  const head = end === -1 ? rest : rest.slice(0, end);
+  let head = end === -1 ? rest : rest.slice(0, end);
+  head = head.replace(/Omit<\s*([A-Za-z_$][\w$]*)\s*,([^>]*)>/g, (_match, target: string, keys: string) => {
+    const omitted = new Set([...keys.matchAll(/'([^']+)'|"([^"]+)"/g)].map((key) => key[1] ?? key[2]));
+    const inherited = declaredProps(source, target, seen, read);
+    if (inherited) for (const prop of inherited) if (!omitted.has(prop)) props.add(prop);
+    return '';
+  });
+  head = head.replace(/'[^']*'|"[^"]*"/g, '');
   for (const reference of head.matchAll(/[A-Za-z_$][\w$]*/g)) {
-    const inherited = declaredProps(source, reference[0], seen);
+    const inherited = declaredProps(source, reference[0], seen, read);
     if (inherited) for (const prop of inherited) props.add(prop);
   }
-  if (end !== -1 && rest[end] === '{') for (const member of memberNames(blockAt(rest, end))) props.add(member);
+  // Object literal bodies: the interface body, or each `{ … }` member of a type alias union / intersection.
+  let open = end !== -1 && rest[end] === '{' ? end : -1;
+  while (open !== -1) {
+    const body = blockAt(rest, open);
+    for (const member of memberNames(body)) props.add(member);
+    if (isInterface) break;
+    const after = open + body.length + 2;
+    const next = /^\s*[|&]\s*\{/.exec(rest.slice(after));
+    open = next ? after + next[0].length - 1 : -1;
+  }
   return props;
 }

@@ -1,5 +1,12 @@
 import type { ComponentMeta } from '../types.ts';
-import { declaredProps, exportedValueNames, importSpecifiers, packageName, resolveImport } from './source.ts';
+import {
+  declaredProps,
+  exportedValueNames,
+  importSpecifiers,
+  type ModuleReader,
+  packageName,
+  resolveImport,
+} from './source.ts';
 import { checkProps } from './validate.ts';
 
 describe('importSpecifiers', () => {
@@ -62,6 +69,23 @@ describe('declaredProps', () => {
 
   it('reads intersection type aliases', () => {
     expect([...(declaredProps(source, 'TabsProps') ?? [])].sort()).toEqual(['onOpenChange', 'open', 'orientation']);
+  });
+
+  it('follows imported types and applies Omit', () => {
+    const button = `export interface ButtonProps extends ComponentProps<'button'> {\n  variant?: string;\n  startIcon?: ReactNode;\n  loading?: boolean;\n}`;
+    const iconButton = [
+      "import { Button, type ButtonProps } from '../button/button.tsx';",
+      "type Label = { 'aria-label': string } | { 'aria-labelledby': string };",
+      "export type IconButtonProps = Omit<ButtonProps, 'startIcon' | 'aria-label'> & Label;",
+    ].join('\n');
+    const read: ModuleReader = (specifier) =>
+      specifier === '../button/button.tsx' ? { content: button, read: () => undefined } : undefined;
+    expect([...(declaredProps(iconButton, 'IconButtonProps', new Set(), read) ?? [])].sort()).toEqual([
+      'aria-label',
+      'aria-labelledby',
+      'loading',
+      'variant',
+    ]);
   });
 
   it('returns undefined when nothing is declared', () => {

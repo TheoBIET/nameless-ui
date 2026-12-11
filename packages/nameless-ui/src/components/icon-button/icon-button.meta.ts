@@ -100,5 +100,5 @@ export const meta: ComponentMeta = {
     { name: '--nl-icon-button-size', description: 'Width and height of the square (set per size).' },
     { name: '--nl-icon-button-icon-size', description: 'Size of the icon.' },
   ],
-  dependencies: { primitives: ['slot'], components: ['button'], npm: [] },
+  dependencies: { primitives: [], components: ['button'], npm: [] },
 };
