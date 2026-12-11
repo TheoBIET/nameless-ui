@@ -1,50 +1,11 @@
 name: CI
-
 on:
+  pull_request:
   push:
     branches: [main]
-  pull_request:
-
-permissions:
-  contents: read
-
-concurrency:
-  group: ci-${{ github.ref }}
-  cancel-in-progress: true
-
 jobs:
   check:
-    name: Check
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: pnpm/action-setup@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version-file: .nvmrc
-          cache: pnpm
-      - run: pnpm install --frozen-lockfile
-      - run: pnpm format:check
-      # Build first: type-aware lint and type checks read generated files (tokens, icon catalog).
-      - run: pnpm build
-      - run: pnpm lint
-      - run: pnpm check-types
-      - run: pnpm test
-
-  stories:
-    name: Stories
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: pnpm/action-setup@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version-file: .nvmrc
-          cache: pnpm
-      - run: pnpm install --frozen-lockfile
-      - run: pnpm build
-      - name: Install Chromium
-        run: pnpm exec playwright install --with-deps chromium
-        working-directory: apps/storybook
-      # Every story renders in a real browser and must pass the axe accessibility checks.
-      - run: pnpm test:stories
+    uses: getnothing/config/.github/workflows/package-ci.yml@main
+    with:
+      path: packages/ui
+      filter: '@getnothing/ui'

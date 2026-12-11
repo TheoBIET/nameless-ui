@@ -1,39 +1,101 @@
 {
-  "name": "nothing-ui-monorepo",
-  "version": "0.0.0",
-  "private": true,
-  "description": "Nothing UI — an open-source, AI-first, primitive-first React design system",
+  "name": "@getnothing/ui",
+  "version": "0.10.0",
+  "description": "Accessible, themeable React components and headless primitives, styled with plain CSS custom properties",
+  "keywords": [
+    "accessibility",
+    "components",
+    "css-variables",
+    "design-system",
+    "headless",
+    "primitives",
+    "react"
+  ],
+  "homepage": "https://getnothing.github.io/ui/",
+  "bugs": "https://github.com/getnothing/ui/issues",
   "license": "MIT",
   "author": "Théo BIET",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/getnothing/ui.git"
   },
+  "files": [
+    "dist",
+    "src",
+    "!src/**/*.test.ts",
+    "!src/**/*.test.tsx",
+    "!src/**/__tests__",
+    "README.md",
+    "LICENSE"
+  ],
   "type": "module",
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./primitives": {
+      "types": "./dist/primitives/index.d.ts",
+      "default": "./dist/primitives/index.js"
+    },
+    "./tokens": {
+      "types": "./dist/tokens/index.d.ts",
+      "default": "./dist/tokens/index.js"
+    },
+    "./styles.css": "./dist/styles.css",
+    "./tailwind.css": "./dist/tailwind.css",
+    "./tokens.css": "./dist/tokens/tokens.css",
+    "./tokens.json": "./dist/tokens/tokens.json",
+    "./themes/*": "./dist/themes/*",
+    "./package.json": "./package.json"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
   "scripts": {
-    "build": "turbo run build",
-    "check-types": "tsc -p tsconfig.json && turbo run check-types",
+    "generate": "node scripts/generate.ts",
+    "build": "rm -rf dist && node scripts/generate.ts && tsc -p tsconfig.build.json && node scripts/copy-assets.ts && node registry/scripts/build.ts",
+    "check-types": "node scripts/generate.ts --check && tsc -p tsconfig.json && tsc -p registry/tsconfig.json",
+    "test": "vitest run && vitest run --root registry",
+    "test:watch": "vitest",
     "lint": "oxlint",
-    "test": "turbo run test --filter=!@getnothing/storybook",
-    "test:stories": "turbo run test --filter=@getnothing/storybook",
     "format": "oxfmt",
     "format:check": "oxfmt --check",
-    "check": "pnpm format:check && pnpm build && pnpm lint && pnpm check-types && pnpm test",
     "changeset": "changeset",
-    "prepare": "husky"
+    "registry": "node registry/scripts/build.ts"
+  },
+  "dependencies": {
+    "@floating-ui/dom": "^1.8.0"
   },
   "devDependencies": {
     "@changesets/cli": "^3.1.0",
+    "@getnothing/icons": "^0.1.0",
+    "@getnothing/oxfmt": "^0.1.0",
+    "@getnothing/oxlint": "^0.1.0",
+    "@getnothing/typescript": "^0.1.0",
+    "@storybook/react-vite": "11.0.4",
+    "@testing-library/jest-dom": "^8.0.0",
+    "@testing-library/react": "^16.3.3",
+    "@testing-library/user-event": "^14.6.15",
     "@types/node": "^26.6.12",
-    "husky": "^9.1.7",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "jsdom": "^31.1.0",
     "oxfmt": "0.82.0",
     "oxlint": "1.97.0",
-    "oxlint-tsgolint": "^7.0.2009",
-    "turbo": "^2.11.14",
-    "typescript": "^7.0.2"
+    "oxlint-tsgolint": "*",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "storybook": "11.0.4",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
   },
-  "engines": {
-    "node": ">=26.13.0"
+  "peerDependencies": {
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
   },
   "packageManager": "pnpm@12.16.1"
 }

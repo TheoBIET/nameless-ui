@@ -104,3 +104,21 @@ settled with the project owner in the founding session of 2026-12-11.
   `https://getnothing.dev`.
 - **Consequences:** fixed versioning continues from 0.4.0 under the new package name. "Nothing" is also a consumer
   electronics brand; acceptable for an open-source UI library, kept in mind if the project ever ships a product.
+
+## ADR-017 — One repository per project, a monorepo of submodules for development
+
+- **Context:** getnothing will publish many independent libraries. Each must be clonable, versioned, tested and
+  released on its own, while day-to-day work spans several of them with live reload.
+- **Decision:** every project is its own repository in the `getnothing` organisation (`ui`, `icons`, `storybook`,
+  `config`, `cli`, `mcp`, `website`, `boilerplate`), with its own README, GitHub Pages site, CI, Changesets and
+  releases. [getnothing/monorepo](https://github.com/getnothing/monorepo) holds them as git submodules; its pnpm
+  workspace links the projects that are present (`linkWorkspacePackages`), so cross-project dependencies are plain
+  semver ranges that resolve locally in the monorepo and from npm elsewhere. CI and release workflows are reusable
+  workflows in `getnothing/config`: they check out the monorepo with every sibling at its latest `main` and test the
+  calling repository in its slot. History was kept: `icons`, `storybook` and `config` were extracted with
+  `git filter-repo`; this repository keeps its full history with the runtime package moved to the root and the
+  registry generator in `registry/`.
+- **Consequences:** a change spanning projects is one pull request per repository. Changesets' own CLI cannot run
+  inside the monorepo (it resolves the monorepo as its root), so changesets are written by the monorepo's
+  `pnpm changeset` script and applied by CI in a standalone checkout. Until npm publishing is enabled, a repository
+  cloned alone cannot install its `@getnothing/*` dependencies; develop in the monorepo.

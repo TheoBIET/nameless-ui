@@ -2,7 +2,7 @@
   <h1>nothing</h1>
   <p><strong>Accessible React components whose whole look lives in one CSS file.</strong></p>
   <p>Headless primitives, styled components, 1,512 icons and themes made of plain CSS custom properties.<br />Change a dozen values in <code>:root</code> and every button, dialog and menu follows.</p>
-  <p><a href="https://getnothing.github.io/ui/">Website</a> · <a href="https://getnothing.github.io/ui/storybook/">Storybook</a> · <a href="docs/ROADMAP.md">Roadmap</a></p>
+  <p><a href="https://getnothing.github.io/ui/">Website</a> · <a href="https://getnothing.github.io/ui/storybook/">Storybook</a> · <a href="https://getnothing.github.io/ui/changelog/">Changelog</a> · <a href="docs/ROADMAP.md">Roadmap</a></p>
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-0e5a85)](LICENSE)
 [![CI](https://github.com/getnothing/ui/actions/workflows/ci.yml/badge.svg)](https://github.com/getnothing/ui/actions/workflows/ci.yml)
@@ -17,7 +17,8 @@
 -->
 
 > [!NOTE]
-> Early development — 0.x, APIs may change. "Nothing UI" is a placeholder name until the project gets its real one.
+> Early development — 0.x, APIs may change. Part of [getnothing](https://github.com/getnothing), a set of open-source
+> libraries for shipping products fast.
 
 ## What it is
 
@@ -120,49 +121,68 @@ Every theme passes a WCAG contrast test in light and dark mode in CI. More are o
 
 ## Icons
 
-1,512 icons, each in six styles (`thin`, `light`, `regular`, `bold`, `fill`, `duotone`), drawn from
-[Phosphor](https://phosphoricons.com) and normalised so every icon exists in every style. Icons are tree-shakable
-React components; `IconProvider` sets the defaults for a subtree.
+Icons are their own package, [`@getnothing/icons`](https://github.com/getnothing/icons): 1,512 icons, each in six
+styles (`thin`, `light`, `regular`, `bold`, `fill`, `duotone`), drawn from [Phosphor](https://phosphoricons.com) and
+normalised so every icon exists in every style. They are tree-shakable React components; `IconProvider` sets the
+defaults for a subtree.
 
 ```tsx
-import { GearIcon, IconProvider } from '@getnothing/ui/icons';
+import { GearIcon, IconProvider } from '@getnothing/icons';
 
 <IconProvider variant="duotone" size={20}>
   <GearIcon title="Settings" />
 </IconProvider>;
 ```
 
-Icons live in [`packages/icons`](packages/icons) and ship as the `./icons` entry. Licences are listed in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+## For agents and tools
 
-## Packages and project layout
+Every component's metadata is validated against its code and published as a registry:
+[`r/index.json`](https://getnothing.github.io/ui/r/index.json), one `r/<slug>.json` per component (metadata, sources,
+dependencies), tokens, themes and icons, plus [`llms.txt`](https://getnothing.github.io/ui/llms.txt) and
+[`llms-full.txt`](https://getnothing.github.io/ui/llms-full.txt). The [`nothing` CLI](https://github.com/getnothing/cli)
+installs components as source from it, and the [MCP server](https://github.com/getnothing/mcp) serves it to coding
+agents. An installable agent skill lives in [`skills/nothing-ui`](skills/nothing-ui/SKILL.md).
 
-| Package           | What it is                                                                            |
-| ----------------- | ------------------------------------------------------------------------------------- |
-| `@getnothing/ui`  | The runtime: components, primitives, tokens, themes, icons (through subpath exports). |
-| `@getnothing/cli` | Planned: the `nothing` binary (`init`, `add`, `theme`, `diff`) and the MCP server.    |
+## Repository layout
 
 ```text
 ui/
-├── apps/
-│   ├── site/              the official site (Next.js static export), in progress
-│   └── storybook/         Storybook, in progress
-├── packages/
-│   ├── ui/                the runtime package: utils, primitives, components, tokens, themes
-│   ├── icons/             the icon set (built and maintained by the icon agent)
-│   └── typescript/        shared tsconfig presets
-└── docs/                  architecture, decisions, roadmap, progress, design direction
+├── src/
+│   ├── utils/          cx, composeRefs, useControllableState…
+│   ├── primitives/     headless primitives (slot, focus-scope, dismissable-layer, popper, tabs, tooltip…)
+│   ├── components/     styled components: <name>.tsx, .css, .meta.ts, .test.tsx, .stories.tsx
+│   ├── tokens/         token definitions and generated tokens.css / tokens.json
+│   └── themes/         theme definitions and generated CSS / JSON
+├── registry/           registry, llms.txt and metadata validation (`pnpm registry`)
+├── scripts/            token, theme and stylesheet generation
+├── skills/             agent skill
+└── docs/               architecture, decisions, roadmap, progress, design direction
 ```
 
 The only third-party runtime dependency is `@floating-ui/dom`, behind the library's own `Popper` primitive. Read
 [ARCHITECTURE.md](docs/ARCHITECTURE.md) for the layering and [DECISIONS.md](docs/DECISIONS.md) for why it is built this
 way.
 
+## Develop
+
+This repository is the `packages/ui` submodule of [getnothing/monorepo](https://github.com/getnothing/monorepo).
+Clone the monorepo with the submodules you need, and changes here hot-reload in
+[Storybook](https://github.com/getnothing/storybook):
+
+```sh
+git clone https://github.com/getnothing/monorepo.git getnothing && cd getnothing
+git submodule update --init packages/config packages/icons packages/ui apps/storybook
+pnpm install
+pnpm --filter @getnothing/storybook dev
+pnpm --filter @getnothing/ui test
+```
+
 ## Built by AI
 
 Nothing UI is developed by AI agents. An orchestrator ([Claude Code](https://claude.com/claude-code)) splits the work
 into tasks, gives each one to an agent in its own git worktree and branch, and merges the pull request once CI and an
 agent code review pass. The icon set is built by a [Codex](https://openai.com/codex) agent, sole writer of
-`packages/icons`. The maintainer decides what gets built and reviews each session's work as a whole. Humans and agents
+[getnothing/icons](https://github.com/getnothing/icons). The maintainer decides what gets built and reviews each session's work as a whole. Humans and agents
 follow the same rules: [AGENTS.md](AGENTS.md).
 
 ## Roadmap
