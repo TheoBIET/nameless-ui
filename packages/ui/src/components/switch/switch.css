@@ -1,0 +1,160 @@
+@layer nothing.components {
+  .nt-switch {
+    /* Component tokens: override on any ancestor, a class, or inline style. */
+    --nt-switch-width: 2.25rem;
+    --nt-switch-height: 1.25rem;
+    --nt-switch-padding: 2px;
+    --nt-switch-border-width: var(--nt-border-width);
+    --nt-switch-radius: var(--nt-radius-full);
+    --nt-switch-track-bg: var(--nt-border-control);
+    --nt-switch-track-checked-bg: var(--nt-primary);
+    --nt-switch-border-color: var(--nt-switch-track-bg);
+    --nt-switch-thumb-bg: var(--nt-surface);
+    --nt-switch-thumb-checked-bg: var(--nt-primary-foreground);
+    --nt-switch-thumb-shadow: none;
+    --nt-switch-thumb-size: calc(
+      var(--nt-switch-height) - 2 * (var(--nt-switch-padding) + var(--nt-switch-border-width))
+    );
+    --nt-switch-duration: var(--nt-duration-normal);
+    /* Extends the pointer target beyond the track (WCAG 2.5.8) without changing the layout. */
+    --nt-switch-hit-area: var(--nt-space-1);
+
+    position: relative;
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    width: var(--nt-switch-width);
+    height: var(--nt-switch-height);
+    margin: 0;
+    padding: var(--nt-switch-padding);
+    border: var(--nt-switch-border-width) solid var(--nt-switch-border-color);
+    border-radius: var(--nt-switch-radius);
+    background-color: var(--nt-switch-track-bg);
+    vertical-align: middle;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+    transition-property: background-color, border-color;
+    transition-duration: var(--nt-switch-duration);
+    transition-timing-function: var(--nt-ease-standard);
+  }
+
+  .nt-switch[data-size='sm'] {
+    --nt-switch-width: 1.75rem;
+    --nt-switch-height: 1rem;
+  }
+
+  /* In a Field, the switch sits before its label; description and error line up under the label. */
+  .nt-field:has(> .nt-switch) {
+    grid-template-columns: auto minmax(0, 1fr);
+    column-gap: var(--nt-space-2);
+    align-items: start;
+  }
+
+  .nt-field > .nt-switch {
+    order: -1;
+    /* Centred on the first line of the label, however many lines it wraps to. */
+    margin-block-start: max(0px, calc((var(--nt-text-md) * var(--nt-leading-snug) - var(--nt-switch-height)) / 2));
+  }
+
+  .nt-field:has(> .nt-switch) > :not(.nt-switch, input[aria-hidden='true']) {
+    grid-column: 2;
+  }
+
+  .nt-switch::after {
+    content: '';
+    position: absolute;
+    inset: calc(var(--nt-switch-hit-area) * -1);
+  }
+
+  .nt-switch[data-state='checked'] {
+    --nt-switch-track-bg: var(--nt-switch-track-checked-bg);
+  }
+
+  .nt-switch[aria-invalid='true'] {
+    --nt-switch-border-color: var(--nt-danger);
+  }
+
+  .nt-switch[aria-invalid='true'][data-state='checked'] {
+    --nt-switch-track-checked-bg: var(--nt-danger);
+    --nt-switch-thumb-checked-bg: var(--nt-danger-foreground);
+  }
+
+  .nt-switch:focus-visible {
+    outline: var(--nt-focus-ring);
+    outline-offset: var(--nt-focus-ring-offset);
+  }
+
+  .nt-switch[data-disabled] {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  .nt-switch-thumb {
+    display: block;
+    flex-shrink: 0;
+    width: var(--nt-switch-thumb-size);
+    height: var(--nt-switch-thumb-size);
+    border-radius: var(--nt-switch-radius);
+    background-color: var(--nt-switch-thumb-bg);
+    box-shadow: var(--nt-switch-thumb-shadow);
+    pointer-events: none;
+    transform: translateX(0);
+    /* Durations come from the motion tokens: zero under prefers-reduced-motion. */
+    transition-property: transform, background-color;
+    transition-duration: var(--nt-switch-duration);
+    transition-timing-function: var(--nt-ease-out);
+  }
+
+  .nt-switch-thumb[data-state='checked'] {
+    /* The thumb travels the inner width minus itself, which is the track width minus its height. */
+    transform: translateX(calc(var(--nt-switch-width) - var(--nt-switch-height)));
+    background-color: var(--nt-switch-thumb-checked-bg);
+  }
+
+  .nt-switch:dir(rtl) .nt-switch-thumb[data-state='checked'] {
+    transform: translateX(calc((var(--nt-switch-width) - var(--nt-switch-height)) * -1));
+  }
+
+  @media (forced-colors: active) {
+    .nt-switch {
+      forced-color-adjust: none;
+      border-color: ButtonText;
+      background-color: Canvas;
+    }
+
+    .nt-switch-thumb {
+      background-color: ButtonText;
+    }
+
+    .nt-switch[data-state='checked'] {
+      border-color: Highlight;
+      background-color: Highlight;
+    }
+
+    .nt-switch-thumb[data-state='checked'] {
+      background-color: HighlightText;
+    }
+
+    .nt-switch:focus-visible {
+      outline-color: Highlight;
+    }
+
+    .nt-switch[data-disabled] {
+      border-color: GrayText;
+      opacity: 1;
+    }
+
+    .nt-switch[data-disabled] .nt-switch-thumb {
+      background-color: GrayText;
+    }
+
+    .nt-switch[data-disabled][data-state='checked'] {
+      background-color: GrayText;
+    }
+
+    .nt-switch[data-disabled] .nt-switch-thumb[data-state='checked'] {
+      background-color: Canvas;
+    }
+  }
+}

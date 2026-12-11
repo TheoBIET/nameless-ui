@@ -29,6 +29,8 @@ export type {
 } from './popper/popper.tsx';
 export { Checkbox, CheckboxIndicator } from './checkbox/checkbox.tsx';
 export type { CheckboxIndicatorProps, CheckboxProps, CheckedState } from './checkbox/checkbox.tsx';
+export { Switch, SwitchThumb } from './switch/switch.tsx';
+export type { SwitchProps, SwitchThumbProps } from './switch/switch.tsx';
 
 // Hooks and helpers primitives are built from, public for custom components.
 export { BubbleInput } from '../utils/bubble-input.tsx';
