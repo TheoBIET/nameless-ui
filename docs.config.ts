@@ -46,6 +46,60 @@ const PAGE_WORDS = {
 } satisfies Record<Locale, Record<string, string>>;
 
 /**
+ * Search descriptions written for the components whose own description has no sentence break between 70 and 160
+ * characters, by slug and locale.
+ */
+const SEO_DESCRIPTIONS: Readonly<Record<string, Partial<Record<Locale, string>>>> = {
+  dialog: {
+    en: 'A modal window over the page for a task or a decision: focus is trapped and restored, Escape or the backdrop closes it, full screen on narrow viewports.',
+    fr: 'Une fenêtre modale au-dessus de la page pour une tâche ou une décision : focus piégé puis restauré, fermée par Escape ou le voile, plein écran sur mobile.',
+    es: 'Una ventana modal sobre la página para una tarea o una decisión: el foco queda atrapado y se restaura, Escape o el fondo la cierran; pantalla completa en móvil.',
+  },
+  popover: {
+    en: 'Rich, interactive content in a floating panel anchored to a trigger: non-modal by default, modal on demand, closed with Escape or an outside click.',
+  },
+  'streaming-text': {
+    en: 'Text that grows while a response streams in: plain paragraphs or your Markdown renderer, a caret while streaming, completed blocks reported for announcement.',
+  },
+  tabs: {
+    en: 'Layered sections of content shown one at a time: underline, pills or enclosed, two sizes, an animated indicator, horizontal or vertical.',
+    fr: 'Des sections de contenu superposées, affichées une à la fois : underline, pills ou enclosed, deux tailles, indicateur animé, horizontal ou vertical.',
+    es: 'Secciones de contenido superpuestas que se muestran de una en una: underline, pills o enclosed, dos tamaños, indicador animado, horizontal o vertical.',
+  },
+  checkbox: {
+    fr: 'Une case à cocher à trois états (cochée, non cochée, indéterminée) qui fonctionne dans les formulaires natifs : nom, valeur, champ requis, réinitialisation.',
+    es: 'Una casilla de tres estados (marcada, desmarcada, indeterminada) que funciona en formularios nativos: nombre, valor, campo obligatorio y restablecimiento.',
+  },
+  input: {
+    fr: 'Champ de saisie de texte sur une ligne : trois tailles, un état invalide et des emplacements de début et de fin pour icônes, préfixes, unités ou boutons.',
+  },
+  textarea: {
+    fr: 'Saisie de texte sur plusieurs lignes : trois tailles, état invalide, hauteur ajustée entre un minimum et un maximum de lignes, compteur de caractères.',
+    es: 'Campo de texto de varias líneas: tres tamaños, estado no válido, altura ajustada entre un mínimo y un máximo de líneas, y contador de caracteres.',
+  },
+};
+
+/** Search engines show about 160 characters of a description. */
+const SEO_DESCRIPTION_MAX = 160;
+
+/**
+ * A component's description for search results: the one written for it, else its code spans as plain text, cut to
+ * the leading sentences that fit when it is longer than search engines show. The page keeps the whole description.
+ */
+function seoDescription(slug: string, locale: Locale, description: string): string {
+  const written = SEO_DESCRIPTIONS[slug]?.[locale];
+  if (written !== undefined) return written;
+  const plain = description.replaceAll('`', '');
+  if (plain.length <= SEO_DESCRIPTION_MAX) return plain;
+  let fit = '';
+  for (const sentence of plain.match(/[^.!?]+[.!?]+(?:\s+|$)/g) ?? []) {
+    if ((fit + sentence).trim().length > SEO_DESCRIPTION_MAX) break;
+    fit += sentence;
+  }
+  return fit.trim() || plain;
+}
+
+/**
  * One page per component and language: English from `<slug>.meta.ts`, another language when the component has a
  * `<slug>.meta.<locale>.ts` translation (without one, the site shows the English page with a notice).
  */
@@ -84,6 +138,7 @@ async function componentPages(
             locale,
             title: meta.name,
             description: (translated ?? meta).description,
+            seo: { description: seoDescription(slug, locale, (translated ?? meta).description) },
             module: 'docs/site/_component-page.tsx',
             imports: hasStories ? { meta: metaPath, stories: storiesPath } : { meta: metaPath },
             props: {
@@ -178,6 +233,11 @@ export default {
   project: 'ui',
   title: 'nothing ui',
   tagline: 'Accessible React components whose whole look lives in one CSS file.',
+  seo: {
+    title: 'nothing ui — accessible React components, one CSS file',
+    description:
+      'Accessible React components whose whole look lives in one CSS file: primitives, components and themes you restyle with CSS custom properties.',
+  },
   repo: 'getnothing/ui',
   version: { from: 'package.json' },
   contentDir: 'docs/site',
@@ -194,6 +254,9 @@ export default {
     fr: {
       tagline:
         'Des composants React accessibles dont tout le style tient dans un seul fichier CSS. Primitives, composants et thèmes.',
+      seo: {
+        title: 'nothing ui — composants React accessibles, un fichier CSS',
+      },
       nav: translate(nav, [{ label: 'Documentation' }, { label: 'Composants' }, { label: 'Storybook' }]),
       home: {
         actions: translate(actions, [{ label: 'Bien démarrer' }, { label: 'Storybook' }]),
@@ -241,6 +304,9 @@ export default {
     es: {
       tagline:
         'Componentes de React accesibles cuyo aspecto entero vive en un solo archivo CSS. Primitivas, componentes y temas.',
+      seo: {
+        title: 'nothing ui — componentes React accesibles, un archivo CSS',
+      },
       nav: translate(nav, [{ label: 'Documentación' }, { label: 'Componentes' }, { label: 'Storybook' }]),
       home: {
         actions: translate(actions, [{ label: 'Empezar' }, { label: 'Storybook' }]),
