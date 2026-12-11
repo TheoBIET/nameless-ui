@@ -124,9 +124,25 @@
     outline-offset: var(--nt-focus-ring-offset);
   }
 
-  /* Other actions of an interactive card sit above the stretched hit area and stay their own targets. */
-  .nt-card:has(.nt-card-link)
-    :is(a[href], button, input, select, textarea, summary, label, [tabindex]):not(.nt-card-link) {
+  /*
+   * Other actions of an interactive card sit above the stretched hit area and stay their own targets. Zero
+   * specificity (`:where`), so a component's own `position` (a portaled DialogContent, a popper) always wins.
+   */
+  :where(.nt-card:has(.nt-card-link))
+    :where(
+      a[href],
+      button,
+      input,
+      select,
+      textarea,
+      summary,
+      label,
+      [tabindex],
+      [contenteditable]:not([contenteditable='false']),
+      audio[controls],
+      video[controls],
+      iframe
+    ):not(.nt-card-link) {
     position: relative;
     z-index: 1;
   }
