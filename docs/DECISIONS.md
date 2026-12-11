@@ -368,10 +368,10 @@ Markers: `**Breaking:**`, `**Deprecated:**`. `Migration:` is required after eith
   floor is a deliberate change made when a dependent starts using something newer. When the Node LTS moves, every
   `engines.node` moves with it, with a changeset for published packages.
 
-## ADR-022 — Charts: `@getnothing/charts` on its own SVG, build-time chart colours in `ui` (Proposed)
+## ADR-022 — Charts: `@getnothing/charts` on its own SVG, build-time chart colours in `ui`
 
-- **Status:** Proposed on 2026-12-11 (UIL-147). The implementation tasks are sub-tasks of UIL-147 and start once this
-  is approved.
+- **Status:** Accepted on 2026-12-11 (UIL-147), by the orchestrator on the maintainer's behalf. The implementation
+  tasks are sub-tasks of UIL-147.
 - **Context:** COMPONENTS.md lists Charts, and the dashboard block (UIL-100) needs at least a sparkline. The research in
   [research/anti-slop-references.md](research/anti-slop-references.md) §7 sets the look (axes, marks, tooltip, motion)
   from Evil Charts (MIT), Arc (palette), Kobra (single-hue ramp) and BoardUI (chart cards). It also lists what every
