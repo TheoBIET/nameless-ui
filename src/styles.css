@@ -23,6 +23,7 @@
 @import './components/separator/separator.css';
 @import './components/skeleton/skeleton.css';
 @import './components/spinner/spinner.css';
+@import './components/streaming-text/streaming-text.css';
 @import './components/switch/switch.css';
 @import './components/tabs/tabs.css';
 @import './components/text/text.css';

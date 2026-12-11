@@ -143,6 +143,13 @@ export type {
   MeterState,
   MeterValueDetails,
 } from './components/meter/index.ts';
+export { StreamingText } from './components/streaming-text/index.ts';
+export type {
+  StreamingTextBlock,
+  StreamingTextBlockKind,
+  StreamingTextProps,
+  StreamingTextRenderState,
+} from './components/streaming-text/index.ts';
 export {
   Tooltip,
   TooltipArrow,
