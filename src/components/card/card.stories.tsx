@@ -27,9 +27,10 @@ function Grid({ children, min = 220 }: { children: ReactNode; min?: number }) {
     <div
       style={{
         display: 'grid',
-        gridTemplateColumns: `repeat(auto-fill, minmax(${min}px, 1fr))`,
+        gridTemplateColumns: `repeat(auto-fill, minmax(min(${min}px, 100%), 1fr))`,
         gap: 'var(--nt-space-4)',
         width: 'min(100vw - 2rem, 720px)',
+        maxWidth: '100%',
       }}
     >
       {children}
@@ -177,6 +178,7 @@ export const Interactive: Story = {
 };
 
 export const DarkMode: Story = {
+  parameters: { layout: 'fullscreen' },
   render: () => (
     <div data-nt-mode="dark" style={{ background: 'var(--nt-background)', padding: 'var(--nt-space-6)' }}>
       <Grid>
@@ -225,7 +227,16 @@ export const Accessibility: Story = {
 
 export const Composition: Story = {
   render: () => (
-    <ul style={{ listStyle: 'none', margin: 0, padding: 0, display: 'grid', gap: 'var(--nt-space-3)', width: 420 }}>
+    <ul
+      style={{
+        listStyle: 'none',
+        margin: 0,
+        padding: 0,
+        display: 'grid',
+        gap: 'var(--nt-space-3)',
+        width: 'min(420px, 100%)',
+      }}
+    >
       {['Atlas', 'Beacon'].map((name) => (
         <Card key={name} asChild size="sm">
           <li>
@@ -350,7 +361,7 @@ const MODES = ['light', 'dark'] as const;
 export const ThemeMatrix: Story = {
   parameters: { layout: 'fullscreen' },
   render: () => (
-    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(420px, 1fr))' }}>
+    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(420px, 100%), 1fr))' }}>
       {THEMES.flatMap((theme) =>
         MODES.map((mode) => (
           <section
