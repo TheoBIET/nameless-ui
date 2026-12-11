@@ -7,7 +7,7 @@ import { createRef } from 'react';
 import { renderToString } from 'react-dom/server';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
-import { resetDevWarnings } from '../../utils/dev-warning.ts';
+import { resetDeprecationWarnings } from '../../utils/deprecation.ts';
 import { getMeterState, Meter, MeterLegend } from './meter.tsx';
 import type { MeterSegment } from './meter.tsx';
 
@@ -386,7 +386,7 @@ describe('meter.css', () => {
 
 describe('Meter without an accessible name', () => {
   afterEach(() => {
-    resetDevWarnings();
+    resetDeprecationWarnings();
     vi.unstubAllEnvs();
     vi.restoreAllMocks();
   });

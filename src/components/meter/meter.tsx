@@ -1,7 +1,7 @@
 import type { ComponentProps, CSSProperties, ReactNode } from 'react';
 
 import { cx } from '../../utils/cx.ts';
-import { warnOnce } from '../../utils/dev-warning.ts';
+import { warnOnce } from '../../utils/deprecation.ts';
 
 // Every part is server-safe: no hooks, no state, no effects, no event handlers, no `'use client'`.
 
