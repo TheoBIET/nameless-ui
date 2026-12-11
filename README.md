@@ -198,14 +198,14 @@ share of it. Each component's page on the site repeats its numbers, and the full
 | [tooltip](https://ui.getnothing.dev/components/tooltip/)         |         13.5 kB |           0.7 kB |
 | `@getnothing/ui` (every export)                                  |         29.6 kB |                — |
 | `@getnothing/ui/primitives` (every export)                       |         23.1 kB |                — |
-| `@getnothing/ui/tokens` (every export)                           |          3.4 kB |                — |
-| `@getnothing/ui/styles.css`                                      |               — |          13.0 kB |
-| `@getnothing/ui/tailwind.css`                                    |               — |          13.7 kB |
-| `@getnothing/ui/tokens.css`                                      |               — |           1.9 kB |
-| `@getnothing/ui/themes/editorial.css`                            |               — |           0.9 kB |
-| `@getnothing/ui/themes/neo-brutalist.css`                        |               — |           0.9 kB |
+| `@getnothing/ui/tokens` (every export)                           |          6.8 kB |                — |
+| `@getnothing/ui/styles.css`                                      |               — |          13.2 kB |
+| `@getnothing/ui/tailwind.css`                                    |               — |          14.0 kB |
+| `@getnothing/ui/tokens.css`                                      |               — |           2.1 kB |
+| `@getnothing/ui/themes/editorial.css`                            |               — |           1.1 kB |
+| `@getnothing/ui/themes/neo-brutalist.css`                        |               — |           1.1 kB |
 | `@getnothing/ui/themes/neutral.css`                              |               — |           0.6 kB |
-| `@getnothing/ui/themes/site.css`                                 |               — |           0.9 kB |
+| `@getnothing/ui/themes/site.css`                                 |               — |           1.0 kB |
 
 <!-- size:end -->
 

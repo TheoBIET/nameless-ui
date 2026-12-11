@@ -1,3 +1,4 @@
+import { CHART_DEFAULTS } from './chart-defaults.ts';
 import { ref } from './prefix.ts';
 import type { TokenCategory, TokenDefinition } from './types.ts';
 
@@ -160,6 +161,26 @@ export const semanticTokens: TokenDefinition[] = [
   semantic('border-width-strong', 'border', `calc(${ref('border-width')} * 2)`, 'Emphasised border width.'),
 
   ...TONES.flatMap(tonePalette),
+
+  // Charts: oklch() literals generated from the accent by chartPalette() (ADR-022 §3), per theme, by scripts/generate.ts.
+  ...[1, 2, 3, 4, 5].map((step) =>
+    semantic(
+      `chart-${step}`,
+      'color',
+      CHART_DEFAULTS[`chart-${step}`] ?? '',
+      step === 1
+        ? 'Chart series 1: the accent, at 3:1 or more.'
+        : `Chart series ${step}, apart from the others under colour-vision deficiencies.`,
+    ),
+  ),
+  ...[1, 2, 3, 4, 5].map((step) =>
+    semantic(
+      `chart-sequential-${step}`,
+      'color',
+      CHART_DEFAULTS[`chart-sequential-${step}`] ?? '',
+      `Sequential chart step ${step} of 5, faintest to strongest.`,
+    ),
+  ),
 
   // Focus
   semantic('focus-ring-color', 'focus', ref('primary'), 'Colour of the keyboard focus outline.'),

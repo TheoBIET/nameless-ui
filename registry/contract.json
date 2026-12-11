@@ -4206,6 +4206,14 @@
       "kind": "export",
       "status": "stable"
     },
+    "export @getnothing/ui/tokens#ChartPalette": {
+      "kind": "export",
+      "status": "stable"
+    },
+    "export @getnothing/ui/tokens#ChartPaletteOptions": {
+      "kind": "export",
+      "status": "stable"
+    },
     "export @getnothing/ui/tokens#Deprecation": {
       "kind": "export",
       "status": "stable"
@@ -4243,6 +4251,10 @@
       "status": "stable"
     },
     "export @getnothing/ui/tokens#allTokens": {
+      "kind": "export",
+      "status": "stable"
+    },
+    "export @getnothing/ui/tokens#chartPalette": {
       "kind": "export",
       "status": "stable"
     },
@@ -7386,6 +7398,86 @@
       "detail": {
         "tier": "semantic",
         "category": "border"
+      }
+    },
+    "token --nt-chart-1": {
+      "kind": "token",
+      "status": "stable",
+      "detail": {
+        "tier": "semantic",
+        "category": "color"
+      }
+    },
+    "token --nt-chart-2": {
+      "kind": "token",
+      "status": "stable",
+      "detail": {
+        "tier": "semantic",
+        "category": "color"
+      }
+    },
+    "token --nt-chart-3": {
+      "kind": "token",
+      "status": "stable",
+      "detail": {
+        "tier": "semantic",
+        "category": "color"
+      }
+    },
+    "token --nt-chart-4": {
+      "kind": "token",
+      "status": "stable",
+      "detail": {
+        "tier": "semantic",
+        "category": "color"
+      }
+    },
+    "token --nt-chart-5": {
+      "kind": "token",
+      "status": "stable",
+      "detail": {
+        "tier": "semantic",
+        "category": "color"
+      }
+    },
+    "token --nt-chart-sequential-1": {
+      "kind": "token",
+      "status": "stable",
+      "detail": {
+        "tier": "semantic",
+        "category": "color"
+      }
+    },
+    "token --nt-chart-sequential-2": {
+      "kind": "token",
+      "status": "stable",
+      "detail": {
+        "tier": "semantic",
+        "category": "color"
+      }
+    },
+    "token --nt-chart-sequential-3": {
+      "kind": "token",
+      "status": "stable",
+      "detail": {
+        "tier": "semantic",
+        "category": "color"
+      }
+    },
+    "token --nt-chart-sequential-4": {
+      "kind": "token",
+      "status": "stable",
+      "detail": {
+        "tier": "semantic",
+        "category": "color"
+      }
+    },
+    "token --nt-chart-sequential-5": {
+      "kind": "token",
+      "status": "stable",
+      "detail": {
+        "tier": "semantic",
+        "category": "color"
       }
     },
     "token --nt-control-height": {

@@ -4,6 +4,7 @@ import base from '@getnothing/oxfmt/oxfmtrc.json' with { type: 'json' };
 const generated = [
   'src/tokens/tokens.css',
   'src/tokens/tokens.json',
+  'src/tokens/chart-defaults.ts',
   'src/themes/*.css',
   'src/themes/*.json',
   'src/tailwind.css',

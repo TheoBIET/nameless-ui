@@ -42,7 +42,17 @@
     "weight-medium": "500",
     "weight-semibold": "620",
     "leading-tight": "1.1",
-    "leading-relaxed": "1.7"
+    "leading-relaxed": "1.7",
+    "chart-1": "light-dark(oklch(0.447 0.097 240.7), oklch(0.818 0.076 223.4))",
+    "chart-2": "light-dark(oklch(0.57 0.132 60.7), oklch(0.6 0.176 43.4))",
+    "chart-3": "light-dark(oklch(0.32 0.06 30.7), oklch(0.95 0.06 103.4))",
+    "chart-4": "light-dark(oklch(0.62 0.18 300.7), oklch(0.6 0.18 283.4))",
+    "chart-5": "light-dark(oklch(0.57 0.102 180.7), oklch(0.7 0.06 13.4))",
+    "chart-sequential-1": "light-dark(oklch(0.92 0.03 240.7), oklch(0.3 0.05 223.4))",
+    "chart-sequential-2": "light-dark(oklch(0.79 0.06 240.7), oklch(0.43 0.075 223.4))",
+    "chart-sequential-3": "light-dark(oklch(0.66 0.09 240.7), oklch(0.56 0.1 223.4))",
+    "chart-sequential-4": "light-dark(oklch(0.53 0.12 240.7), oklch(0.69 0.125 223.4))",
+    "chart-sequential-5": "light-dark(oklch(0.4 0.092 240.7), oklch(0.82 0.124 223.4))"
   },
   "css": "\n[data-nt-theme='site'] :where(code, kbd, pre, samp) {\n  font-variation-settings: 'MONO' 1;\n}\n"
 }
