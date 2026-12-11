@@ -1,5 +1,11 @@
 # @theobiet/nameless-ui
 
+## 0.3.0
+
+### Minor Changes
+
+- 88832db: Add **Badge**: a server-safe, non-interactive pill for statuses, counts and categories. Solid, soft and outline variants, six tones, two sizes, an optional decorative `dot` and `asChild`.
+
 ## 0.2.0
 
 ### Minor Changes
