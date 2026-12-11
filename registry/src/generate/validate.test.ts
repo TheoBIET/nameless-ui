@@ -1,5 +1,5 @@
 import type { ComponentMeta } from '../types.ts';
-import { checkDeprecation, checkDeprecations, compareVersions, earliestRemoval } from './validate.ts';
+import { checkCategory, checkDeprecation, checkDeprecations, compareVersions, earliestRemoval } from './validate.ts';
 
 const deprecation = { since: '0.12.0', removeIn: '0.13.0', reason: 'Renamed.' };
 
@@ -121,6 +121,31 @@ describe('checkDeprecations', () => {
     value.parts[0]!.className = 'nt-card';
     expect(run(value)).toEqual([
       'components/panel Panel: `className` "nt-card" must be `nt-panel` or `nt-panel-<part>`',
+    ]);
+  });
+});
+
+describe('checkCategory', () => {
+  const run = (value: ComponentMeta): string[] => {
+    const problems: string[] = [];
+    checkCategory(value, 'here', problems);
+    return problems;
+  };
+
+  it('accepts the known categories, ai included', () => {
+    expect(run(meta())).toEqual([]);
+    expect(run(meta({ category: 'ai', status: 'experimental' }))).toEqual([]);
+  });
+
+  it('rejects an unknown category', () => {
+    expect(run(meta({ category: 'charts' as ComponentMeta['category'] }))).toEqual([
+      'here: `category` must be one of foundations, forms, overlays, navigation, data-display, feedback, advanced, ai',
+    ]);
+  });
+
+  it('keeps ai components experimental', () => {
+    expect(run(meta({ category: 'ai', status: 'stable' }))).toEqual([
+      "here: `category: 'ai'` components are `status: 'experimental'`",
     ]);
   });
 });

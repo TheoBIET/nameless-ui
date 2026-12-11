@@ -13,7 +13,9 @@ export type ComponentCategory =
   | 'navigation'
   | 'data-display'
   | 'feedback'
-  | 'advanced';
+  | 'advanced'
+  /** Components for AI interfaces (streamed text, tool calls, reasoning): `experimental` while the category settles. */
+  | 'ai';
 
 export type ComponentStatus = 'experimental' | 'stable' | 'deprecated';
 
