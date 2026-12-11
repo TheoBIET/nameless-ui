@@ -109,11 +109,11 @@ export const meta: ComponentMeta = {
     ],
   },
   tokens: [
-    { name: '--nt-text-font-size', description: 'Font size (default `1em`: inherits).' },
-    { name: '--nt-text-line-height', description: 'Line height, set with `size`.' },
-    { name: '--nt-text-font-weight', description: 'Font weight, set with `weight`.' },
-    { name: '--nt-text-color', description: 'Text colour (default `currentColor`: inherits).' },
-    { name: '--nt-text-line-clamp', description: 'Number of lines kept by `lineClamp`.' },
+    { name: '--nt-typography-font-size', description: 'Font size (default `1em`: inherits).' },
+    { name: '--nt-typography-line-height', description: 'Line height, set with `size`.' },
+    { name: '--nt-typography-font-weight', description: 'Font weight, set with `weight`.' },
+    { name: '--nt-typography-color', description: 'Text colour (default `currentColor`: inherits).' },
+    { name: '--nt-typography-line-clamp', description: 'Number of lines kept by `lineClamp`.' },
   ],
   dependencies: { primitives: ['slot'], components: [], npm: [] },
 };

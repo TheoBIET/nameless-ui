@@ -48,7 +48,7 @@ describe('Text', () => {
     const text = screen.getByText('Clamped');
     expect(text).toHaveAttribute('data-line-clamp', '');
     expect(text).not.toHaveAttribute('data-truncate');
-    expect(text.style.getPropertyValue('--nt-text-line-clamp')).toBe('3');
+    expect(text.style.getPropertyValue('--nt-typography-line-clamp')).toBe('3');
     expect(text.style.maxWidth).toBe('200px');
   });
 
@@ -98,6 +98,6 @@ describe('Text', () => {
     );
     expect(html).toContain('<p class="nt-text"');
     expect(html).toContain('data-tone="danger"');
-    expect(html).toContain('--nt-text-line-clamp:2');
+    expect(html).toContain('--nt-typography-line-clamp:2');
   });
 });

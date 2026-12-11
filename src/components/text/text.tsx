@@ -54,7 +54,7 @@ export function Text({
       {...props}
       ref={ref}
       className={cx('nt-text', className)}
-      style={withLineClamp(style, '--nt-text-line-clamp', lines)}
+      style={withLineClamp(style, '--nt-typography-line-clamp', lines)}
       data-size={size}
       data-weight={weight}
       data-tone={tone}

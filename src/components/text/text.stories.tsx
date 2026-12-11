@@ -173,7 +173,7 @@ export const Composition: Story = {
 export const Customization: Story = {
   render: () => (
     <Stack>
-      <Text as="p" style={{ '--nt-text-color': 'var(--nt-info-text)' } as CSSProperties}>
+      <Text as="p" style={{ '--nt-typography-color': 'var(--nt-info-text)' } as CSSProperties}>
         Colour through the component token.
       </Text>
       <Text as="p" size="lg" style={{ fontFamily: 'var(--nt-font-family-mono)' }}>
