@@ -25,6 +25,7 @@
     "!src/**/*.test.ts",
     "!src/**/*.test.tsx",
     "!src/**/__tests__",
+    "!dist/size.json",
     "README.md",
     "LICENSE"
   ],
@@ -57,7 +58,8 @@
   },
   "scripts": {
     "generate": "node scripts/generate.ts",
-    "build": "rm -rf dist && node scripts/generate.ts && tsc -p tsconfig.build.json && node scripts/copy-assets.ts && node registry/scripts/build.ts",
+    "build": "rm -rf dist && node scripts/generate.ts && tsc -p tsconfig.build.json && node scripts/copy-assets.ts && node registry/scripts/build.ts && node scripts/size.ts",
+    "size": "node scripts/size.ts",
     "check-types": "node scripts/generate.ts --check && node registry/scripts/contract.ts --check && tsc -p tsconfig.json && tsc -p registry/tsconfig.json && node registry/scripts/check-examples.ts",
     "contract": "node registry/scripts/contract.ts",
     "check-contract": "node registry/scripts/contract.ts --check",
@@ -85,6 +87,7 @@
     "@types/node": "^26.6.12",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
+    "esbuild": "0.28.2",
     "jsdom": "^31.1.0",
     "oxfmt": "0.82.0",
     "oxlint": "1.97.0",
