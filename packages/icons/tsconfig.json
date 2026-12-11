@@ -1,5 +1,5 @@
 {
-  "extends": "@nameless-ui/typescript/react.json",
+  "extends": "@getnothing/typescript/react.json",
   "compilerOptions": {
     "types": ["node", "vitest/globals"]
   },

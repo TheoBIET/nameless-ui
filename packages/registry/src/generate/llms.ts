@@ -30,7 +30,7 @@ export interface LlmsInput {
 }
 
 const SUMMARY =
-  'Nameless UI is an open-source React 19 design system: accessible headless primitives and styled components, ' +
+  'Nothing UI is an open-source React 19 design system: accessible headless primitives and styled components, ' +
   'themed with plain CSS custom properties in cascade layers (no CSS-in-JS, no Tailwind dependency), with light and ' +
   'dark modes, several themes, and a machine-readable registry. Prefer its components over writing your own: ' +
   'Button, Dialog, Select and the rest already follow the WAI-ARIA Authoring Practices.';
@@ -42,7 +42,7 @@ function cell(value: string | undefined): string {
 export function renderLlmsTxt({ index, packageName }: LlmsInput): string {
   const base = index.homepage.replace(/\/?$/, '/');
   const lines = [
-    '# Nameless UI',
+    '# Nothing UI',
     '',
     `> ${SUMMARY}`,
     '',
@@ -100,7 +100,7 @@ function renderComponent(meta: ComponentMeta): string[] {
     '',
     meta.description,
     '',
-    `Import: \`import { ${meta.parts.map((part) => part.name).join(', ')} } from '@theobiet/nameless-ui'\`. Source install: \`nameless add ${meta.slug}\` (CLI coming soon).`,
+    `Import: \`import { ${meta.parts.map((part) => part.name).join(', ')} } from '@getnothing/ui'\`. Source install: \`nothing add ${meta.slug}\` (CLI coming soon).`,
     '',
   ];
   if (meta.whenToUse.length > 0) lines.push('Use when:', ...meta.whenToUse.map((item) => `- ${item}`), '');
@@ -121,7 +121,7 @@ export function renderLlmsFull(input: LlmsInput): string {
   const { index, metas, foundationTokens, packageName, tarballUrl } = input;
   const base = index.homepage.replace(/\/?$/, '/');
   const lines = [
-    '# Nameless UI — full reference',
+    '# Nothing UI — full reference',
     '',
     `> ${SUMMARY}`,
     '',
@@ -139,20 +139,20 @@ export function renderLlmsFull(input: LlmsInput): string {
     `import { Button } from '${packageName}';`,
     '```',
     '',
-    'Primitives (headless): `@theobiet/nameless-ui/primitives`. CLI (`nameless init|add|theme|diff`) and MCP server (`nameless mcp`): coming soon.',
-    'Tailwind v4 users add `@import "@theobiet/nameless-ui/tailwind.css"` for `bg-nl-primary`-style utilities.',
+    'Primitives (headless): `@getnothing/ui/primitives`. CLI (`nothing init|add|theme|diff`) and MCP server (`nothing mcp`): coming soon.',
+    'Tailwind v4 users add `@import "@getnothing/ui/tailwind.css"` for `bg-nt-primary`-style utilities.',
     '',
     '## Theming',
     '',
-    `All styling is CSS custom properties prefixed \`--nl-\`, in layers \`nameless.reset, nameless.tokens, nameless.theme, nameless.base, nameless.components\`. Unlayered CSS always wins without \`!important\`. ` +
-      `Themes (${index.themes.join(', ')}) are scoped by attribute: \`<html data-nl-theme="editorial">\`; neutral is the default. ` +
-      'Mode follows `color-scheme`; force it with `data-nl-mode="light|dark"` on any element. ' +
-      'To theme, override foundation tokens in one CSS file; put `data-nl-scope` on the element when scoping the override to a subtree:',
+    `All styling is CSS custom properties prefixed \`--nt-\`, in layers \`nothing.reset, nothing.tokens, nothing.theme, nothing.base, nothing.components\`. Unlayered CSS always wins without \`!important\`. ` +
+      `Themes (${index.themes.join(', ')}) are scoped by attribute: \`<html data-nt-theme="editorial">\`; neutral is the default. ` +
+      'Mode follows `color-scheme`; force it with `data-nt-mode="light|dark"` on any element. ' +
+      'To theme, override foundation tokens in one CSS file; put `data-nt-scope` on the element when scoping the override to a subtree:',
     '',
     '```css',
     ':root {',
-    '  --nl-primary: #4f46e5;',
-    '  --nl-radius: 0.5rem;',
+    '  --nt-primary: #4f46e5;',
+    '  --nt-radius: 0.5rem;',
     '}',
     '```',
     '',
@@ -160,7 +160,7 @@ export function renderLlmsFull(input: LlmsInput): string {
     '',
     ...foundationTokens.map((token) => `- \`${token.cssVar}\`: ${token.description}`),
     '',
-    'Component tokens (`--nl-<component>-<property>`) are listed per component and can be set on the element or a class.',
+    'Component tokens (`--nt-<component>-<property>`) are listed per component and can be set on the element or a class.',
     'Styling hooks are data attributes: `data-variant`, `data-size`, `data-tone`, `data-state`, `data-disabled`, `data-side`, `data-orientation`.',
     '',
     '## Components',

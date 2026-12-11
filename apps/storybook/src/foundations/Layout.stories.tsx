@@ -10,21 +10,21 @@ type Story = StoryObj<typeof meta>;
 
 export const Spacing: Story = {
   render: () => (
-    <Section title="Spacing (scales with --nl-density)">
+    <Section title="Spacing (scales with --nt-density)">
       {byPrefix('spacing', 'space-').map((token) => (
         <div
           key={token.name}
           style={{
             display: 'flex',
             alignItems: 'center',
-            gap: 'var(--nl-space-4)',
-            marginBlockEnd: 'var(--nl-space-1)',
+            gap: 'var(--nt-space-4)',
+            marginBlockEnd: 'var(--nt-space-1)',
           }}
         >
-          <code style={{ width: '9rem', fontSize: 'var(--nl-text-xs)' }}>{token.cssVar}</code>
+          <code style={{ width: '9rem', fontSize: 'var(--nt-text-xs)' }}>{token.cssVar}</code>
           <div
             aria-hidden="true"
-            style={{ width: `var(${token.cssVar})`, height: '0.75rem', background: 'var(--nl-primary)' }}
+            style={{ width: `var(${token.cssVar})`, height: '0.75rem', background: 'var(--nt-primary)' }}
           />
         </div>
       ))}
@@ -42,10 +42,10 @@ export const Radius: Story = {
               aria-hidden="true"
               style={{
                 height: '4rem',
-                background: 'var(--nl-surface-raised, var(--nl-surface))',
-                border: 'var(--nl-border-width) solid var(--nl-border-strong, var(--nl-border))',
+                background: 'var(--nt-surface-raised, var(--nt-surface))',
+                border: 'var(--nt-border-width) solid var(--nt-border-strong, var(--nt-border))',
                 borderRadius: `var(${token.cssVar})`,
-                marginBlockEnd: 'var(--nl-space-1-5)',
+                marginBlockEnd: 'var(--nt-space-1-5)',
               }}
             />
             <TokenLabel token={token} />
@@ -68,10 +68,10 @@ export const Shadows: Story = {
                 aria-hidden="true"
                 style={{
                   height: '4rem',
-                  background: 'var(--nl-surface)',
-                  borderRadius: 'var(--nl-radius-md)',
+                  background: 'var(--nt-surface)',
+                  borderRadius: 'var(--nt-radius-md)',
                   boxShadow: `var(${token.cssVar})`,
-                  marginBlockEnd: 'var(--nl-space-2)',
+                  marginBlockEnd: 'var(--nt-space-2)',
                 }}
               />
               <TokenLabel token={token} />

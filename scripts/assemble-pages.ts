@@ -32,7 +32,7 @@ for (const [from, to] of parts) {
 if (!(await exists(join(out, 'index.html')))) {
   await writeFile(
     join(out, 'index.html'),
-    '<!doctype html><meta charset="utf-8"><title>Nameless UI</title><p>Nameless UI — the site is on its way.</p>',
+    '<!doctype html><meta charset="utf-8"><title>Nothing UI</title><p>Nothing UI — the site is on its way.</p>',
   );
 }
 // GitHub Pages must not run Jekyll over Next's _next/ folder.

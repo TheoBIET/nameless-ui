@@ -1,8 +1,8 @@
 {
-  "name": "@nameless-ui/registry",
+  "name": "@getnothing/registry",
   "version": "0.0.0",
   "private": true,
-  "description": "Registry, llms.txt and agent-facing metadata generated from the Nameless UI sources",
+  "description": "Registry, llms.txt and agent-facing metadata generated from the Nothing UI sources",
   "license": "MIT",
   "type": "module",
   "exports": {
@@ -14,9 +14,9 @@
     "test": "vitest run"
   },
   "devDependencies": {
-    "@nameless-ui/icons": "workspace:*",
-    "@nameless-ui/typescript": "workspace:*",
-    "@theobiet/nameless-ui": "workspace:*",
+    "@getnothing/icons": "workspace:*",
+    "@getnothing/typescript": "workspace:*",
+    "@getnothing/ui": "workspace:*",
     "@types/node": "^26.6.12",
     "vitest": "^5.1.2"
   }

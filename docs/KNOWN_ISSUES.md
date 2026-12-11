@@ -12,7 +12,7 @@ Problems met in a larger application, recorded so this library avoids them by de
 
 - **Unverified accessibility checklists** drift from reality → a11y checks run in CI (Storybook a11y addon, contrast
   tests on every theme), not in a document.
-- **Complex focus-ring logic** (modality providers, halo workarounds) → `:focus-visible` only, one `--nl-focus-ring`
+- **Complex focus-ring logic** (modality providers, halo workarounds) → `:focus-visible` only, one `--nt-focus-ring`
   token set, outline-based so transitions never clip it.
 - **Misleading icon names** (a "copy" icon drawing a link, a social logo named "X") → names describe the glyph,
   brand marks live in a separate category.

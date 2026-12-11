@@ -3,7 +3,7 @@
 - **Published:** 1,512 icons × 6 variants = 9,072 drawings. **Staging:** 2 glyphs, no exports.
 - Published source: pinned `@phosphor-icons/core@2.1.1` (MIT). Staging: Lucide 0.468.0 brain-circuit (ISC),
   Tabler 3.26.0 brand-bluesky (MIT). Full notices at root, package root and in build output.
-- Private `@nameless-ui/icons`; React `^19.0.0` is its only peer, no runtime dependencies. Generated files are ignored.
+- Private `@getnothing/icons`; React `^19.0.0` is its only peer, no runtime dependencies. Generated files are ignored.
 - No push or PR. Work remains on `feat/icons`; the orchestrator owns integration and release.
 
 ## Runtime integration
@@ -13,7 +13,7 @@ Preserve internal relative paths, including the nested `icons/` directory, and `
 the catalog during this copy. Carry the package notices into the runtime distribution and merge its root notices with
 any other sources. Keep runtime JavaScript side-effect-free in its `sideEffects` metadata (CSS may remain side-effectful).
 
-Add these exports to `packages/nameless-ui/package.json`:
+Add these exports to `packages/ui/package.json`:
 
 ```json
 {
@@ -33,8 +33,8 @@ Add these exports to `packages/nameless-ui/package.json`:
 }
 ```
 
-The wildcard gives public direct imports such as `@theobiet/nameless-ui/icons/gear`. The private package uses
-`@nameless-ui/icons/icons/gear`. Keep `dynamic` separate from the static entry. Static exports include per-icon
+The wildcard gives public direct imports such as `@getnothing/ui/icons/gear`. The private package uses
+`@getnothing/icons/icons/gear`. Keep `dynamic` separate from the static entry. Static exports include per-icon
 components, `IconProvider`, `useIconContext`, `iconVariants`, and their types. Dynamic exports include `Icon`,
 `IconName` and `DynamicIconProps`. Metadata has the requested search fields and all six variants for each glyph.
 
@@ -51,7 +51,7 @@ style selector to `IconProvider`, then open the PR. These shared-file changes ar
 - Phosphor uses filled outlines. `variant` controls visual weight; `strokeWidth` is inherited and forwarded for
   explicitly stroked SVG content but does not reshape Phosphor's filled paths. This preserves weight coherence.
 - Exact `24/256` scaling preserves upstream geometry. Every path uses inherited `currentColor`; duotone secondary
-  opacity is `var(--nl-icon-duotone-opacity, 0.2)`. No generated IDs, clips or masks.
+  opacity is `var(--nt-icon-duotone-opacity, 0.2)`. No generated IDs, clips or masks.
 - Per-icon context hooks require client boundaries. All icons render in ordinary SSR; server components may import
   them as client components. There is no separate provider-free RSC-only API or Next.js integration test.
 - Dynamic loading uses Suspense and literal imports. Streaming SSR resolves artwork; non-streaming SSR emits fallback.

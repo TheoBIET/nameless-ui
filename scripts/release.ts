@@ -5,14 +5,14 @@ import { execFileSync } from 'node:child_process';
 import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 
-const manifest: unknown = JSON.parse(await readFile('packages/nameless-ui/package.json', 'utf8'));
+const manifest: unknown = JSON.parse(await readFile('packages/ui/package.json', 'utf8'));
 if (
   typeof manifest !== 'object' ||
   manifest === null ||
   !('version' in manifest) ||
   typeof manifest.version !== 'string'
 ) {
-  throw new Error('release: packages/nameless-ui/package.json has no version');
+  throw new Error('release: packages/ui/package.json has no version');
 }
 const version = manifest.version;
 const tag = `v${version}`;
@@ -38,7 +38,7 @@ if (process.env.NPM_TOKEN) {
   console.log('release: NPM_TOKEN not set, skipping npm publish');
 }
 
-const changelog = await readFile('packages/nameless-ui/CHANGELOG.md', 'utf8').catch(() => '');
+const changelog = await readFile('packages/ui/CHANGELOG.md', 'utf8').catch(() => '');
 const section = changelog.split(/^## /m).find((part) => part.startsWith(`${version}\n`));
 const notes = section ? section.slice(version.length).trim() : `Release ${tag}`;
 
@@ -47,7 +47,7 @@ run('git', ['push', 'origin', tag]);
 // The installable tarball is attached to every release, so the package can be used without the npm registry:
 // pnpm add https://github.com/getnothing/ui/releases/download/<tag>/<file>.tgz
 const artifacts = join(process.cwd(), 'release-artifacts');
-run('pnpm', ['--filter', '@theobiet/nameless-ui', 'pack', '--pack-destination', artifacts]);
+run('pnpm', ['--filter', '@getnothing/ui', 'pack', '--pack-destination', artifacts]);
 const tarballs = run('ls', ['release-artifacts'])
   .split('\n')
   .filter((file) => file.endsWith('.tgz'))

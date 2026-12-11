@@ -1,0 +1,136 @@
+@layer nothing.components {
+  .nt-badge {
+    /* Component tokens: override on any ancestor, a class, or inline style. */
+    --nt-badge-height: 1.5rem;
+    --nt-badge-padding-x: var(--nt-space-2);
+    --nt-badge-gap: var(--nt-space-1-5);
+    --nt-badge-radius: var(--nt-radius-full);
+    --nt-badge-font-size: var(--nt-text-sm);
+    --nt-badge-font-weight: var(--nt-weight-medium);
+    --nt-badge-border-width: var(--nt-border-width);
+    --nt-badge-dot-size: 0.5rem;
+
+    /* Tone palette, set per data-tone below. */
+    --nt-badge-solid: var(--nt-primary);
+    --nt-badge-on-solid: var(--nt-primary-foreground);
+    --nt-badge-soft: var(--nt-primary-soft);
+    --nt-badge-text: var(--nt-primary-text);
+    --nt-badge-outline: var(--nt-primary-border);
+    --nt-badge-dot-color: var(--nt-primary);
+
+    /* Resolved by the variant. */
+    --nt-badge-bg: var(--nt-badge-solid);
+    --nt-badge-fg: var(--nt-badge-on-solid);
+    --nt-badge-border-color: transparent;
+
+    display: inline-flex;
+    align-items: center;
+    gap: var(--nt-badge-gap);
+    min-height: var(--nt-badge-height);
+    padding: 0 var(--nt-badge-padding-x);
+    border: var(--nt-badge-border-width) solid var(--nt-badge-border-color);
+    border-radius: var(--nt-badge-radius);
+    background-color: var(--nt-badge-bg);
+    color: var(--nt-badge-fg);
+    font-family: inherit;
+    font-size: var(--nt-badge-font-size);
+    font-weight: var(--nt-badge-font-weight);
+    line-height: var(--nt-leading-snug);
+    white-space: nowrap;
+    vertical-align: middle;
+  }
+
+  .nt-badge[data-tone='neutral'] {
+    --nt-badge-solid: var(--nt-neutral);
+    --nt-badge-on-solid: var(--nt-neutral-foreground);
+    --nt-badge-soft: var(--nt-surface-muted);
+    --nt-badge-text: var(--nt-text);
+    --nt-badge-outline: var(--nt-border-control);
+    --nt-badge-dot-color: var(--nt-text-muted);
+  }
+
+  .nt-badge[data-tone='success'] {
+    --nt-badge-solid: var(--nt-success);
+    --nt-badge-on-solid: var(--nt-success-foreground);
+    --nt-badge-soft: var(--nt-success-soft);
+    --nt-badge-text: var(--nt-success-text);
+    --nt-badge-outline: var(--nt-success-border);
+    --nt-badge-dot-color: var(--nt-success);
+  }
+
+  .nt-badge[data-tone='warning'] {
+    --nt-badge-solid: var(--nt-warning);
+    --nt-badge-on-solid: var(--nt-warning-foreground);
+    --nt-badge-soft: var(--nt-warning-soft);
+    --nt-badge-text: var(--nt-warning-text);
+    --nt-badge-outline: var(--nt-warning-border);
+    --nt-badge-dot-color: var(--nt-warning);
+  }
+
+  .nt-badge[data-tone='danger'] {
+    --nt-badge-solid: var(--nt-danger);
+    --nt-badge-on-solid: var(--nt-danger-foreground);
+    --nt-badge-soft: var(--nt-danger-soft);
+    --nt-badge-text: var(--nt-danger-text);
+    --nt-badge-outline: var(--nt-danger-border);
+    --nt-badge-dot-color: var(--nt-danger);
+  }
+
+  .nt-badge[data-tone='info'] {
+    --nt-badge-solid: var(--nt-info);
+    --nt-badge-on-solid: var(--nt-info-foreground);
+    --nt-badge-soft: var(--nt-info-soft);
+    --nt-badge-text: var(--nt-info-text);
+    --nt-badge-outline: var(--nt-info-border);
+    --nt-badge-dot-color: var(--nt-info);
+  }
+
+  .nt-badge[data-variant='soft'] {
+    --nt-badge-bg: var(--nt-badge-soft);
+    --nt-badge-fg: var(--nt-badge-text);
+  }
+
+  .nt-badge[data-variant='outline'] {
+    --nt-badge-bg: transparent;
+    --nt-badge-fg: var(--nt-badge-text);
+    --nt-badge-border-color: var(--nt-badge-outline);
+  }
+
+  /* On a solid badge the dot takes the text colour: the tone colour would vanish into the background. */
+  .nt-badge[data-variant='solid'] {
+    --nt-badge-dot-color: currentColor;
+  }
+
+  .nt-badge[data-size='sm'] {
+    --nt-badge-height: 1.25rem;
+    --nt-badge-padding-x: var(--nt-space-1-5);
+    --nt-badge-gap: var(--nt-space-1);
+    --nt-badge-font-size: var(--nt-text-xs);
+    --nt-badge-dot-size: 0.375rem;
+  }
+
+  .nt-badge-dot {
+    flex-shrink: 0;
+    width: var(--nt-badge-dot-size);
+    height: var(--nt-badge-dot-size);
+    border-radius: 9999px;
+    background-color: var(--nt-badge-dot-color);
+  }
+
+  .nt-badge > svg {
+    flex-shrink: 0;
+    width: 1em;
+    height: 1em;
+  }
+
+  @media (forced-colors: active) {
+    .nt-badge {
+      border-color: CanvasText;
+    }
+
+    .nt-badge-dot {
+      background-color: CanvasText;
+      forced-color-adjust: none;
+    }
+  }
+}
