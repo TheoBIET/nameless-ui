@@ -1,5 +1,11 @@
 # @getnothing/ui
 
+## 0.17.0
+
+### Minor Changes
+
+- 6e73ecd: Add Textarea: a multi-line text input with the same contract as Input (Field integration, invalid, disabled and read-only states, sizes sm to lg). Optional auto-resize between `rows` and `maxRows` lines with CSS `field-sizing: content`, measured in script where the browser lacks it. Optional character count (`showCount`) against `maxLength`, described to assistive technology and announced politely once typing pauses.
+
 ## 0.16.0
 
 ### Minor Changes
