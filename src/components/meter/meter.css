@@ -20,6 +20,7 @@
     --nt-meter-font-size: var(--nt-text-sm);
     --nt-meter-label-color: var(--nt-text);
     --nt-meter-value-color: var(--nt-text-muted);
+    /* Also read by each segment's inline width, which takes the gaps out of the filled length. */
     --nt-meter-segment-gap: 2px;
 
     /* Resolved by the state. */
