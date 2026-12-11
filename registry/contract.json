@@ -10,6 +10,10 @@
       "kind": "component",
       "status": "stable"
     },
+    "component card": {
+      "kind": "component",
+      "status": "stable"
+    },
     "component checkbox": {
       "kind": "component",
       "status": "stable"
@@ -159,6 +163,81 @@
       "kind": "component-token",
       "status": "stable",
       "parent": "component button"
+    },
+    "component-token card --nt-card-bg": {
+      "kind": "component-token",
+      "status": "stable",
+      "parent": "component card"
+    },
+    "component-token card --nt-card-border-color": {
+      "kind": "component-token",
+      "status": "stable",
+      "parent": "component card"
+    },
+    "component-token card --nt-card-border-width": {
+      "kind": "component-token",
+      "status": "stable",
+      "parent": "component card"
+    },
+    "component-token card --nt-card-description-color": {
+      "kind": "component-token",
+      "status": "stable",
+      "parent": "component card"
+    },
+    "component-token card --nt-card-description-size": {
+      "kind": "component-token",
+      "status": "stable",
+      "parent": "component card"
+    },
+    "component-token card --nt-card-fg": {
+      "kind": "component-token",
+      "status": "stable",
+      "parent": "component card"
+    },
+    "component-token card --nt-card-gap": {
+      "kind": "component-token",
+      "status": "stable",
+      "parent": "component card"
+    },
+    "component-token card --nt-card-header-gap": {
+      "kind": "component-token",
+      "status": "stable",
+      "parent": "component card"
+    },
+    "component-token card --nt-card-hover-border-color": {
+      "kind": "component-token",
+      "status": "stable",
+      "parent": "component card"
+    },
+    "component-token card --nt-card-hover-shadow": {
+      "kind": "component-token",
+      "status": "stable",
+      "parent": "component card"
+    },
+    "component-token card --nt-card-padding": {
+      "kind": "component-token",
+      "status": "stable",
+      "parent": "component card"
+    },
+    "component-token card --nt-card-radius": {
+      "kind": "component-token",
+      "status": "stable",
+      "parent": "component card"
+    },
+    "component-token card --nt-card-shadow": {
+      "kind": "component-token",
+      "status": "stable",
+      "parent": "component card"
+    },
+    "component-token card --nt-card-title-size": {
+      "kind": "component-token",
+      "status": "stable",
+      "parent": "component card"
+    },
+    "component-token card --nt-card-title-weight": {
+      "kind": "component-token",
+      "status": "stable",
+      "parent": "component card"
     },
     "component-token checkbox --nt-checkbox-bg": {
       "kind": "component-token",
@@ -820,6 +899,16 @@
       "status": "stable",
       "parent": "part button/Button"
     },
+    "data card/Card[data-size]": {
+      "kind": "data",
+      "status": "stable",
+      "parent": "part card/Card"
+    },
+    "data card/Card[data-variant]": {
+      "kind": "data",
+      "status": "stable",
+      "parent": "part card/Card"
+    },
     "data checkbox/Checkbox[data-disabled]": {
       "kind": "data",
       "status": "stable",
@@ -1154,6 +1243,36 @@
       "kind": "data-value",
       "status": "stable",
       "parent": "data button/Button[data-variant]"
+    },
+    "data-value card/Card[data-size=lg]": {
+      "kind": "data-value",
+      "status": "stable",
+      "parent": "data card/Card[data-size]"
+    },
+    "data-value card/Card[data-size=md]": {
+      "kind": "data-value",
+      "status": "stable",
+      "parent": "data card/Card[data-size]"
+    },
+    "data-value card/Card[data-size=sm]": {
+      "kind": "data-value",
+      "status": "stable",
+      "parent": "data card/Card[data-size]"
+    },
+    "data-value card/Card[data-variant=elevated]": {
+      "kind": "data-value",
+      "status": "stable",
+      "parent": "data card/Card[data-variant]"
+    },
+    "data-value card/Card[data-variant=filled]": {
+      "kind": "data-value",
+      "status": "stable",
+      "parent": "data card/Card[data-variant]"
+    },
+    "data-value card/Card[data-variant=outline]": {
+      "kind": "data-value",
+      "status": "stable",
+      "parent": "data card/Card[data-variant]"
     },
     "data-value checkbox/Checkbox[data-state=checked]": {
       "kind": "data-value",
@@ -1569,6 +1688,86 @@
       "kind": "export",
       "status": "stable",
       "parent": "component button"
+    },
+    "export @getnothing/ui#Card": {
+      "kind": "export",
+      "status": "stable",
+      "parent": "part card/Card"
+    },
+    "export @getnothing/ui#CardContent": {
+      "kind": "export",
+      "status": "stable",
+      "parent": "part card/CardContent"
+    },
+    "export @getnothing/ui#CardContentProps": {
+      "kind": "export",
+      "status": "stable",
+      "parent": "component card"
+    },
+    "export @getnothing/ui#CardDescription": {
+      "kind": "export",
+      "status": "stable",
+      "parent": "part card/CardDescription"
+    },
+    "export @getnothing/ui#CardDescriptionProps": {
+      "kind": "export",
+      "status": "stable",
+      "parent": "component card"
+    },
+    "export @getnothing/ui#CardFooter": {
+      "kind": "export",
+      "status": "stable",
+      "parent": "part card/CardFooter"
+    },
+    "export @getnothing/ui#CardFooterProps": {
+      "kind": "export",
+      "status": "stable",
+      "parent": "component card"
+    },
+    "export @getnothing/ui#CardHeader": {
+      "kind": "export",
+      "status": "stable",
+      "parent": "part card/CardHeader"
+    },
+    "export @getnothing/ui#CardHeaderProps": {
+      "kind": "export",
+      "status": "stable",
+      "parent": "component card"
+    },
+    "export @getnothing/ui#CardLink": {
+      "kind": "export",
+      "status": "stable",
+      "parent": "part card/CardLink"
+    },
+    "export @getnothing/ui#CardLinkProps": {
+      "kind": "export",
+      "status": "stable",
+      "parent": "component card"
+    },
+    "export @getnothing/ui#CardProps": {
+      "kind": "export",
+      "status": "stable",
+      "parent": "component card"
+    },
+    "export @getnothing/ui#CardSize": {
+      "kind": "export",
+      "status": "stable",
+      "parent": "component card"
+    },
+    "export @getnothing/ui#CardTitle": {
+      "kind": "export",
+      "status": "stable",
+      "parent": "part card/CardTitle"
+    },
+    "export @getnothing/ui#CardTitleProps": {
+      "kind": "export",
+      "status": "stable",
+      "parent": "component card"
+    },
+    "export @getnothing/ui#CardVariant": {
+      "kind": "export",
+      "status": "stable",
+      "parent": "component card"
     },
     "export @getnothing/ui#Checkbox": {
       "kind": "export",
@@ -2293,6 +2492,41 @@
       "status": "stable",
       "parent": "component button"
     },
+    "part card/Card": {
+      "kind": "part",
+      "status": "stable",
+      "parent": "component card"
+    },
+    "part card/CardContent": {
+      "kind": "part",
+      "status": "stable",
+      "parent": "component card"
+    },
+    "part card/CardDescription": {
+      "kind": "part",
+      "status": "stable",
+      "parent": "component card"
+    },
+    "part card/CardFooter": {
+      "kind": "part",
+      "status": "stable",
+      "parent": "component card"
+    },
+    "part card/CardHeader": {
+      "kind": "part",
+      "status": "stable",
+      "parent": "component card"
+    },
+    "part card/CardLink": {
+      "kind": "part",
+      "status": "stable",
+      "parent": "component card"
+    },
+    "part card/CardTitle": {
+      "kind": "part",
+      "status": "stable",
+      "parent": "component card"
+    },
     "part checkbox/Checkbox": {
       "kind": "part",
       "status": "stable",
@@ -2603,6 +2837,96 @@
       "detail": {
         "type": "'solid' | 'soft' | 'outline' | 'ghost' | 'link'",
         "default": "'solid'",
+        "required": false
+      }
+    },
+    "prop card/Card.asChild": {
+      "kind": "prop",
+      "status": "stable",
+      "parent": "part card/Card",
+      "detail": {
+        "type": "boolean",
+        "default": "false",
+        "required": false
+      }
+    },
+    "prop card/Card.size": {
+      "kind": "prop",
+      "status": "stable",
+      "parent": "part card/Card",
+      "detail": {
+        "type": "'sm' | 'md' | 'lg'",
+        "default": "'md'",
+        "required": false
+      }
+    },
+    "prop card/Card.variant": {
+      "kind": "prop",
+      "status": "stable",
+      "parent": "part card/Card",
+      "detail": {
+        "type": "'outline' | 'elevated' | 'filled'",
+        "default": "'outline'",
+        "required": false
+      }
+    },
+    "prop card/CardContent.asChild": {
+      "kind": "prop",
+      "status": "stable",
+      "parent": "part card/CardContent",
+      "detail": {
+        "type": "boolean",
+        "default": "false",
+        "required": false
+      }
+    },
+    "prop card/CardDescription.asChild": {
+      "kind": "prop",
+      "status": "stable",
+      "parent": "part card/CardDescription",
+      "detail": {
+        "type": "boolean",
+        "default": "false",
+        "required": false
+      }
+    },
+    "prop card/CardFooter.asChild": {
+      "kind": "prop",
+      "status": "stable",
+      "parent": "part card/CardFooter",
+      "detail": {
+        "type": "boolean",
+        "default": "false",
+        "required": false
+      }
+    },
+    "prop card/CardHeader.asChild": {
+      "kind": "prop",
+      "status": "stable",
+      "parent": "part card/CardHeader",
+      "detail": {
+        "type": "boolean",
+        "default": "false",
+        "required": false
+      }
+    },
+    "prop card/CardLink.asChild": {
+      "kind": "prop",
+      "status": "stable",
+      "parent": "part card/CardLink",
+      "detail": {
+        "type": "boolean",
+        "default": "false",
+        "required": false
+      }
+    },
+    "prop card/CardTitle.asChild": {
+      "kind": "prop",
+      "status": "stable",
+      "parent": "part card/CardTitle",
+      "detail": {
+        "type": "boolean",
+        "default": "false",
         "required": false
       }
     },
@@ -3991,6 +4315,11 @@
       "kind": "registry",
       "status": "stable",
       "parent": "component button"
+    },
+    "registry card": {
+      "kind": "registry",
+      "status": "stable",
+      "parent": "component card"
     },
     "registry checkbox": {
       "kind": "registry",
