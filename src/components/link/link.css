@@ -1,0 +1,79 @@
+@layer nothing.components {
+  .nt-link {
+    /* Component tokens: override with a class or inline style. */
+    --nt-link-color: var(--nt-primary-text);
+    --nt-link-color-hover: var(--nt-link-color);
+    --nt-link-underline-color: color-mix(in oklab, currentColor 55%, transparent);
+    --nt-link-underline-color-hover: currentColor;
+    --nt-link-underline-thickness: max(1px, 0.0625em);
+    --nt-link-underline-offset: 0.2em;
+    --nt-link-icon-size: 0.75em;
+    --nt-link-icon-gap: 0.2em;
+    --nt-link-radius: var(--nt-radius-sm);
+
+    border-radius: var(--nt-link-radius);
+    color: var(--nt-link-color);
+    text-decoration-line: underline;
+    text-decoration-color: var(--nt-link-underline-color);
+    text-decoration-thickness: var(--nt-link-underline-thickness);
+    text-underline-offset: var(--nt-link-underline-offset);
+    cursor: pointer;
+    transition-property: color, text-decoration-color;
+    transition-duration: var(--nt-duration-fast);
+    transition-timing-function: var(--nt-ease-standard);
+  }
+
+  .nt-link:hover {
+    --nt-link-underline-color: var(--nt-link-underline-color-hover);
+
+    color: var(--nt-link-color-hover);
+  }
+
+  .nt-link:focus-visible {
+    outline: var(--nt-focus-ring);
+    outline-offset: var(--nt-focus-ring-offset);
+  }
+
+  .nt-link[data-tone='neutral'] {
+    --nt-link-color: var(--nt-text);
+  }
+
+  .nt-link[data-tone='inherit'] {
+    --nt-link-color: currentColor;
+  }
+
+  /* Underline on hover only: for navigation lists, where the context already says these are links. */
+  .nt-link[data-underline='hover']:not(:hover, :focus-visible) {
+    text-decoration-line: none;
+  }
+
+  .nt-link-external {
+    position: relative;
+    padding-inline-start: calc(var(--nt-link-icon-size) + var(--nt-link-icon-gap));
+  }
+
+  .nt-link-external-icon {
+    position: absolute;
+    inset-inline-end: 0;
+    top: 50%;
+    width: var(--nt-link-icon-size);
+    height: var(--nt-link-icon-size);
+    translate: 0 -50%;
+  }
+
+  /* The arrow points to the end of the line: mirror it in right-to-left text. */
+  .nt-link-external-icon:dir(rtl) {
+    transform: scaleX(-1);
+  }
+
+  @media (forced-colors: active) {
+    .nt-link {
+      color: LinkText;
+      text-decoration-color: currentColor;
+    }
+
+    .nt-link:focus-visible {
+      outline-color: Highlight;
+    }
+  }
+}

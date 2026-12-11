@@ -5,6 +5,18 @@ export { IconButton } from './components/icon-button/index.ts';
 export type { IconButtonProps } from './components/icon-button/index.ts';
 export { Badge } from './components/badge/index.ts';
 export type { BadgeProps, BadgeSize, BadgeTone, BadgeVariant } from './components/badge/index.ts';
+export { Text } from './components/text/index.ts';
+export type { TextElement, TextProps, TextSize, TextTone, TextWeight } from './components/text/index.ts';
+export { Heading } from './components/heading/index.ts';
+export type {
+  HeadingLevel,
+  HeadingProps,
+  HeadingSize,
+  HeadingTone,
+  HeadingWeight,
+} from './components/heading/index.ts';
+export { Link } from './components/link/index.ts';
+export type { LinkProps, LinkTone, LinkUnderline } from './components/link/index.ts';
 export { Separator } from './components/separator/index.ts';
 export type { SeparatorOrientation, SeparatorProps } from './components/separator/index.ts';
 export { Field, FieldDescription, FieldError, FieldLabel, Label } from './components/field/index.ts';

@@ -8,10 +8,13 @@
 @import './components/checkbox/checkbox.css';
 @import './components/dialog/dialog.css';
 @import './components/field/field.css';
+@import './components/heading/heading.css';
 @import './components/icon-button/icon-button.css';
 @import './components/input/input.css';
+@import './components/link/link.css';
 @import './components/popover/popover.css';
 @import './components/separator/separator.css';
 @import './components/switch/switch.css';
 @import './components/tabs/tabs.css';
+@import './components/text/text.css';
 @import './components/tooltip/tooltip.css';

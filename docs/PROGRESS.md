@@ -5,6 +5,10 @@ pick up the thread.
 
 ## 2026-12-11
 
+- Text, Heading and Link (0.12.0), server-safe typography on the type-scale tokens. Text: size, weight, tone,
+  `truncate` and `lineClamp`, inheriting until set. Heading: `level` (the `<h1>`…`<h6>` in the outline) apart from
+  `size` (the look). Link: underlined by default, `asChild` for router links, `external` opens a new tab with an
+  `aria-hidden` icon and a hidden "(opens in a new tab)"; the icon never wraps alone onto a line.
 - The site moved to @getnothing/docs: Getting started, Installation, Theming (the four themes live), Tokens (from
   `tokens.json`), Primitives, and one page per component generated from its `*.meta.ts` and stories; changelog,
   registry and Storybook at the same URLs. Found on the way: an overflowing `DialogBody` is now focusable (0.11.1), and
