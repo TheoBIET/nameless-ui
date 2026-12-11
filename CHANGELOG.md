@@ -1,5 +1,11 @@
 # @getnothing/ui
 
+## 0.11.1
+
+### Patch Changes
+
+- fa244a1: DialogBody takes focus while its content overflows, so it can be scrolled with the keyboard
+
 ## 0.11.0
 
 ### Minor Changes
