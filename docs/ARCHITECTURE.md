@@ -168,3 +168,9 @@ skill lives in `skills/nameless-ui/SKILL.md`.
 Changesets with **fixed** versioning: both packages always share one version. During the 0.x phase one new public
 component is one minor (`0.1.0` Button, `0.2.0` IconButton…); fixes are patches. GitHub Releases are the primary
 channel; npm publishing switches on as soon as an `NPM_TOKEN` secret exists.
+
+Release flow: the organization does not let GitHub Actions open pull requests, so the version bump travels inside the
+component pull request: before merging, `pnpm changeset version` is run on the branch and committed as
+`chore(release): version packages`. On `main`, the Release workflow finds no pending changeset and runs
+`scripts/release.ts`, which tags `v<version>`, creates the GitHub Release from the changelog and attaches the
+installable tarball.

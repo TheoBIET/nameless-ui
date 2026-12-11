@@ -11,12 +11,12 @@
     "primitives",
     "react"
   ],
-  "homepage": "https://theobiet.github.io/nameless-ui/",
+  "homepage": "https://getnothing.github.io/ui/",
   "license": "MIT",
   "author": "Théo BIET",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/TheoBIET/nameless-ui.git",
+    "url": "git+https://github.com/getnothing/ui.git",
     "directory": "packages/nameless-ui"
   },
   "files": [

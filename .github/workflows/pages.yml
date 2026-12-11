@@ -32,7 +32,7 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: pnpm build
         env:
-          PAGES_BASE_PATH: /nameless-ui
+          PAGES_BASE_PATH: /ui
       - name: Assemble
         run: node scripts/assemble-pages.ts _site
       - uses: actions/configure-pages@v5
