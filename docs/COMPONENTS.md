@@ -24,29 +24,29 @@ Status: `planned` · `in progress` · `released (version)`.
 
 ## Forms
 
-| Component     | Primitives                                                      | Phase | Status           |
-| ------------- | --------------------------------------------------------------- | ----- | ---------------- |
-| Field / Label | Field                                                           | 1     | released (0.5.0) |
-| Input         | Field                                                           | 1     | released (0.5.0) |
-| Checkbox      | Field                                                           | 1     | released (0.6.0) |
-| Switch        | Field                                                           | 1     | released (0.7.0) |
-| Select        | Popper, Portal, DismissableLayer, FocusScope, Collection, Field | 1     | planned          |
-| Textarea      | Field                                                           | 5     | planned          |
-| NativeSelect  | Field                                                           | 5     | planned          |
-| RadioGroup    | RovingFocusGroup, Field                                         | 5     | planned          |
-| Slider        | Collection, Field                                               | 5     | planned          |
-| RangeSlider   | Slider                                                          | 5     | planned          |
-| Combobox      | Popper, Collection, Field                                       | 5     | planned          |
-| Autocomplete  | Combobox                                                        | 5     | planned          |
-| MultiSelect   | Combobox                                                        | 5     | planned          |
-| Calendar      | RovingFocusGroup                                                | 5     | planned          |
-| DatePicker    | Calendar, Popover                                               | 5     | planned          |
-| TimePicker    | Field                                                           | 5     | planned          |
-| OTPInput      | Field                                                           | 5     | planned          |
-| PasswordInput | Input                                                           | 5     | planned          |
-| NumberInput   | Field                                                           | 5     | planned          |
-| FileUpload    | Field                                                           | 5     | planned          |
-| ColorPicker   | Slider, Popover                                                 | 5     | planned          |
+| Component     | Primitives                                                      | Phase | Status            |
+| ------------- | --------------------------------------------------------------- | ----- | ----------------- |
+| Field / Label | Field                                                           | 1     | released (0.5.0)  |
+| Input         | Field                                                           | 1     | released (0.5.0)  |
+| Checkbox      | Field                                                           | 1     | released (0.6.0)  |
+| Switch        | Field                                                           | 1     | released (0.7.0)  |
+| Select        | Popper, Portal, DismissableLayer, FocusScope, Collection, Field | 1     | planned           |
+| Textarea      | Field                                                           | 5     | released (0.12.0) |
+| NativeSelect  | Field                                                           | 5     | planned           |
+| RadioGroup    | RovingFocusGroup, Field                                         | 5     | planned           |
+| Slider        | Collection, Field                                               | 5     | planned           |
+| RangeSlider   | Slider                                                          | 5     | planned           |
+| Combobox      | Popper, Collection, Field                                       | 5     | planned           |
+| Autocomplete  | Combobox                                                        | 5     | planned           |
+| MultiSelect   | Combobox                                                        | 5     | planned           |
+| Calendar      | RovingFocusGroup                                                | 5     | planned           |
+| DatePicker    | Calendar, Popover                                               | 5     | planned           |
+| TimePicker    | Field                                                           | 5     | planned           |
+| OTPInput      | Field                                                           | 5     | planned           |
+| PasswordInput | Input                                                           | 5     | planned           |
+| NumberInput   | Field                                                           | 5     | planned           |
+| FileUpload    | Field                                                           | 5     | planned           |
+| ColorPicker   | Slider, Popover                                                 | 5     | planned           |
 
 ## Overlays
 

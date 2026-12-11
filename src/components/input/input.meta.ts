@@ -12,10 +12,7 @@ export const meta: ComponentMeta = {
     'Short free-form text: names, emails, URLs, search terms, numbers with `type="number"`.',
     'Wrap it in a `Field` to get a label, help text and an error message wired for assistive technology.',
   ],
-  whenNotToUse: [
-    'Multi-line text: use a `<textarea>` (Textarea is planned).',
-    'Choosing from a known list: use Select, RadioGroup or Checkbox.',
-  ],
+  whenNotToUse: ['Multi-line text: use `Textarea`.', 'Choosing from a known list: use Select, RadioGroup or Checkbox.'],
   parts: [
     {
       name: 'Input',

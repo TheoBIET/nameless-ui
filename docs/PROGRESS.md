@@ -5,6 +5,9 @@ pick up the thread.
 
 ## 2026-12-11
 
+- Textarea (0.12.0): same contract as Input (Field, invalid, disabled, read-only, sizes); `autoResize` between `rows`
+  and `maxRows` with `field-sizing: content`, measured in script where unsupported; `showCount` with an accessible
+  description and a polite announcement once typing pauses.
 - The site moved to @getnothing/docs: Getting started, Installation, Theming (the four themes live), Tokens (from
   `tokens.json`), Primitives, and one page per component generated from its `*.meta.ts` and stories; changelog,
   registry and Storybook at the same URLs. Found on the way: an overflowing `DialogBody` is now focusable (0.11.1), and
