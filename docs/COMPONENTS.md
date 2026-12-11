@@ -64,17 +64,17 @@ Status: `planned` · `in progress` · `released (version)`.
 
 ## Navigation
 
-| Component        | Primitives                 | Phase | Status           |
-| ---------------- | -------------------------- | ----- | ---------------- |
-| Tabs             | RovingFocusGroup, Presence | 1     | released (0.8.0) |
-| Accordion        | Collapsible, Collection    | 5     | planned          |
-| Breadcrumb       | —                          | 5     | planned          |
-| Pagination       | —                          | 5     | planned          |
-| NavigationMenu   | Popper, RovingFocusGroup   | 5     | planned          |
-| Sidebar          | Collapsible, Sheet         | 5     | planned          |
-| Menubar          | Menu                       | 5     | planned          |
-| Stepper          | RovingFocusGroup           | 5     | planned          |
-| BottomNavigation | —                          | 5     | planned          |
+| Component        | Primitives                 | Phase | Status            |
+| ---------------- | -------------------------- | ----- | ----------------- |
+| Tabs             | RovingFocusGroup, Presence | 1     | released (0.8.0)  |
+| Accordion        | Collapsible, Collection    | 5     | planned           |
+| Breadcrumb       | Slot, VisuallyHidden       | 5     | released (0.12.0) |
+| Pagination       | Slot, VisuallyHidden       | 5     | released (0.12.0) |
+| NavigationMenu   | Popper, RovingFocusGroup   | 5     | planned           |
+| Sidebar          | Collapsible, Sheet         | 5     | planned           |
+| Menubar          | Menu                       | 5     | planned           |
+| Stepper          | RovingFocusGroup           | 5     | planned           |
+| BottomNavigation | —                          | 5     | planned           |
 
 ## Data display
 

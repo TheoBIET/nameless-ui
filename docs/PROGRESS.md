@@ -5,6 +5,11 @@ pick up the thread.
 
 ## 2026-12-11
 
+- Breadcrumb and Pagination (0.12.0): server-safe navigation landmarks, link-agnostic through `asChild`.
+  Breadcrumb marks the current page with `aria-current="page"`, hides its separators and reads its ellipsis; the
+  collapse menu waits for Menu (UIL-80). Pagination has previous/next with visible labels, `current` and `disabled`
+  links (no `href`, `aria-disabled`, out of the tab order), ellipses, three sizes, and `getPaginationRange` for a
+  stable-length page window.
 - The site moved to @getnothing/docs: Getting started, Installation, Theming (the four themes live), Tokens (from
   `tokens.json`), Primitives, and one page per component generated from its `*.meta.ts` and stories; changelog,
   registry and Storybook at the same URLs. Found on the way: an overflowing `DialogBody` is now focusable (0.11.1), and

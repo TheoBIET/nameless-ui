@@ -31,6 +31,46 @@ export type {
   TabsVariant,
 } from './components/tabs/index.ts';
 export {
+  Breadcrumb,
+  BreadcrumbEllipsis,
+  BreadcrumbItem,
+  BreadcrumbLink,
+  BreadcrumbList,
+  BreadcrumbPage,
+  BreadcrumbSeparator,
+} from './components/breadcrumb/index.ts';
+export type {
+  BreadcrumbEllipsisProps,
+  BreadcrumbItemProps,
+  BreadcrumbLinkProps,
+  BreadcrumbListProps,
+  BreadcrumbPageProps,
+  BreadcrumbProps,
+  BreadcrumbSeparatorProps,
+} from './components/breadcrumb/index.ts';
+export {
+  getPaginationRange,
+  Pagination,
+  PaginationEllipsis,
+  PaginationItem,
+  PaginationLink,
+  PaginationList,
+  PaginationNext,
+  PaginationPrevious,
+} from './components/pagination/index.ts';
+export type {
+  PaginationEllipsisProps,
+  PaginationItemProps,
+  PaginationLinkProps,
+  PaginationListProps,
+  PaginationNextProps,
+  PaginationPreviousProps,
+  PaginationProps,
+  PaginationRangeItem,
+  PaginationRangeOptions,
+  PaginationSize,
+} from './components/pagination/index.ts';
+export {
   Tooltip,
   TooltipArrow,
   TooltipContent,

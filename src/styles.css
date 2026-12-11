@@ -4,12 +4,14 @@
 @import './tokens/tokens.css';
 @import './styles/base.css';
 @import './components/badge/badge.css';
+@import './components/breadcrumb/breadcrumb.css';
 @import './components/button/button.css';
 @import './components/checkbox/checkbox.css';
 @import './components/dialog/dialog.css';
 @import './components/field/field.css';
 @import './components/icon-button/icon-button.css';
 @import './components/input/input.css';
+@import './components/pagination/pagination.css';
 @import './components/popover/popover.css';
 @import './components/separator/separator.css';
 @import './components/switch/switch.css';
