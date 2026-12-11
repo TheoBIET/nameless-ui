@@ -133,7 +133,9 @@ export const meta: ComponentMeta = {
     {
       title: 'Controlled, manual activation',
       description: 'Arrow keys move focus only; Enter or Space shows the panel.',
-      code: `const [tab, setTab] = useState('code');
+      code: `import { useState } from 'react';
+
+const [tab, setTab] = useState('code');
 
 <Tabs value={tab} onValueChange={setTab} activationMode="manual">
   …

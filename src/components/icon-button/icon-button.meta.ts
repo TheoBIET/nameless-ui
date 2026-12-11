@@ -77,10 +77,17 @@ export const meta: ComponentMeta = {
     },
     {
       title: 'Named by another element',
-      code: `<h2 id="title">Notifications</h2>
+      code: `import { BellIcon } from '@getnothing/icons';
+
+<h2 id="title">Notifications</h2>
 <IconButton aria-labelledby="title" variant="outline"><BellIcon /></IconButton>`,
     },
-    { title: 'Loading', code: `<IconButton aria-label="Saving" loading><FloppyDiskIcon /></IconButton>` },
+    {
+      title: 'Loading',
+      code: `import { FloppyDiskIcon } from '@getnothing/icons';
+
+<IconButton aria-label="Saving" loading><FloppyDiskIcon /></IconButton>`,
+    },
   ],
   accessibility: {
     pattern: 'https://www.w3.org/WAI/ARIA/apg/patterns/button/',
