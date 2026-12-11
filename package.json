@@ -1,6 +1,6 @@
 {
   "name": "@getnothing/ui",
-  "version": "0.20.1",
+  "version": "0.22.0",
   "description": "Accessible, themeable React components and headless primitives, styled with plain CSS custom properties",
   "keywords": [
     "accessibility",

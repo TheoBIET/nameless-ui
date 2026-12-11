@@ -12,6 +12,11 @@
       "status": "experimental",
       "parent": "part meter/MeterLegend"
     },
+    "class streaming-text/StreamingText .nt-streaming-text": {
+      "kind": "class",
+      "status": "experimental",
+      "parent": "part streaming-text/StreamingText"
+    },
     "component avatar": {
       "kind": "component",
       "status": "stable"
@@ -91,6 +96,10 @@
     "component spinner": {
       "kind": "component",
       "status": "stable"
+    },
+    "component streaming-text": {
+      "kind": "component",
+      "status": "experimental"
     },
     "component switch": {
       "kind": "component",
@@ -1157,6 +1166,26 @@
       "status": "stable",
       "parent": "component spinner"
     },
+    "component-token streaming-text --nt-streaming-text-caret-blink": {
+      "kind": "component-token",
+      "status": "experimental",
+      "parent": "component streaming-text"
+    },
+    "component-token streaming-text --nt-streaming-text-caret-color": {
+      "kind": "component-token",
+      "status": "experimental",
+      "parent": "component streaming-text"
+    },
+    "component-token streaming-text --nt-streaming-text-caret-width": {
+      "kind": "component-token",
+      "status": "experimental",
+      "parent": "component streaming-text"
+    },
+    "component-token streaming-text --nt-streaming-text-gap": {
+      "kind": "component-token",
+      "status": "experimental",
+      "parent": "component streaming-text"
+    },
     "component-token switch --nt-switch-border-color": {
       "kind": "component-token",
       "status": "stable",
@@ -1841,6 +1870,11 @@
       "kind": "data",
       "status": "stable",
       "parent": "part spinner/Spinner"
+    },
+    "data streaming-text/StreamingText[data-state]": {
+      "kind": "data",
+      "status": "experimental",
+      "parent": "part streaming-text/StreamingText"
     },
     "data switch/Switch[data-disabled]": {
       "kind": "data",
@@ -2751,6 +2785,16 @@
       "kind": "data-value",
       "status": "stable",
       "parent": "data spinner/Spinner[data-size]"
+    },
+    "data-value streaming-text/StreamingText[data-state=complete]": {
+      "kind": "data-value",
+      "status": "experimental",
+      "parent": "data streaming-text/StreamingText[data-state]"
+    },
+    "data-value streaming-text/StreamingText[data-state=streaming]": {
+      "kind": "data-value",
+      "status": "experimental",
+      "parent": "data streaming-text/StreamingText[data-state]"
     },
     "data-value switch/Switch[data-size=md]": {
       "kind": "data-value",
@@ -3856,6 +3900,31 @@
       "status": "stable",
       "parent": "component spinner"
     },
+    "export @getnothing/ui#StreamingText": {
+      "kind": "export",
+      "status": "experimental",
+      "parent": "part streaming-text/StreamingText"
+    },
+    "export @getnothing/ui#StreamingTextBlock": {
+      "kind": "export",
+      "status": "experimental",
+      "parent": "component streaming-text"
+    },
+    "export @getnothing/ui#StreamingTextBlockKind": {
+      "kind": "export",
+      "status": "experimental",
+      "parent": "component streaming-text"
+    },
+    "export @getnothing/ui#StreamingTextProps": {
+      "kind": "export",
+      "status": "experimental",
+      "parent": "component streaming-text"
+    },
+    "export @getnothing/ui#StreamingTextRenderState": {
+      "kind": "export",
+      "status": "experimental",
+      "parent": "component streaming-text"
+    },
     "export @getnothing/ui#Switch": {
       "kind": "export",
       "status": "stable",
@@ -4732,6 +4801,11 @@
       "kind": "part",
       "status": "stable",
       "parent": "component spinner"
+    },
+    "part streaming-text/StreamingText": {
+      "kind": "part",
+      "status": "experimental",
+      "parent": "component streaming-text"
     },
     "part switch/Switch": {
       "kind": "part",
@@ -6507,6 +6581,64 @@
         "required": false
       }
     },
+    "prop streaming-text/StreamingText.caret": {
+      "kind": "prop",
+      "status": "experimental",
+      "parent": "part streaming-text/StreamingText",
+      "detail": {
+        "type": "boolean",
+        "default": "true",
+        "required": false
+      }
+    },
+    "prop streaming-text/StreamingText.getCodeBlockLabel": {
+      "kind": "prop",
+      "status": "experimental",
+      "parent": "part streaming-text/StreamingText",
+      "detail": {
+        "type": "(lines: number, language: string | undefined) => string",
+        "default": "\"Code block, 12 lines\"",
+        "required": false
+      }
+    },
+    "prop streaming-text/StreamingText.onBlock": {
+      "kind": "prop",
+      "status": "experimental",
+      "parent": "part streaming-text/StreamingText",
+      "detail": {
+        "type": "(blockText: string, block: StreamingTextBlock) => void",
+        "required": false
+      }
+    },
+    "prop streaming-text/StreamingText.render": {
+      "kind": "prop",
+      "status": "experimental",
+      "parent": "part streaming-text/StreamingText",
+      "detail": {
+        "type": "(text: string, state: { streaming: boolean }) => ReactNode",
+        "default": "plain paragraphs",
+        "required": false
+      }
+    },
+    "prop streaming-text/StreamingText.streaming": {
+      "kind": "prop",
+      "status": "experimental",
+      "parent": "part streaming-text/StreamingText",
+      "detail": {
+        "type": "boolean",
+        "default": "false",
+        "required": false
+      }
+    },
+    "prop streaming-text/StreamingText.text": {
+      "kind": "prop",
+      "status": "experimental",
+      "parent": "part streaming-text/StreamingText",
+      "detail": {
+        "type": "string",
+        "required": true
+      }
+    },
     "prop switch/Switch.checked": {
       "kind": "prop",
       "status": "stable",
@@ -7456,6 +7588,11 @@
       "kind": "registry",
       "status": "stable",
       "parent": "component spinner"
+    },
+    "registry streaming-text": {
+      "kind": "registry",
+      "status": "experimental",
+      "parent": "component streaming-text"
     },
     "registry switch": {
       "kind": "registry",

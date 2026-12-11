@@ -19,15 +19,30 @@ function sizeReport(root: string): SizeReport | null {
 
 /** The words of a component page's sidebar group and table of contents, per language. */
 const PAGE_WORDS = {
-  en: { group: 'Components', usage: 'Usage', examples: 'Examples', accessibility: 'Accessibility', size: 'Size' },
+  en: {
+    group: 'Components',
+    aiGroup: 'AI components',
+    usage: 'Usage',
+    examples: 'Examples',
+    accessibility: 'Accessibility',
+    size: 'Size',
+  },
   fr: {
     group: 'Composants',
+    aiGroup: 'Composants IA',
     usage: 'Utilisation',
     examples: 'Exemples',
     accessibility: 'Accessibilité',
     size: 'Poids',
   },
-  es: { group: 'Componentes', usage: 'Uso', examples: 'Ejemplos', accessibility: 'Accesibilidad', size: 'Peso' },
+  es: {
+    group: 'Componentes',
+    aiGroup: 'Componentes de IA',
+    usage: 'Uso',
+    examples: 'Ejemplos',
+    accessibility: 'Accesibilidad',
+    size: 'Peso',
+  },
 } satisfies Record<Locale, Record<string, string>>;
 
 /**
@@ -78,7 +93,8 @@ async function componentPages(
               sizeMethod: report?.method ?? null,
               ...(translated ? { translated } : {}),
             },
-            sidebar: { group: words.group, label: meta.name },
+            // AI components get their own group: experimental, and only useful in an AI interface.
+            sidebar: { group: meta.category === 'ai' ? words.aiGroup : words.group, label: meta.name },
             editPath: locale === defaultLocale ? metaPath : translationPath,
             toc: [
               { id: 'usage', text: words.usage, depth: 2 },

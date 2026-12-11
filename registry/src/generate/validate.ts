@@ -10,7 +10,7 @@ import type { RegistryBuild } from './registry.ts';
 import { declaredProps, exportedValueNames, type ModuleReader } from './source.ts';
 
 const SEMVER = /^\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?(?:\+[0-9A-Za-z.-]+)?$/;
-const CATEGORIES = ['foundations', 'forms', 'overlays', 'navigation', 'data-display', 'feedback', 'advanced'];
+const CATEGORIES = ['foundations', 'forms', 'overlays', 'navigation', 'data-display', 'feedback', 'advanced', 'ai'];
 const STATUSES = ['experimental', 'stable', 'deprecated'];
 const PART_CLASS = /^nt-[a-z0-9]+(?:-[a-z0-9]+)*$/;
 
@@ -160,14 +160,24 @@ function describeSet(values: string[]): string {
   return values.length === 0 ? 'none' : [...values].sort().join(', ');
 }
 
+/**
+ * A known category. AI components are never `stable` while the category settles: they ship `experimental`, outside the
+ * deprecation policy (docs/research/ai-interface-components.md §5, ADR-020).
+ */
+export function checkCategory(meta: ComponentMeta, where: string, problems: string[]): void {
+  if (!CATEGORIES.includes(meta.category))
+    problems.push(`${where}: \`category\` must be one of ${CATEGORIES.join(', ')}`);
+  if (meta.category === 'ai' && meta.status === 'stable')
+    problems.push(`${where}: \`category: 'ai'\` components are \`status: 'experimental'\``);
+}
+
 function structure(meta: ComponentMeta, where: string, problems: string[]): void {
   const requiredStrings = ['name', 'slug', 'description'] as const;
   for (const key of requiredStrings) {
     if (typeof meta[key] !== 'string' || meta[key].trim() === '')
       problems.push(`${where}: \`${key}\` must be a non-empty string`);
   }
-  if (!CATEGORIES.includes(meta.category))
-    problems.push(`${where}: \`category\` must be one of ${CATEGORIES.join(', ')}`);
+  checkCategory(meta, where, problems);
   if (!STATUSES.includes(meta.status)) problems.push(`${where}: \`status\` must be one of ${STATUSES.join(', ')}`);
   for (const key of ['whenToUse', 'whenNotToUse', 'parts', 'examples', 'tokens'] as const) {
     if (!Array.isArray(meta[key])) problems.push(`${where}: \`${key}\` must be an array`);

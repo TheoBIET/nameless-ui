@@ -39,8 +39,18 @@ function cell(value: string | undefined): string {
   return (value ?? '').replace(/\|/g, '\\|').replace(/\s*\n\s*/g, ' ');
 }
 
+/** AI interface components are listed apart: experimental, and only useful in an AI interface. */
+const AI_CATEGORY = 'ai';
+const AI_SECTION =
+  'Experimental: they may change in any minor. Presentational only: no SDK, no transport, no Markdown library; ' +
+  'map your message parts to their props.';
+
 export function renderLlmsTxt({ index, packageName }: LlmsInput): string {
   const base = index.homepage.replace(/\/?$/, '/');
+  const entry = (component: RegistryIndex['components'][number]) =>
+    `- [${component.name}](${base}r/${component.slug}.json): ${component.deprecated ? `**Deprecated**${component.deprecated.replacement ? `, use \`${component.deprecated.replacement}\`` : ''}. ` : ''}${component.description}`;
+  const general = index.components.filter((component) => component.category !== AI_CATEGORY);
+  const ai = index.components.filter((component) => component.category === AI_CATEGORY);
   const lines = [
     '# Nothing UI',
     '',
@@ -50,11 +60,9 @@ export function renderLlmsTxt({ index, packageName }: LlmsInput): string {
     '',
     '## Components',
     '',
-    ...index.components.map(
-      (component) =>
-        `- [${component.name}](${base}r/${component.slug}.json): ${component.deprecated ? `**Deprecated**${component.deprecated.replacement ? `, use \`${component.deprecated.replacement}\`` : ''}. ` : ''}${component.description}`,
-    ),
+    ...general.map(entry),
     '',
+    ...(ai.length > 0 ? ['## AI components', '', AI_SECTION, '', ...ai.map(entry), ''] : []),
     '## Docs',
     '',
     `- [Everything in one file](${base}llms-full.txt): components, props, keyboard, theming, install`,

@@ -1,5 +1,17 @@
 # @getnothing/ui
 
+## 0.22.0
+
+### Minor Changes
+
+- dd92dc1: Add StreamingText (experimental), the first component of the new `ai` category: text that grows while a response streams in. Plain paragraphs by default, or your own Markdown renderer through `render(text, { streaming })` (none is bundled). It is never a live region: `aria-busy` while streaming, an `aria-hidden` caret that stops blinking under reduced motion and disappears at the end, and `onBlock(blockText, block)` once per completed paragraph, heading, list item or closed code fence, in plain text and with code blocks reported as "Code block, N lines" (`getCodeBlockLabel` to translate), ready for `announce()`. No per-token fade, stable paragraph nodes, and the caret is never a scroll anchor. The registry, llms.txt and the docs sidebar list `ai` components on their own, and the metadata check keeps them `experimental`.
+
+## 0.21.0
+
+### Minor Changes
+
+- 679717d: Add EmptyState: an icon on a soft tile, a title, one line of text and up to two actions (`EmptyStateIcon`, `EmptyStateTitle`, `EmptyStateDescription`, `EmptyStateActions`). Two variants, `inline` for a table, a list or a chart plot area and `page` for an empty page. The title's heading level is set with `level` (default 2). No live region: the consumer announces results that become empty, e.g. with `announce()`. Server-safe parts, each with `asChild`.
+
 ## 0.20.1
 
 ### Patch Changes
