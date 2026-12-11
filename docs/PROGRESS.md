@@ -5,7 +5,24 @@ pick up the thread.
 
 ## 2026-12-11
 
-- Textarea (0.12.0): same contract as Input (Field, invalid, disabled, read-only, sizes); `autoResize` between `rows`
+- Card (0.12.0): server-safe parts (`Card`, `CardHeader`, `CardTitle`, `CardDescription`, `CardContent`,
+  `CardFooter`), each with `asChild`; `outline`, `elevated` and `filled` variants, three sizes. `CardLink` makes the
+  whole card clickable with one stretched link (no nested interactive elements, short link name), the focus ring drawn
+  around the card and other actions lifted above the hit area.
+- Breadcrumb and Pagination (0.14.0): server-safe navigation landmarks, link-agnostic through `asChild`.
+  Breadcrumb marks the current page with `aria-current="page"`, hides its separators and reads its ellipsis; the
+  collapse menu waits for Menu (UIL-80). Pagination has previous/next with visible labels, `current` and `disabled`
+  links (no `href`, `aria-disabled`, out of the tab order), ellipses, three sizes, and `getPaginationRange` for a
+  stable-length page window.
+- Text, Heading and Link (0.14.0), server-safe typography on the type-scale tokens. Text: size, weight, tone,
+  `truncate` and `lineClamp`, inheriting until set. Heading: `level` (the `<h1>`…`<h6>` in the outline) apart from
+  `size` (the look). Link: underlined by default, `asChild` for router links, `external` opens a new tab with an
+  `aria-hidden` icon and a hidden "(opens in a new tab)"; the icon never wraps alone onto a line.
+- Avatar and AvatarGroup (0.14.0): image loaded off-screen and shown once loaded, initials or an icon meanwhile
+  (named after `alt`), optional fallback delay, six sizes, circle or square, a presence dot with one shape per status;
+  the group overlaps avatars and counts the rest ("+N", named "N more"). Headless parts as `AvatarPrimitive`
+  (Radix model; the first render is always `idle`, so SSR hydrates without a mismatch).
+- Textarea (0.14.0): same contract as Input (Field, invalid, disabled, read-only, sizes); `autoResize` between `rows`
   and `maxRows` with `field-sizing: content`, measured in script where unsupported; `showCount` with an accessible
   description and a polite announcement once typing pauses.
 - The site moved to @getnothing/docs: Getting started, Installation, Theming (the four themes live), Tokens (from

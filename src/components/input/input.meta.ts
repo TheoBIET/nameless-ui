@@ -60,7 +60,9 @@ export const meta: ComponentMeta = {
     },
     {
       title: 'Slots',
-      code: `<Input aria-label="Search" type="search" startSlot={<MagnifyingGlassIcon />} />
+      code: `import { MagnifyingGlassIcon } from '@getnothing/icons';
+
+<Input aria-label="Search" type="search" startSlot={<MagnifyingGlassIcon />} />
 <Input aria-label="Price" inputMode="decimal" startSlot="$" endSlot="USD" />`,
     },
     {

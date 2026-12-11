@@ -5,6 +5,46 @@ export { IconButton } from './components/icon-button/index.ts';
 export type { IconButtonProps } from './components/icon-button/index.ts';
 export { Badge } from './components/badge/index.ts';
 export type { BadgeProps, BadgeSize, BadgeTone, BadgeVariant } from './components/badge/index.ts';
+export {
+  Card,
+  CardContent,
+  CardDescription,
+  CardFooter,
+  CardHeader,
+  CardLink,
+  CardTitle,
+} from './components/card/index.ts';
+export type {
+  CardContentProps,
+  CardDescriptionProps,
+  CardFooterProps,
+  CardHeaderProps,
+  CardLinkProps,
+  CardProps,
+  CardSize,
+  CardTitleProps,
+  CardVariant,
+} from './components/card/index.ts';
+export { Text } from './components/text/index.ts';
+export type { TextElement, TextProps, TextSize, TextTone, TextWeight } from './components/text/index.ts';
+export { Heading } from './components/heading/index.ts';
+export type {
+  HeadingLevel,
+  HeadingProps,
+  HeadingSize,
+  HeadingTone,
+  HeadingWeight,
+} from './components/heading/index.ts';
+export { Link } from './components/link/index.ts';
+export type { LinkProps, LinkTone, LinkUnderline } from './components/link/index.ts';
+export { Avatar, AvatarGroup } from './components/avatar/index.ts';
+export type {
+  AvatarGroupProps,
+  AvatarProps,
+  AvatarShape,
+  AvatarSize,
+  AvatarStatus,
+} from './components/avatar/index.ts';
 export { Separator } from './components/separator/index.ts';
 export type { SeparatorOrientation, SeparatorProps } from './components/separator/index.ts';
 export { Field, FieldDescription, FieldError, FieldLabel, Label } from './components/field/index.ts';
@@ -32,6 +72,46 @@ export type {
   TabsTriggerProps,
   TabsVariant,
 } from './components/tabs/index.ts';
+export {
+  Breadcrumb,
+  BreadcrumbEllipsis,
+  BreadcrumbItem,
+  BreadcrumbLink,
+  BreadcrumbList,
+  BreadcrumbPage,
+  BreadcrumbSeparator,
+} from './components/breadcrumb/index.ts';
+export type {
+  BreadcrumbEllipsisProps,
+  BreadcrumbItemProps,
+  BreadcrumbLinkProps,
+  BreadcrumbListProps,
+  BreadcrumbPageProps,
+  BreadcrumbProps,
+  BreadcrumbSeparatorProps,
+} from './components/breadcrumb/index.ts';
+export {
+  getPaginationRange,
+  Pagination,
+  PaginationEllipsis,
+  PaginationItem,
+  PaginationLink,
+  PaginationList,
+  PaginationNext,
+  PaginationPrevious,
+} from './components/pagination/index.ts';
+export type {
+  PaginationEllipsisProps,
+  PaginationItemProps,
+  PaginationLinkProps,
+  PaginationListProps,
+  PaginationNextProps,
+  PaginationPreviousProps,
+  PaginationProps,
+  PaginationRangeItem,
+  PaginationRangeOptions,
+  PaginationSize,
+} from './components/pagination/index.ts';
 export {
   Tooltip,
   TooltipArrow,

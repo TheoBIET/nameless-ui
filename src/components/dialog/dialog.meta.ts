@@ -179,7 +179,9 @@ export const meta: ComponentMeta = {
     },
     {
       title: 'Controlled',
-      code: `const [open, setOpen] = useState(false);
+      code: `import { useState } from 'react';
+
+const [open, setOpen] = useState(false);
 
 <Dialog open={open} onOpenChange={setOpen}>…</Dialog>`,
     },

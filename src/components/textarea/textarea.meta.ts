@@ -5,7 +5,7 @@ export const meta: ComponentMeta = {
   slug: 'textarea',
   category: 'forms',
   status: 'stable',
-  since: '0.12.0',
+  since: '0.14.0',
   description:
     'Multi-line text input with three sizes, an invalid state, optional auto-resize between a minimum and a maximum number of lines, and a character count.',
   whenToUse: [
