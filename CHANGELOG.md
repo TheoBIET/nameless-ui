@@ -1,5 +1,11 @@
 # @getnothing/ui
 
+## 0.12.1
+
+### Patch Changes
+
+- cb3b294: Stories fit a 320 px viewport, assert Dialog's full-screen layout under 40rem, and tag the stories that fail at zoom levels for known bugs (UIL-136 to UIL-139).
+
 ## 0.12.0
 
 ### Minor Changes
