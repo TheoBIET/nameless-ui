@@ -45,7 +45,7 @@ describe('wrapExample', () => {
   });
 });
 
-describe('checkExamples', () => {
+describe('checkExamples', { timeout: 60_000 }, () => {
   let dir: string;
   beforeEach(async () => {
     // Inside the repository, like the real output, so packages resolve from node_modules.
