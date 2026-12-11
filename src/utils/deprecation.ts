@@ -1,4 +1,5 @@
-// Deprecation of a public contract (ADR-020): the shape every source of truth uses, and the one dev-only warning.
+// Deprecation of a public contract (ADR-020): the shape every source of truth uses, and its dev-only warning. Other
+// dev-only warnings (a missing accessible name…) share `warnOnce`.
 
 /** Marks a component, part, prop, data attribute or token as deprecated. Lives in `*.meta.ts` and token definitions. */
 export interface Deprecation {
@@ -28,16 +29,24 @@ function isProduction(): boolean {
 }
 
 /**
+ * Warns once per `key`, outside production only, with the library prefix. `message` says what is wrong and what to
+ * do about it.
+ */
+export function warnOnce(key: string, message: string): void {
+  if (isProduction() || warned.has(key)) return;
+  warned.add(key);
+  console.warn(`[@getnothing/ui] ${message}`);
+}
+
+/**
  * Warns once per `key` that a deprecated name was used, outside production only. `key` is the deprecated name
  * (`Dialog.closeOnOverlay`), `message` says what to use instead and when the old name goes.
  */
 export function warnDeprecated(key: string, message: string): void {
-  if (isProduction() || warned.has(key)) return;
-  warned.add(key);
-  console.warn(`[@getnothing/ui] ${key} is deprecated: ${message}`);
+  warnOnce(`deprecated:${key}`, `${key} is deprecated: ${message}`);
 }
 
-/** Test helper: forgets which keys already warned. */
+/** Test helper: forgets which keys already warned, by `warnOnce` and `warnDeprecated`. */
 export function resetDeprecationWarnings(): void {
   warned.clear();
 }

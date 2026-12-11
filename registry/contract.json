@@ -7123,6 +7123,10 @@
       "kind": "registry",
       "status": "stable"
     },
+    "registry primitive:feed": {
+      "kind": "registry",
+      "status": "stable"
+    },
     "registry primitive:focus-scope": {
       "kind": "registry",
       "status": "stable"

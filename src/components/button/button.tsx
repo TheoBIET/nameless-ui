@@ -111,8 +111,9 @@ export function Button({
 
 /**
  * Screen readers do not speak `aria-busy` on a button. When `loading` toggles while the button has focus, announce it:
- * `loadingLabel` when it starts, the button's name when it ends. Both share an id, so a short load coalesces into the
- * name alone instead of two messages.
+ * `loadingLabel` when it starts, the button's name when it ends. Both share an id: when the load ends before
+ * `loadingLabel` is spoken (still queued behind another message, or within the announcer's clear-to-set gap, 50 ms),
+ * the name replaces it and is the only message. A longer load says both.
  */
 function useLoadingAnnouncement(nodeRef: { current: HTMLElement | null }, loading: boolean, loadingLabel: string) {
   const id = useId();
@@ -127,10 +128,11 @@ function useLoadingAnnouncement(nodeRef: { current: HTMLElement | null }, loadin
   }, [loading, loadingLabel, nodeRef, id]);
 }
 
-/** A good-enough accessible name: `aria-label`, then `aria-labelledby`, then the text not hidden with `aria-hidden`. */
+/**
+ * A good-enough accessible name, in the order of the accessible name computation: `aria-labelledby`, then
+ * `aria-label`, then the text not hidden with `aria-hidden`.
+ */
 function accessibleName(node: HTMLElement): string {
-  const label = node.getAttribute('aria-label')?.trim();
-  if (label) return label;
   const labelledBy = node.getAttribute('aria-labelledby');
   if (labelledBy) {
     const text = labelledBy
@@ -140,6 +142,8 @@ function accessibleName(node: HTMLElement): string {
       .join(' ');
     if (text) return text;
   }
+  const label = node.getAttribute('aria-label')?.trim();
+  if (label) return label;
   const parts: string[] = [];
   const walk = (parent: Node) => {
     for (const child of parent.childNodes) {

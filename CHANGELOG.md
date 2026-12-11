@@ -1,5 +1,11 @@
 # @getnothing/ui
 
+## 0.19.3
+
+### Patch Changes
+
+- f112fdf: Fix the live announcer and Meter follow-ups from review: a short Button load now says only the button's name (a message with an `id` also replaces one waiting between the clear and the set), Button names itself from `aria-labelledby` before `aria-label`, Meter segments fit their gaps inside the filled length (no clipped last segment at 100 %), Meter warns in development when it has no accessible name, and Textarea's count and FieldError now speak through the shared announcer instead of their own live regions.
+
 ## 0.19.2
 
 ### Patch Changes

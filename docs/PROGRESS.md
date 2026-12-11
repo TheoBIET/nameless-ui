@@ -5,6 +5,13 @@ pick up the thread.
 
 ## 2026-12-11
 
+- Feed primitive (UIL-164): headless APG Feed as `FeedPrimitive` (`Root`, `Article`, `Label`, `Description`).
+  `role="feed"` with `article`s carrying `aria-posinset` / `aria-setsize` (`-1` when unknown) and named and described
+  by their parts; `busy` sets `aria-busy`; never a live region. Page Down / Page Up between articles (no wrap, the
+  edge key keeps its default so the scroller can load more), Ctrl+End / Ctrl+Home to the tabbable just after / before
+  the feed, all ignored during IME composition and in text fields. One roving tab stop (`tabStop="last"` follows the
+  newest article for transcripts); a MutationObserver moves focus to the article, or its successor, when the focused
+  node is removed. Built for the transcript (UIL-172) and the notification center (UIL-150).
 - Chart colour tokens (UIL-178, ADR-022 §3): `--nt-chart-1…5` and `--nt-chart-sequential-1…5`, `light-dark()` pairs of
   `oklch()` literals that `scripts/generate.ts` writes for every theme with `chartPalette()` (exported from `./tokens`).
   Series 1 is `--nt-primary`, darkened or lightened only under 3:1; series 2 to 5 are picked greedily from a hue ×
