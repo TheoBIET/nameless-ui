@@ -225,6 +225,42 @@ export function tableCells(markdown: string): string[][] {
     );
 }
 
+/**
+ * How far a published size may drift from the measured one before the README counts as stale: 5 %, or 0.1 kB for
+ * small entries. CI builds ui against every sibling repository's main, so a few bytes move without any change here;
+ * the budgets, not this table, are the gate on growth.
+ */
+export const README_TOLERANCE = { ratio: 0.05, bytes: 100 };
+
+const KB_CELL = /^(\d+(?:\.\d+)?) kB$/;
+
+/**
+ * The cells of the published table that no longer describe the measured one, as `row: published ≠ measured`. Rows,
+ * labels and dashes must match exactly; sizes within README_TOLERANCE of each other match.
+ */
+export function staleCells(published: string[][], measured: string[][]): string[] {
+  const stale: string[] = [];
+  const rows = Math.max(published.length, measured.length);
+  for (let r = 0; r < rows; r++) {
+    const label = measured[r]?.[0] ?? published[r]?.[0] ?? `row ${r}`;
+    const cells = Math.max(published[r]?.length ?? 0, measured[r]?.length ?? 0);
+    for (let c = 0; c < cells; c++) {
+      const was = published[r]?.[c];
+      const is = measured[r]?.[c];
+      if (was === is) continue;
+      const before = was === undefined ? null : KB_CELL.exec(was);
+      const after = is === undefined ? null : KB_CELL.exec(is);
+      if (before && after) {
+        const drift = Math.abs(Number(before[1]) - Number(after[1])) * 1000;
+        const allowed = Math.max(README_TOLERANCE.bytes, Number(after[1]) * 1000 * README_TOLERANCE.ratio);
+        if (drift <= allowed + 1e-6) continue;
+      }
+      stale.push(`${label}: ${was ?? '(missing)'} ≠ ${is ?? '(missing)'}`);
+    }
+  }
+  return stale;
+}
+
 /** README.md with its size table replaced by the one for `report`. */
 export function withReadmeTable(readme: string, report: SizeReport): string {
   const start = readme.indexOf(README_START);

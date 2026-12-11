@@ -13,6 +13,7 @@ import {
   measure,
   renderMarkdown,
   root,
+  staleCells,
   tableCells,
   type SizeReport,
 } from './size.ts';
@@ -99,6 +100,25 @@ describe('README', () => {
     const start = readme.indexOf(README_START);
     const end = readme.indexOf(README_END);
     expect(start).toBeGreaterThan(-1);
-    expect(tableCells(readme.slice(start + README_START.length, end))).toEqual(tableCells(renderMarkdown(report)));
+    expect(
+      staleCells(tableCells(readme.slice(start + README_START.length, end)), tableCells(renderMarkdown(report))),
+    ).toEqual([]);
+  });
+
+  it('tolerates a few bytes of drift, not a real change', () => {
+    const table = (button: string, css = '1.3 kB'): string[][] => [
+      ['Import', 'JS (min + gzip)', 'CSS (min + gzip)'],
+      ['[button](…)', button, css],
+    ];
+    expect(staleCells(table('1.0 kB'), table('1.1 kB'))).toEqual([]);
+    expect(staleCells(table('22.7 kB'), table('22.8 kB'))).toEqual([]);
+    expect(staleCells(table('1.0 kB'), table('1.2 kB'))).toEqual(['[button](…): 1.0 kB ≠ 1.2 kB']);
+    expect(staleCells(table('20.0 kB'), table('21.5 kB'))).toEqual(['[button](…): 20.0 kB ≠ 21.5 kB']);
+    expect(staleCells(table('1.0 kB', '—'), table('1.0 kB'))).toEqual(['[button](…): — ≠ 1.3 kB']);
+    expect(staleCells(table('1.0 kB').slice(0, 1), table('1.0 kB'))).toEqual([
+      '[button](…): (missing) ≠ [button](…)',
+      '[button](…): (missing) ≠ 1.0 kB',
+      '[button](…): (missing) ≠ 1.3 kB',
+    ]);
   });
 });
