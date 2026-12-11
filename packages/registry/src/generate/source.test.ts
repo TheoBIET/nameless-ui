@@ -74,9 +74,9 @@ describe('declaredProps', () => {
   it('follows imported types and applies Omit', () => {
     const button = `export interface ButtonProps extends ComponentProps<'button'> {\n  variant?: string;\n  startIcon?: ReactNode;\n  loading?: boolean;\n}`;
     const iconButton = [
-      "import { Button, type ButtonProps } from '../button/button.tsx';",
+      "import { Button, type ButtonProps as BaseProps } from '../button/button.tsx';",
       "type Label = { 'aria-label': string } | { 'aria-labelledby': string };",
-      "export type IconButtonProps = Omit<ButtonProps, 'startIcon' | 'aria-label'> & Label;",
+      "export type IconButtonProps = Omit<BaseProps, 'startIcon' | 'aria-label'> & Label;",
     ].join('\n');
     const read: ModuleReader = (specifier) =>
       specifier === '../button/button.tsx' ? { content: button, read: () => undefined } : undefined;

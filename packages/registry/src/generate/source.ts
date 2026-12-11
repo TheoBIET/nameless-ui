@@ -109,16 +109,15 @@ function memberNames(body: string): string[] {
  */
 export type ModuleReader = (specifier: string) => { content: string; read: ModuleReader } | undefined;
 
-/** Specifier of the module `name` is imported from in `code` (`import { A, type B } from '…'`), if any. */
-function importedFrom(code: string, name: string): string | undefined {
+/** Where `name` is imported from in `code` (`import { A, type B as C } from '…'`): the module and its exported name. */
+function importedFrom(code: string, name: string): { specifier: string; imported: string } | undefined {
   for (const match of code.matchAll(/import\s+(?:type\s+)?\{([^}]*)\}\s*from\s*['"]([^'"]+)['"]/g)) {
     for (const entry of (match[1] as string).split(',')) {
-      const local = entry
+      const [imported, local = imported] = entry
         .trim()
         .replace(/^type\s+/, '')
-        .split(/\s+as\s+/)
-        .at(-1);
-      if (local === name) return match[2];
+        .split(/\s+as\s+/);
+      if (imported && local === name) return { specifier: match[2] as string, imported };
     }
   }
   return undefined;
@@ -139,12 +138,14 @@ export function declaredProps(
   const escaped = name.replace(/\$/g, '\\$');
   const found = new RegExp(`(?:interface\\s+${escaped}\\b|type\\s+${escaped}\\b\\s*(?:<[^=]*>)?\\s*=)`).exec(code);
   if (!found) {
-    const specifier = read ? importedFrom(code, name) : undefined;
-    const module = specifier && read ? read(specifier) : undefined;
-    return module ? declaredProps(module.content, name, seen, module.read) : undefined;
+    const origin = read ? importedFrom(code, name) : undefined;
+    const module = origin && read ? read(origin.specifier) : undefined;
+    return module && origin ? declaredProps(module.content, origin.imported, seen, module.read) : undefined;
   }
-  if (seen.has(name)) return new Set();
-  seen.add(name);
+  // Keyed by declaration site: the same name may be declared in two modules (styled and headless parts).
+  const key = `${name}\0${found.index}\0${code.length}`;
+  if (seen.has(key)) return new Set();
+  seen.add(key);
   const props = new Set<string>();
   const rest = code.slice(found.index + found[0].length);
   // Heritage: `extends A, B<...> {` for interfaces, `A & B & {` for type aliases, up to the first body brace.
