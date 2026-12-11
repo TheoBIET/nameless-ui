@@ -1,0 +1,149 @@
+@layer nothing.components {
+  .nt-checkbox {
+    /* Component tokens: override on any ancestor, a class, or inline style. */
+    --nt-checkbox-size: 1.125rem;
+    --nt-checkbox-radius: var(--nt-radius-sm);
+    --nt-checkbox-border-width: var(--nt-border-width);
+    --nt-checkbox-bg: var(--nt-surface);
+    --nt-checkbox-border-color: var(--nt-border-control);
+    --nt-checkbox-border-color-hover: var(--nt-text-subtle);
+    --nt-checkbox-checked-bg: var(--nt-primary);
+    --nt-checkbox-checked-fg: var(--nt-primary-foreground);
+    --nt-checkbox-indicator-stroke: 2;
+    /* Extends the pointer target beyond the box (WCAG 2.5.8) without changing the layout. */
+    --nt-checkbox-hit-area: var(--nt-space-1-5);
+
+    position: relative;
+    display: inline-grid;
+    flex-shrink: 0;
+    place-items: center;
+    width: var(--nt-checkbox-size);
+    height: var(--nt-checkbox-size);
+    margin: 0;
+    padding: 0;
+    border: var(--nt-checkbox-border-width) solid var(--nt-checkbox-border-color);
+    border-radius: var(--nt-checkbox-radius);
+    background-color: var(--nt-checkbox-bg);
+    color: var(--nt-checkbox-checked-fg);
+    vertical-align: middle;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+    transition-property: background-color, border-color, box-shadow;
+    transition-duration: var(--nt-duration-fast);
+    transition-timing-function: var(--nt-ease-standard);
+  }
+
+  /* In a Field, the checkbox sits before its label; description and error line up under the label. */
+  .nt-field:has(> .nt-checkbox) {
+    grid-template-columns: auto minmax(0, 1fr);
+    column-gap: var(--nt-space-2);
+    align-items: start;
+  }
+
+  .nt-field > .nt-checkbox {
+    order: -1;
+    /* Centred on the first line of the label, however many lines it wraps to. */
+    margin-block-start: max(0px, calc((var(--nt-text-md) * var(--nt-leading-snug) - var(--nt-checkbox-size)) / 2));
+  }
+
+  .nt-field:has(> .nt-checkbox) > :not(.nt-checkbox, input[aria-hidden='true']) {
+    grid-column: 2;
+  }
+
+  .nt-checkbox::after {
+    content: '';
+    position: absolute;
+    inset: calc(var(--nt-checkbox-hit-area) * -1);
+  }
+
+  .nt-checkbox:is([data-state='checked'], [data-state='indeterminate']) {
+    --nt-checkbox-bg: var(--nt-checkbox-checked-bg);
+    --nt-checkbox-border-color: var(--nt-checkbox-checked-bg);
+  }
+
+  .nt-checkbox[aria-invalid='true'] {
+    --nt-checkbox-border-color: var(--nt-danger);
+    --nt-checkbox-checked-bg: var(--nt-danger);
+    --nt-checkbox-checked-fg: var(--nt-danger-foreground);
+  }
+
+  @media (hover: hover) {
+    .nt-checkbox[data-state='unchecked']:hover:not([data-disabled], [aria-invalid='true']) {
+      --nt-checkbox-border-color: var(--nt-checkbox-border-color-hover);
+    }
+  }
+
+  .nt-checkbox:focus-visible {
+    outline: var(--nt-focus-ring);
+    outline-offset: var(--nt-focus-ring-offset);
+  }
+
+  .nt-checkbox[data-disabled] {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  .nt-checkbox-indicator {
+    display: grid;
+    place-items: center;
+    width: 100%;
+    height: 100%;
+  }
+
+  .nt-checkbox-indicator > svg {
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+
+  .nt-checkbox-check,
+  .nt-checkbox-dash {
+    stroke: currentColor;
+    stroke-width: var(--nt-checkbox-indicator-stroke);
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    /* The paths use pathLength="1": an offset of 1 hides the stroke, 0 draws it. */
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    opacity: 0;
+    transition-property: stroke-dashoffset, opacity;
+    transition-duration: var(--nt-duration-fast);
+    transition-timing-function: var(--nt-ease-out);
+  }
+
+  .nt-checkbox-indicator[data-state='checked'] .nt-checkbox-check,
+  .nt-checkbox-indicator[data-state='indeterminate'] .nt-checkbox-dash {
+    stroke-dashoffset: 0;
+    opacity: 1;
+    transition-duration: var(--nt-duration-normal);
+  }
+
+  @media (forced-colors: active) {
+    .nt-checkbox {
+      forced-color-adjust: none;
+      border-color: ButtonText;
+      background-color: Canvas;
+      color: HighlightText;
+    }
+
+    .nt-checkbox:is([data-state='checked'], [data-state='indeterminate']) {
+      border-color: Highlight;
+      background-color: Highlight;
+    }
+
+    .nt-checkbox:focus-visible {
+      outline-color: Highlight;
+    }
+
+    .nt-checkbox[data-disabled] {
+      border-color: GrayText;
+      opacity: 1;
+    }
+
+    .nt-checkbox[data-disabled]:is([data-state='checked'], [data-state='indeterminate']) {
+      background-color: GrayText;
+      color: Canvas;
+    }
+  }
+}
