@@ -78,11 +78,12 @@ Status: `planned` · `in progress` · `released (version)`.
 
 ## Data display
 
-| Component | Primitives | Phase | Status            |
-| --------- | ---------- | ----- | ----------------- |
-| Card      | Slot       | 5     | released (0.12.0) |
+| Component | Primitives | Phase | Status                          |
+| --------- | ---------- | ----- | ------------------------------- |
+| Card      | Slot       | 5     | released (0.12.0)               |
+| Meter     | —          | 5     | released (0.19.0), experimental |
 
-Table · DataTable · List · TreeView · Timeline · Carousel · Meter · EmptyState · Stat · Collapsible ·
+Table · DataTable · List · TreeView · Timeline · Carousel · EmptyState · Stat · Collapsible ·
 ScrollArea · AspectRatio · Feed (primitive) — all Phase 5, planned.
 
 ## Feedback
@@ -95,6 +96,8 @@ Alert · Toast · Notification · LoadingState · ErrorState · SuccessState —
 
 ResizablePanels · SplitView · VirtualList · Search · FilterPanel · Rating · TagInput · CodeBlock · CopyButton ·
 RichTextEditor · Kanban · DragAndDrop · Charts · FileTree — Phase 5, after their primitives are stable.
+
+Charts ship in a separate package, `@getnothing/charts` (ADR-022); `ui` owns their colour tokens.
 
 ## AI (experimental)
 

@@ -5,6 +5,10 @@ pick up the thread.
 
 ## 2026-12-11
 
+- Meter (0.19.0, experimental): APG meter on a styled `div` (`role="meter"`, `aria-valuetext` from `getValueLabel`),
+  `low` / `high` / `optimum` resolved like `<meter>` into `data-state` optimum, suboptimal or critical, each non-optimum
+  state with its own icon shape. Optional stacked `segments` described in text by `MeterLegend`, a separate list so
+  ContextMeter (UIL-170) can put it in a Popover. Server-safe, tabular numbers, no tween under reduced motion.
 - Shared live announcer (UIL-162): `announce(message, { politeness, id })` speaks through two visually hidden regions,
   polite and assertive, mounted once per document (`<LiveAnnouncer />` mounts them up front) and skipped by
   `hideOthers`. Each region queues in order, one message per second at most (`configureAnnouncer`), replaces a queued

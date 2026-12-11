@@ -13,6 +13,7 @@
     "icon-button": 2800,
     "input": 1300,
     "link": 1400,
+    "meter": 1500,
     "pagination": 2000,
     "popover": 15200,
     "progress": 600,
@@ -26,13 +27,13 @@
     "tooltip": 14900
   },
   "entries": {
-    "@getnothing/ui": 28800,
+    "@getnothing/ui": 32200,
     "@getnothing/ui/primitives": 22000,
     "@getnothing/ui/tokens": 3800
   },
   "css": {
-    "@getnothing/ui/styles.css": 12700,
-    "@getnothing/ui/tailwind.css": 13400,
+    "@getnothing/ui/styles.css": 13500,
+    "@getnothing/ui/tailwind.css": 14200,
     "@getnothing/ui/tokens.css": 2200,
     "@getnothing/ui/themes/editorial.css": 1100,
     "@getnothing/ui/themes/neo-brutalist.css": 1000,
