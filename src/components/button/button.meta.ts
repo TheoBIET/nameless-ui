@@ -35,6 +35,13 @@ export const meta: ComponentMeta = {
           default: 'false',
           description: 'Shows a spinner, keeps width, focus and accessible name, ignores clicks, sets `aria-busy`.',
         },
+        {
+          name: 'loadingLabel',
+          type: 'string',
+          default: "'Loading'",
+          description:
+            'Announced when `loading` turns on while the button has focus; its name is announced when it turns off.',
+        },
         { name: 'startIcon', type: 'ReactNode', description: 'Decorative element before the label.' },
         { name: 'endIcon', type: 'ReactNode', description: 'Decorative element after the label.' },
         { name: 'fullWidth', type: 'boolean', default: 'false', description: 'Stretch to the container width.' },
@@ -70,7 +77,11 @@ export const meta: ComponentMeta = {
 <Button variant="link">Learn more</Button>`,
     },
     { title: 'Destructive', code: `<Button tone="danger">Delete project</Button>` },
-    { title: 'Loading', code: `<Button loading>Saving…</Button>` },
+    {
+      title: 'Loading',
+      description: 'Screen-reader users hear `loadingLabel` when it starts and the button name when it ends.',
+      code: `<Button loading loadingLabel="Saving">Save</Button>`,
+    },
     {
       title: 'As a link',
       description: 'Navigation keeps link semantics.',
@@ -88,6 +99,7 @@ export const meta: ComponentMeta = {
     notes: [
       'Native `<button>` semantics; `type="button"` by default so it never submits a form by accident.',
       'Loading keeps focus and the accessible name and sets `aria-busy`; clicks are ignored.',
+      'Screen readers do not speak `aria-busy`: when `loading` toggles on the focused button, the shared announcer says `loadingLabel` (assertive), then the button name when it ends. A load shorter than a second says the name only.',
       'Icons passed as `startIcon` / `endIcon` are hidden from assistive technology.',
       'Disabled buttons are skipped by Tab unless `focusableWhenDisabled` is set.',
       'Visible `:focus-visible` outline from the focus-ring tokens; forced-colors mode supported.',
