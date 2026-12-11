@@ -12,7 +12,7 @@
   "type": "module",
   "scripts": {
     "build": "turbo run build",
-    "check-types": "turbo run check-types",
+    "check-types": "tsc -p tsconfig.json && turbo run check-types",
     "lint": "oxlint",
     "test": "turbo run test",
     "format": "oxfmt",
@@ -23,6 +23,7 @@
   },
   "devDependencies": {
     "@changesets/cli": "^3.1.0",
+    "@types/node": "^26.6.12",
     "husky": "^9.1.7",
     "oxfmt": "0.82.0",
     "oxlint": "1.97.0",
