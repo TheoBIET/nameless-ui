@@ -5,7 +5,7 @@ export const meta: ComponentMeta = {
   slug: 'pagination',
   category: 'navigation',
   status: 'stable',
-  since: '0.12.0',
+  since: '0.14.0',
   description:
     'Links between the pages of a long list: previous, next, page numbers and ellipses. Server-safe and link-agnostic (`asChild`); `getPaginationRange` picks the pages to show.',
   whenToUse: ['Results, tables or archives split into numbered pages that people jump to or share by URL.'],

@@ -68,8 +68,8 @@ Status: `planned` · `in progress` · `released (version)`.
 | ---------------- | -------------------------- | ----- | ----------------- |
 | Tabs             | RovingFocusGroup, Presence | 1     | released (0.8.0)  |
 | Accordion        | Collapsible, Collection    | 5     | planned           |
-| Breadcrumb       | Slot, VisuallyHidden       | 5     | released (0.12.0) |
-| Pagination       | Slot, VisuallyHidden       | 5     | released (0.12.0) |
+| Breadcrumb       | Slot, VisuallyHidden       | 5     | released (0.14.0) |
+| Pagination       | Slot, VisuallyHidden       | 5     | released (0.14.0) |
 | NavigationMenu   | Popper, RovingFocusGroup   | 5     | planned           |
 | Sidebar          | Collapsible, Sheet         | 5     | planned           |
 | Menubar          | Menu                       | 5     | planned           |
@@ -78,8 +78,12 @@ Status: `planned` · `in progress` · `released (version)`.
 
 ## Data display
 
-Card · Table · DataTable · List · TreeView · Timeline · Carousel · Progress · EmptyState · Stat · Collapsible ·
-ScrollArea · AspectRatio — all Phase 5.
+| Component | Primitives | Phase | Status            |
+| --------- | ---------- | ----- | ----------------- |
+| Card      | Slot       | 5     | released (0.12.0) |
+
+Table · DataTable · List · TreeView · Timeline · Carousel · Progress · EmptyState · Stat · Collapsible · ScrollArea ·
+AspectRatio — all Phase 5, planned.
 
 ## Feedback
 

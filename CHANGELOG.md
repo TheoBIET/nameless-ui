@@ -1,5 +1,41 @@
 # @getnothing/ui
 
+## 0.13.0
+
+### Minor Changes
+
+- 941556c: Public contracts can be deprecated (ADR-020): components take `status: 'deprecated'` and a `deprecated` field, parts, props, data attributes and tokens take a `deprecated` field, and a renamed token keeps overrides of its old name working through a generated alias. `TokenDefinition` gains `deprecated`, `@getnothing/ui/tokens` exports the `Deprecation` type, and `registry/contract.json` records the public contract so CI refuses a breaking change without a `**Breaking:**` changeset
+
+## 0.12.2
+
+### Patch Changes
+
+- 0e7f199: Card's stories fit a 320 px viewport at 200 % and 400 % zoom.
+
+## 0.12.1
+
+### Patch Changes
+
+- cb3b294: Stories fit a 320 px viewport, assert Dialog's full-screen layout under 40rem, and tag the stories that fail at zoom levels for known bugs (UIL-136 to UIL-139).
+
+## 0.12.0
+
+### Minor Changes
+
+- 00a5c1a: Add Card: a surface for the content and actions about one subject, with server-safe parts (Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter) that all take `asChild`, three variants (outline, elevated, filled) and three sizes. `CardLink` makes the whole card clickable with one stretched link: no interactive element nested in a link, a short accessible name, the focus ring drawn around the card and other actions kept as their own targets.
+
+## 0.11.4
+
+### Patch Changes
+
+- dadd26e: The site, registry, `llms.txt` and Storybook links move to `https://ui.getnothing.dev/`; the `homepage` and the `nothing-ui` skill follow.
+
+## 0.11.3
+
+### Patch Changes
+
+- a3640ae: Fix the documented examples that did not compile (missing icon and `useState` imports, undeclared state, an undefined `Toolbar`) and type-check every example in `check-types` and the registry build
+
 ## 0.11.2
 
 ### Patch Changes

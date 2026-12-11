@@ -5,7 +5,7 @@ export const meta: ComponentMeta = {
   slug: 'breadcrumb',
   category: 'navigation',
   status: 'stable',
-  since: '0.12.0',
+  since: '0.14.0',
   description: 'The trail of ancestor pages leading to the current one. Server-safe and link-agnostic (`asChild`).',
   whenToUse: ['Pages deep in a hierarchy (docs, settings, a catalogue): show where the page sits and go back up.'],
   whenNotToUse: [
