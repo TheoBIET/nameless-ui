@@ -34,14 +34,24 @@
       "types": "./dist/index.d.ts",
       "default": "./dist/index.js"
     },
+    "./tokens": {
+      "types": "./dist/tokens/index.d.ts",
+      "default": "./dist/tokens/index.js"
+    },
+    "./styles.css": "./dist/styles.css",
+    "./tailwind.css": "./dist/tailwind.css",
+    "./tokens.css": "./dist/tokens/tokens.css",
+    "./tokens.json": "./dist/tokens/tokens.json",
+    "./themes/*": "./dist/themes/*",
     "./package.json": "./package.json"
   },
   "publishConfig": {
     "access": "public"
   },
   "scripts": {
-    "build": "rm -rf dist && tsc -p tsconfig.build.json && node scripts/copy-assets.ts",
-    "check-types": "tsc -p tsconfig.json",
+    "generate": "node scripts/generate.ts",
+    "build": "rm -rf dist && node scripts/generate.ts && tsc -p tsconfig.build.json && node scripts/copy-assets.ts",
+    "check-types": "node scripts/generate.ts --check && tsc -p tsconfig.json",
     "test": "vitest run",
     "test:watch": "vitest"
   },

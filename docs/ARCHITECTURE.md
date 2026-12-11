@@ -113,8 +113,16 @@ graph LR
   default, forced with `data-nl-mode="light|dark"` on any element.
 - Themes are scoped by attribute: `<html data-nl-theme="editorial">`. The Neutral theme is the `:root` default, so a
   project with no attribute still looks right.
+- Semantic tokens are re-declared on `:root`, `[data-nl-theme]` and `[data-nl-scope]`: a custom property substitutes
+  `var()` where it is declared, so foundation overrides only cascade into semantic tokens on those scopes. Override
+  globally on `:root`, or put `data-nl-scope` on the element whose foundation tokens you change.
+- Each theme file re-declares the full foundation set, so themes nest cleanly (`data-nl-theme="neutral"` inside
+  another theme resets the subtree).
 - Tailwind v4 bridge (`tailwind.css`) maps tokens into `@theme` so `bg-nl-primary`, `rounded-nl-md`, `text-nl-muted`
-  work; the library itself never depends on Tailwind.
+  work; the library itself never depends on Tailwind. The bridge imports the library inside Tailwind's `components`
+  layer, so preflight (`base`) never overrides components and utilities always do.
+- Generated files (`tokens.css`, `tokens.json`, `themes/*`, `tailwind.css`, `styles.css`) are committed so agents can
+  read them; `pnpm --filter @theobiet/nameless-ui generate` rebuilds them and CI fails when they are stale.
 
 ## Build and exports
 
