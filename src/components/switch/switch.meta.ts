@@ -71,7 +71,9 @@ export const meta: ComponentMeta = {
     },
     {
       title: 'Controlled',
-      code: `const [dark, setDark] = useState(false);
+      code: `import { useState } from 'react';
+
+const [dark, setDark] = useState(false);
 <Switch aria-label="Dark mode" checked={dark} onCheckedChange={setDark} size="sm" />`,
     },
   ],

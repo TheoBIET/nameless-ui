@@ -88,9 +88,17 @@ export const meta: ComponentMeta = {
   examples: [
     {
       title: 'Field with validation',
-      code: `<Field invalid={!!error} required>
+      code: `import { useState } from 'react';
+
+const [error, setError] = useState('');
+
+<Field invalid={!!error} required>
   <FieldLabel>Email</FieldLabel>
-  <Input type="email" name="email" />
+  <Input
+    type="email"
+    name="email"
+    onBlur={(event) => setError(event.currentTarget.validity.valid ? '' : 'Enter a valid email address.')}
+  />
   <FieldDescription>We only use it to sign you in.</FieldDescription>
   <FieldError>{error}</FieldError>
 </Field>`,
