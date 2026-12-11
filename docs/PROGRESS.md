@@ -5,6 +5,13 @@ pick up the thread.
 
 ## 2026-12-11
 
+- Feed primitive (UIL-164): headless APG Feed as `FeedPrimitive` (`Root`, `Article`, `Label`, `Description`).
+  `role="feed"` with `article`s carrying `aria-posinset` / `aria-setsize` (`-1` when unknown) and named and described
+  by their parts; `busy` sets `aria-busy`; never a live region. Page Down / Page Up between articles (no wrap, the
+  edge key keeps its default so the scroller can load more), Ctrl+End / Ctrl+Home to the tabbable just after / before
+  the feed, all ignored during IME composition and in text fields. One roving tab stop (`tabStop="last"` follows the
+  newest article for transcripts); a MutationObserver moves focus to the article, or its successor, when the focused
+  node is removed. Built for the transcript (UIL-172) and the notification center (UIL-150).
 - Meter (0.19.0, experimental): APG meter on a styled `div` (`role="meter"`, `aria-valuetext` from `getValueLabel`),
   `low` / `high` / `optimum` resolved like `<meter>` into `data-state` optimum, suboptimal or critical, each non-optimum
   state with its own icon shape. Optional stacked `segments` described in text by `MeterLegend`, a separate list so
