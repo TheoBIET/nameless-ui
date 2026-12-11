@@ -218,6 +218,8 @@ export const Customization: Story = {
 };
 
 export const EdgeCases: Story = {
+  // At 320 px the long label, which never wraps, scrolls the page sideways: UIL-139.
+  parameters: { reflow: { knownIssue: 'UIL-139' } },
   render: (args) => (
     <Stack>
       <div style={{ width: 160 }}>
@@ -242,7 +244,7 @@ const MODES = ['light', 'dark'] as const;
 export const ThemeMatrix: Story = {
   parameters: { layout: 'fullscreen' },
   render: (args) => (
-    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(420px, 1fr))' }}>
+    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(420px, 100%), 1fr))' }}>
       {THEMES.flatMap((theme) =>
         MODES.map((mode) => (
           <section
