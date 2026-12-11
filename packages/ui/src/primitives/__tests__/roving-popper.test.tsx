@@ -81,4 +81,30 @@ describe('Popper', () => {
     expect(wrapper).toHaveAttribute('data-nt-popper-content-wrapper');
     expect(wrapper?.style.position).toBe('fixed');
   });
+
+  it('places the arrow outside the content on every side', async () => {
+    const sides = ['top', 'right', 'bottom', 'left'] as const;
+    render(
+      <>
+        {sides.map((side) => (
+          <Popper key={side}>
+            <PopperAnchor>{side} anchor</PopperAnchor>
+            <PopperContent side={side} avoidCollisions={false}>
+              {side} content
+              <PopperArrow data-testid={`${side}-arrow`} />
+            </PopperContent>
+          </Popper>
+        ))}
+      </>,
+    );
+    await act(() => new Promise((resolve) => setTimeout(resolve, 0)));
+    const transforms = sides.map((side) => screen.getByTestId(`${side}-arrow`).parentElement?.style.transform);
+    // Each transform moves the downward-pointing svg past the content edge facing the anchor.
+    expect(transforms).toEqual([
+      'translateY(100%)',
+      'translateY(50%) rotate(90deg) translateX(-50%)',
+      'rotate(180deg)',
+      'translateY(50%) rotate(-90deg) translateX(50%)',
+    ]);
+  });
 });
