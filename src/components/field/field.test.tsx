@@ -1,10 +1,10 @@
 import { act, fireEvent, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { useState } from 'react';
+import { StrictMode, useState } from 'react';
 import { renderToString } from 'react-dom/server';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { ANNOUNCER_ATTRIBUTE, clearAnnouncer } from '../../utils/announce.ts';
+import { ANNOUNCER_ATTRIBUTE, announce, clearAnnouncer } from '../../utils/announce.ts';
 import {
   Field,
   FieldDescription,
@@ -167,11 +167,18 @@ describe('FieldError announcements', () => {
           <FieldLabel>Email</FieldLabel>
           <Control />
           <FieldError>
-            <strong>Error:</strong> {message}
+            {message && (
+              <>
+                <strong>Error:</strong> {message}
+              </>
+            )}
           </FieldError>
         </Field>
         <button type="button" onClick={() => setInvalid(true)}>
           Validate
+        </button>
+        <button type="button" onClick={() => setInvalid(false)}>
+          Fix
         </button>
       </>
     );
@@ -200,6 +207,42 @@ describe('FieldError announcements', () => {
     rerender(<Form message="Use your work address." />);
     await act(() => vi.advanceTimersByTimeAsync(2000));
     expect(polite()).toBe('Error: Use your work address.');
+  });
+
+  it('drops an error still waiting in the queue once the field is valid again', async () => {
+    vi.useFakeTimers();
+    const { rerender } = render(<Form />);
+    // Another message holds the polite region for the interval, so the error waits in the queue.
+    announce('Draft saved.');
+    fireEvent.click(screen.getByRole('button', { name: 'Validate' }));
+    await settle();
+    expect(polite()).toBe('Draft saved.');
+    fireEvent.click(screen.getByRole('button', { name: 'Fix' }));
+    expect(screen.getByRole('textbox', { name: 'Email' })).not.toHaveAccessibleDescription();
+    await act(() => vi.advanceTimersByTimeAsync(3000));
+    expect(polite()).toBe('Draft saved.');
+
+    // The same when the error's text clears while the field is still invalid.
+    fireEvent.click(screen.getByRole('button', { name: 'Validate' }));
+    await settle();
+    announce('Draft saved again.');
+    rerender(<Form message="Use your work address." />);
+    await settle();
+    rerender(<Form message="" />);
+    await act(() => vi.advanceTimersByTimeAsync(5000));
+    expect(polite()).toBe('Draft saved again.');
+  });
+
+  it('still announces in Strict Mode, whose second mount follows a cleanup', async () => {
+    vi.useFakeTimers();
+    render(
+      <StrictMode>
+        <Form />
+      </StrictMode>,
+    );
+    fireEvent.click(screen.getByRole('button', { name: 'Validate' }));
+    await settle();
+    expect(polite()).toBe('Error: Enter a valid email.');
   });
 
   it('does not announce an error present on the first render: it is read with the control', async () => {
