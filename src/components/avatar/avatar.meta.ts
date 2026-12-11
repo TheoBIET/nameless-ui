@@ -68,7 +68,7 @@ export const meta: ComponentMeta = {
         {
           name: 'onLoadingStatusChange',
           type: "(status: 'idle' | 'loading' | 'loaded' | 'error') => void",
-          description: '`loading`, then `loaded` or `error`.',
+          description: '`loaded` or `error`, after `loading` unless cached.',
         },
       ],
       dataAttributes: [

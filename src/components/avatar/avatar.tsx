@@ -29,12 +29,12 @@ const AvatarGroupContext = createContext<{ size?: AvatarSize | undefined; shape?
 
 /**
  * Up to two initials from a name: the first letter of its first and last words. Letters, not UTF-16 units, so an
- * accented or astral first letter stays whole.
+ * accented or astral first letter stays whole. Upper-cased without a locale, so the server and the browser agree.
  */
 export function getInitials(name: string): string {
   const words = name.trim().split(/\s+/).filter(Boolean);
   const initial = (word: string | undefined) => (word ? (Array.from(word)[0] ?? '') : '');
-  return (initial(words[0]) + (words.length > 1 ? initial(words.at(-1)) : '')).toLocaleUpperCase();
+  return (initial(words[0]) + (words.length > 1 ? initial(words.at(-1)) : '')).toUpperCase();
 }
 
 function PersonIcon() {

@@ -99,7 +99,10 @@ export function AvatarRoot(props: AvatarRootPrimitiveProps) {
 /* ---------------------------------------------------------------------------------------------- Image */
 
 export interface AvatarImagePrimitiveProps extends PrimitiveProps<'img'> {
-  /** Called whenever the loading status changes: `loading`, then `loaded` or `error`. */
+  /**
+   * Called whenever the loading status changes: usually `loading`, then `loaded` or `error`. A cached image reports
+   * `loaded` at once, a missing `src` `error` at once.
+   */
   onLoadingStatusChange?: ((status: ImageLoadingStatus) => void) | undefined;
 }
 

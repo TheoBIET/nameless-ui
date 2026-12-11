@@ -24,6 +24,18 @@ describe('getInitials', () => {
   ])('%j → %j', (name, initials) => {
     expect(getInitials(name)).toBe(initials);
   });
+
+  it('does not depend on the default locale, so server and browser agree', () => {
+    // In Turkish, "i" upper-cases to "İ": simulate a browser whose default locale is tr.
+    const spy = vi.spyOn(String.prototype, 'toLocaleUpperCase').mockImplementation(function (this: string) {
+      return this.replaceAll('i', 'İ').toUpperCase();
+    });
+    try {
+      expect(getInitials('ilker inan')).toBe('II');
+    } finally {
+      spy.mockRestore();
+    }
+  });
 });
 
 describe('Avatar', () => {
