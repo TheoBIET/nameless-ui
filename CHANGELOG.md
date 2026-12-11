@@ -1,5 +1,11 @@
 # @getnothing/ui
 
+## 0.13.0
+
+### Minor Changes
+
+- 941556c: Public contracts can be deprecated (ADR-020): components take `status: 'deprecated'` and a `deprecated` field, parts, props, data attributes and tokens take a `deprecated` field, and a renamed token keeps overrides of its old name working through a generated alias. `TokenDefinition` gains `deprecated`, `@getnothing/ui/tokens` exports the `Deprecation` type, and `registry/contract.json` records the public contract so CI refuses a breaking change without a `**Breaking:**` changeset
+
 ## 0.12.2
 
 ### Patch Changes
