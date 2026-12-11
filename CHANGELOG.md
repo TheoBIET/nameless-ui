@@ -1,5 +1,11 @@
 # @getnothing/ui
 
+## 0.12.2
+
+### Patch Changes
+
+- 0e7f199: Card's stories fit a 320 px viewport at 200 % and 400 % zoom.
+
 ## 0.12.1
 
 ### Patch Changes
