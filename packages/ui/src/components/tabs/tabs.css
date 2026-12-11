@@ -1,0 +1,267 @@
+@layer nothing.components {
+  .nt-tabs {
+    /* Component tokens: override on any ancestor, a class, or inline style. They cascade to every part. */
+    --nt-tabs-trigger-height: var(--nt-control-height-md);
+    --nt-tabs-trigger-padding-x: var(--nt-control-padding-md);
+    --nt-tabs-trigger-gap: var(--nt-space-2);
+    --nt-tabs-trigger-radius: var(--nt-radius-control);
+    --nt-tabs-font-size: var(--nt-text-md);
+    --nt-tabs-font-weight: var(--nt-weight-medium);
+    --nt-tabs-list-gap: var(--nt-space-1);
+    --nt-tabs-list-padding: 0;
+    --nt-tabs-list-bg: transparent;
+    --nt-tabs-list-radius: 0;
+    --nt-tabs-list-border-color: var(--nt-border);
+    --nt-tabs-fg: var(--nt-text-muted);
+    --nt-tabs-fg-hover: var(--nt-text);
+    --nt-tabs-fg-active: var(--nt-text);
+    --nt-tabs-indicator-color: var(--nt-primary);
+    --nt-tabs-indicator-thickness: var(--nt-border-width-strong);
+    --nt-tabs-indicator-radius: var(--nt-radius-full);
+    --nt-tabs-indicator-shadow: none;
+    --nt-tabs-indicator-duration: var(--nt-duration-normal);
+    --nt-tabs-indicator-easing: var(--nt-ease-in-out);
+    --nt-tabs-content-padding: var(--nt-space-4) 0 0;
+
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  .nt-tabs[data-orientation='vertical'] {
+    --nt-tabs-content-padding: 0 0 0 var(--nt-space-6);
+
+    flex-direction: row;
+  }
+
+  .nt-tabs[data-size='sm'] {
+    --nt-tabs-trigger-height: var(--nt-control-height-sm);
+    --nt-tabs-trigger-padding-x: var(--nt-control-padding-sm);
+    --nt-tabs-trigger-gap: var(--nt-space-1-5);
+    --nt-tabs-font-size: var(--nt-text-sm);
+  }
+
+  /* Pills: a soft, rounded highlight behind the active tab. */
+  .nt-tabs[data-variant='pills'] {
+    --nt-tabs-list-border-color: transparent;
+    --nt-tabs-fg-active: var(--nt-primary-text);
+    --nt-tabs-indicator-color: var(--nt-primary-soft);
+    --nt-tabs-indicator-radius: var(--nt-radius-control);
+  }
+
+  /* Enclosed: a segmented control, the active tab raised from a muted track. */
+  .nt-tabs[data-variant='enclosed'] {
+    --nt-tabs-list-padding: var(--nt-space-1);
+    --nt-tabs-list-gap: var(--nt-space-0-5);
+    /* Raised surfaces barely differ from muted ones in dark mode: lighten the segment, darken the track. */
+    --nt-tabs-list-bg: light-dark(var(--nt-surface-muted), var(--nt-surface-subtle));
+    --nt-tabs-list-radius: calc(var(--nt-radius-control) + var(--nt-space-1));
+    --nt-tabs-list-border-color: transparent;
+    --nt-tabs-indicator-color: light-dark(var(--nt-surface-raised), var(--nt-surface-active));
+    --nt-tabs-indicator-radius: var(--nt-radius-control);
+    --nt-tabs-indicator-shadow: var(--nt-shadow-sm), inset 0 0 0 var(--nt-border-width) var(--nt-border);
+  }
+
+  /* ------------------------------------------------------------------------------------------ List */
+
+  .nt-tabs-list {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    flex-shrink: 0;
+    align-items: stretch;
+    gap: var(--nt-tabs-list-gap);
+    padding: var(--nt-tabs-list-padding);
+    border-radius: var(--nt-tabs-list-radius);
+    background-color: var(--nt-tabs-list-bg);
+    /* Too many tabs scroll instead of overflowing the layout. */
+    overflow-x: auto;
+    scrollbar-width: thin;
+  }
+
+  .nt-tabs-list[data-variant='underline'][aria-orientation='horizontal'] {
+    box-shadow: inset 0 calc(var(--nt-border-width) * -1) 0 var(--nt-tabs-list-border-color);
+  }
+
+  .nt-tabs-list[aria-orientation='vertical'] {
+    flex-direction: column;
+    overflow: visible;
+  }
+
+  .nt-tabs-list[data-variant='underline'][aria-orientation='vertical'] {
+    box-shadow: inset calc(var(--nt-border-width) * -1) 0 0 var(--nt-tabs-list-border-color);
+  }
+
+  .nt-tabs-list[data-variant='enclosed'] {
+    align-self: flex-start;
+    max-width: 100%;
+  }
+
+  /* ------------------------------------------------------------------------------------------ Trigger */
+
+  .nt-tabs-trigger {
+    position: relative;
+    z-index: 1;
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    gap: var(--nt-tabs-trigger-gap);
+    min-height: var(--nt-tabs-trigger-height);
+    padding: 0 var(--nt-tabs-trigger-padding-x);
+    margin: 0;
+    border: 0;
+    border-radius: var(--nt-tabs-trigger-radius);
+    background: transparent;
+    color: var(--nt-tabs-fg);
+    font-family: inherit;
+    font-size: var(--nt-tabs-font-size);
+    font-weight: var(--nt-tabs-font-weight);
+    line-height: var(--nt-leading-snug);
+    white-space: nowrap;
+    cursor: pointer;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+    transition-property: color, background-color;
+    transition-duration: var(--nt-duration-fast);
+    transition-timing-function: var(--nt-ease-standard);
+  }
+
+  .nt-tabs-trigger[data-variant='underline'] {
+    border-radius: 0;
+  }
+
+  .nt-tabs-trigger[data-orientation='vertical'] {
+    justify-content: flex-start;
+  }
+
+  .nt-tabs-trigger > svg {
+    width: var(--nt-icon-size-md);
+    height: var(--nt-icon-size-md);
+    flex-shrink: 0;
+  }
+
+  @media (hover: hover) {
+    .nt-tabs-trigger:hover:not([data-disabled], [data-state='active']) {
+      color: var(--nt-tabs-fg-hover);
+    }
+  }
+
+  .nt-tabs-trigger[data-state='active'] {
+    color: var(--nt-tabs-fg-active);
+  }
+
+  /* Inset ring: the scrolling list would clip an outer one. */
+  .nt-tabs-trigger:focus-visible {
+    outline: var(--nt-focus-ring);
+    outline-offset: calc(var(--nt-focus-ring-width) * -1);
+  }
+
+  .nt-tabs-trigger[data-disabled] {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  /* Until the indicator is measured (server render, no JS yet), the active tab carries it itself. */
+  .nt-tabs-list:not([data-indicator]) > .nt-tabs-trigger[data-state='active'] {
+    background-color: var(--nt-tabs-indicator-color);
+    box-shadow: var(--nt-tabs-indicator-shadow);
+  }
+
+  .nt-tabs-list[data-variant='underline']:not([data-indicator]) > .nt-tabs-trigger[data-state='active'] {
+    background-color: transparent;
+    box-shadow: inset 0 calc(var(--nt-tabs-indicator-thickness) * -1) 0 var(--nt-tabs-indicator-color);
+  }
+
+  .nt-tabs-list[data-variant='underline'][aria-orientation='vertical']:not([data-indicator])
+    > .nt-tabs-trigger[data-state='active'] {
+    box-shadow: inset calc(var(--nt-tabs-indicator-thickness) * -1) 0 0 var(--nt-tabs-indicator-color);
+  }
+
+  /* ------------------------------------------------------------------------------------------ Indicator */
+
+  .nt-tabs-indicator {
+    /* Geometry of the active tab, measured and set inline by TabsList. */
+    --nt-tabs-indicator-left: 0px;
+    --nt-tabs-indicator-top: 0px;
+    --nt-tabs-indicator-width: 0px;
+    --nt-tabs-indicator-height: 0px;
+
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 0;
+    width: var(--nt-tabs-indicator-width);
+    height: var(--nt-tabs-indicator-height);
+    border-radius: var(--nt-tabs-indicator-radius);
+    background-color: var(--nt-tabs-indicator-color);
+    box-shadow: var(--nt-tabs-indicator-shadow);
+    transform: translate(var(--nt-tabs-indicator-left), var(--nt-tabs-indicator-top));
+    pointer-events: none;
+    /* Motion tokens collapse to 0s under prefers-reduced-motion: the indicator then jumps. */
+    transition-property: transform, width, height;
+    transition-duration: var(--nt-tabs-indicator-duration);
+    transition-timing-function: var(--nt-tabs-indicator-easing);
+  }
+
+  .nt-tabs-list[data-variant='underline'][aria-orientation='horizontal'] > .nt-tabs-indicator {
+    height: var(--nt-tabs-indicator-thickness);
+    transform: translate(
+      var(--nt-tabs-indicator-left),
+      calc(var(--nt-tabs-indicator-top) + var(--nt-tabs-indicator-height) - var(--nt-tabs-indicator-thickness))
+    );
+  }
+
+  .nt-tabs-list[data-variant='underline'][aria-orientation='vertical'] > .nt-tabs-indicator {
+    width: var(--nt-tabs-indicator-thickness);
+    transform: translate(
+      calc(var(--nt-tabs-indicator-left) + var(--nt-tabs-indicator-width) - var(--nt-tabs-indicator-thickness)),
+      var(--nt-tabs-indicator-top)
+    );
+  }
+
+  /* ------------------------------------------------------------------------------------------ Content */
+
+  .nt-tabs-content {
+    flex: 1;
+    min-width: 0;
+    padding: var(--nt-tabs-content-padding);
+    border-radius: var(--nt-radius-sm);
+  }
+
+  .nt-tabs-content:focus-visible {
+    outline: var(--nt-focus-ring);
+    outline-offset: var(--nt-focus-ring-offset);
+  }
+
+  @media (forced-colors: active) {
+    .nt-tabs-list[data-variant='enclosed'] {
+      border: 1px solid CanvasText;
+    }
+
+    .nt-tabs-indicator {
+      forced-color-adjust: none;
+      background-color: Highlight;
+    }
+
+    /* Pills and enclosed: outline the active tab instead of filling it, so its text stays readable. */
+    .nt-tabs-list:not([data-variant='underline']) > .nt-tabs-indicator {
+      background-color: transparent;
+      border: 2px solid Highlight;
+    }
+
+    .nt-tabs-trigger[data-state='active'] {
+      color: CanvasText;
+    }
+
+    .nt-tabs-trigger[data-disabled] {
+      color: GrayText;
+      opacity: 1;
+    }
+
+    .nt-tabs-list:not([data-indicator]) > .nt-tabs-trigger[data-state='active'] {
+      border: 2px solid Highlight;
+    }
+  }
+}
