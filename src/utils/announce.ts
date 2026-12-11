@@ -11,8 +11,8 @@ import { shared } from './shared.ts';
  *
  * Each region has its own queue:
  * - messages are spoken in order, at most one every `minInterval` ms (1000 by default, see `configureAnnouncer`);
- * - a message with an `id` replaces a queued, not yet spoken message with the same id ("Running 2 tools" becomes
- *   "Running 3 tools");
+ * - a message with an `id` replaces a message with the same id that is not spoken yet, queued or between the clear
+ *   and the set of its region ("Running 2 tools" becomes "Running 3 tools");
  * - the region is cleared, then set, so an identical message is spoken again;
  * - the same text is dropped when it is already queued, or was accepted less than {@link DEDUPE_WINDOW} ms ago;
  * - a spoken message is removed from the region after {@link CLEAR_AFTER} ms, so a virtual cursor does not find it.
@@ -28,7 +28,10 @@ export interface AnnounceOptions {
    * the user must hear now, such as the result of the action they just took.
    */
   politeness?: AnnouncePoliteness | undefined;
-  /** Coalescing key: a queued message with the same id is replaced instead of a new one being queued. */
+  /**
+   * Coalescing key: a message with the same id that is not spoken yet (queued, or in the {@link CLEAR_TO_SET_DELAY}
+   * between the clear and the set of its region) is replaced instead of a new one being queued.
+   */
   id?: string | undefined;
   /** The document to announce in. Defaults to the global `document`; pass `node.ownerDocument` inside an iframe. */
   document?: Document | undefined;
@@ -67,6 +70,8 @@ interface QueuedMessage {
 interface Region {
   node: HTMLElement;
   queue: QueuedMessage[];
+  /** The message between the clear and the set: its text can still be replaced by one with the same id. */
+  pending: QueuedMessage | undefined;
   /** `false` until {@link FIRST_MESSAGE_DELAY} has passed since the regions were inserted. */
   ready: boolean;
   /**
@@ -100,7 +105,7 @@ function defaultDocument(): Document | undefined {
 function resetRegion(region: Region, all: boolean): void {
   clearTimeout(region.set);
   clearTimeout(region.expire);
-  region.set = region.expire = undefined;
+  region.set = region.expire = region.pending = undefined;
   for (const timer of region.recent.values()) clearTimeout(timer);
   region.recent.clear();
   region.queue.length = 0;
@@ -119,6 +124,7 @@ function createRegion(doc: Document, politeness: AnnouncePoliteness): Region {
   const region: Region = {
     node,
     queue: [],
+    pending: undefined,
     ready: false,
     gate: undefined,
     set: undefined,
@@ -159,12 +165,15 @@ function ensureAnnouncer(doc: Document): Announcer | undefined {
   return announcer;
 }
 
-function speak(region: Region, message: string): void {
+function speak(region: Region, item: QueuedMessage): void {
   clearTimeout(region.set);
   clearTimeout(region.expire);
   region.node.textContent = '';
+  region.pending = item;
   region.set = setTimeout(() => {
-    region.set = undefined;
+    // Read when set, not when cleared: a message with the same id may have replaced it in between.
+    const { message } = item;
+    region.set = region.pending = undefined;
     region.node.textContent = message;
     region.expire = setTimeout(() => {
       region.expire = undefined;
@@ -178,7 +187,7 @@ function pump(region: Region): void {
   if (!region.ready || region.gate !== undefined) return;
   const item = region.queue.shift();
   if (!item) return;
-  speak(region, item.message);
+  speak(region, item);
   region.gate = setTimeout(
     () => {
       region.gate = undefined;
@@ -217,9 +226,10 @@ export function announce(message: string, options: AnnounceOptions = {}): void {
   const region = announcer.regions[options.politeness ?? 'polite'];
   const { id } = options;
   if (id !== undefined) {
-    const queued = region.queue.find((item) => item.id === id);
-    if (queued) {
-      queued.message = text;
+    // The newest unspoken message with this id: queued, or else cleared and about to be set.
+    const unspoken = region.queue.find((item) => item.id === id) ?? (region.pending?.id === id ? region.pending : undefined);
+    if (unspoken) {
+      unspoken.message = text;
       return;
     }
   }

@@ -114,6 +114,31 @@ describe('announce', () => {
     log.stop();
   });
 
+  it('replaces a message with the same id between the clear and the set of an idle region', async () => {
+    mountAnnouncer();
+    await vi.advanceTimersByTimeAsync(FIRST_MESSAGE_DELAY);
+    const log = record();
+    announce('Loading', { id: 'save' });
+    await vi.advanceTimersByTimeAsync(CLEAR_TO_SET_DELAY - 30);
+    announce('Save', { id: 'save' });
+    await vi.advanceTimersByTimeAsync(5000);
+    expect(log.messages).toEqual(['Save']);
+    log.stop();
+  });
+
+  it('does not replace the message between the clear and the set with one of another id', async () => {
+    mountAnnouncer();
+    await vi.advanceTimersByTimeAsync(FIRST_MESSAGE_DELAY);
+    const log = record();
+    announce('Loading', { id: 'save' });
+    await vi.advanceTimersByTimeAsync(10);
+    announce('Uploaded', { id: 'upload' });
+    announce('Done');
+    await vi.advanceTimersByTimeAsync(5000);
+    expect(log.messages).toEqual(['Loading', 'Uploaded', 'Done']);
+    log.stop();
+  });
+
   it('queues a new message when the one with the same id was already spoken', async () => {
     mountAnnouncer();
     const log = record();
