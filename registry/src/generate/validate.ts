@@ -34,7 +34,7 @@ function moduleReader(dir: string): ModuleReader {
 
 /** Compares two semver strings on major, minor and patch (prereleases rank as their release). */
 export function compareVersions(a: string, b: string): number {
-  const parse = (version: string): number[] => version.split(/[-+]/)[0]!.split('.').map(Number);
+  const parse = (version: string): number[] => (version.split(/[-+]/)[0] ?? version).split('.').map(Number);
   const [left, right] = [parse(a), parse(b)];
   for (let i = 0; i < 3; i++) {
     const delta = (left[i] ?? 0) - (right[i] ?? 0);

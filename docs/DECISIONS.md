@@ -149,7 +149,7 @@ settled with the project owner in the founding session of 2026-12-11.
 ## ADR-020 — Public contracts, breaking changes and deprecations (Accepted)
 
 - **Status:** Accepted on 2026-12-11 (UIL-126): the maintainer accepted the nine recommendations of the proposal
-  (recorded under *Decisions* below). Implemented in the same change, except the CLI parts (separate task).
+  (recorded under _Decisions_ below). Implemented in the same change, except the CLI parts (separate task).
 - **Context:** consumers depend on more than the TypeScript API: they write CSS against `--nt-*` tokens, `.nt-*`
   classes and `data-*` attributes, install items by registry id, and script the CLI. Nothing says which of these are
   public, what counts as breaking, or how something is retired: `status` only accepts `experimental` and `stable`

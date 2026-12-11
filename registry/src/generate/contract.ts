@@ -84,7 +84,8 @@ export function entryExports(source: string, read: (specifier: string) => string
 }
 
 function sortEntries(entries: Map<string, ContractEntry>): Record<string, ContractEntry> {
-  return Object.fromEntries([...entries].sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0)));
+  // Code-point order, not locale order: the file must sort the same on every machine.
+  return Object.fromEntries([...entries].sort(([a], [b]) => Number(a > b) - Number(a < b)));
 }
 
 /** Builds the snapshot from the sources of truth: metas, token definitions, themes, package exports, registry. */
@@ -229,7 +230,7 @@ export function nextVersion(version: string, changesets: Changeset[]): string {
       highest === undefined || BUMPS.indexOf(changeset.bump) > BUMPS.indexOf(highest) ? changeset.bump : highest,
     undefined,
   );
-  const [major, minor, patch] = version.split(/[-+]/)[0]!.split('.').map(Number) as [number, number, number];
+  const [major = 0, minor = 0, patch = 0] = (version.split(/[-+]/)[0] ?? version).split('.').map(Number);
   if (bump === 'major') return `${major + 1}.0.0`;
   if (bump === 'minor') return `${major}.${minor + 1}.0`;
   if (bump === 'patch') return `${major}.${minor}.${patch + 1}`;
