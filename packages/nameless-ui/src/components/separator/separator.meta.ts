@@ -84,5 +84,5 @@ export const meta: ComponentMeta = {
     { name: '--nl-separator-label-color', description: 'Label text colour.' },
     { name: '--nl-separator-label-font-size', description: 'Label text size.' },
   ],
-  dependencies: { primitives: ['separator', 'primitive', 'slot'], components: [], npm: [] },
+  dependencies: { primitives: ['separator'], components: [], npm: [] },
 };
