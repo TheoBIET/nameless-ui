@@ -164,6 +164,8 @@ function StaticDialog({
 }
 
 export const Default: Story = {
+  // At 400 % zoom the body overflows and takes the initial focus instead of the Name field: UIL-138.
+  tags: ['known-issue-zoom-400'],
   render: (args) => <ProfileDialog {...args} />,
   play: async ({ canvasElement, args }) => {
     const trigger = within(canvasElement).getByRole('button', { name: 'Edit profile' });
@@ -290,8 +292,6 @@ export const Responsive: Story = {
     await expect(rect.height).toBeLessThanOrEqual(window.innerHeight);
     const body = dialog.querySelector('.nt-dialog-body')!;
     await expect(body.scrollHeight).toBeGreaterThan(body.clientHeight);
-    await userEvent.click(page().getByRole('button', { name: 'Got it' }));
-    await waitFor(() => expect(page().queryByRole('dialog')).toBeNull());
     const footer = dialog.querySelector<HTMLElement>('.nt-dialog-footer')!;
     const action = page().getByRole('button', { name: 'Got it' });
     const viewport = { width: document.documentElement.clientWidth, height: window.innerHeight };
@@ -314,10 +314,14 @@ export const Responsive: Story = {
       await expect(rect.width).toBeLessThanOrEqual(44 * 16);
       await expect(getComputedStyle(footer).flexDirection).toBe('row');
     }
+    await userEvent.click(page().getByRole('button', { name: 'Got it' }));
+    await waitFor(() => expect(page().queryByRole('dialog')).toBeNull());
   },
 };
 
 export const Accessibility: Story = {
+  // At 400 % zoom the body overflows and takes the initial focus instead of the Name field: UIL-138.
+  tags: ['known-issue-zoom-400'],
   render: (args) => (
     <div style={{ display: 'grid', gap: 'var(--nt-space-4)', justifyItems: 'center' }}>
       <ProfileDialog {...args} />

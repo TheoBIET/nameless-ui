@@ -218,6 +218,8 @@ export const Customization: Story = {
 };
 
 export const EdgeCases: Story = {
+  // At 320 px the long label, which never wraps, scrolls the page sideways: UIL-139.
+  parameters: { reflow: { knownIssue: 'UIL-139' } },
   render: (args) => (
     <Stack>
       <div style={{ width: 160 }}>

@@ -241,6 +241,8 @@ export const Disabled: Story = {
 };
 
 export const DarkMode: Story = {
+  // At 400 % zoom the actions fall below the viewport: a popover with an arrow does not scroll.
+  parameters: { reflow: { knownIssue: 'UIL-136' } },
   render: (args) => (
     <div
       data-nt-mode="dark"
@@ -260,6 +262,8 @@ export const DarkMode: Story = {
 /** Taller than the room left: capped by the available height and scrollable. */
 export const Responsive: Story = {
   parameters: { layout: 'fullscreen' },
+  // At 200 % and 400 % zoom the content scrolls, but not with the keyboard (axe scrollable-region-focusable): UIL-137.
+  tags: ['known-issue-zoom-200', 'known-issue-zoom-400'],
   render: (args) => (
     <Scope style={{ padding: 'var(--nt-space-4)' }}>
       {(container) => (
@@ -450,7 +454,8 @@ const MODES = ['light', 'dark'] as const;
 
 /** Every theme × mode at once, open, so the accessibility checks cover all of them. */
 export const ThemeMatrix: Story = {
-  parameters: { layout: 'fullscreen' },
+  // At 400 % zoom the actions fall below the viewport: a popover with an arrow does not scroll.
+  parameters: { layout: 'fullscreen', reflow: { knownIssue: 'UIL-136' } },
   render: (args) => (
     <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(420px, 100%), 1fr))' }}>
       {THEMES.flatMap((theme) =>
