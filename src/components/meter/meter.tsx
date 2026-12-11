@@ -133,11 +133,7 @@ export function Meter({
   const valueText = getValueLabel(value, { min, max, percent, state });
 
   if (!hasText(label) && !hasText(ariaLabel) && !hasText(ariaLabelledBy)) {
-    warnOnce(
-      'Meter.accessibleName',
-      'Meter has no accessible name: pass `label`, or `aria-label` / `aria-labelledby` when the name is shown ' +
-        'elsewhere. Screen readers otherwise say only "meter" and the value. https://www.w3.org/WAI/ARIA/apg/patterns/meter/',
-    );
+    warnOnce('Meter.accessibleName', 'Meter has no accessible name: pass `label`, `aria-label` or `aria-labelledby`.');
   }
 
   const showHeader = label !== undefined || showValue || state !== 'optimum';
