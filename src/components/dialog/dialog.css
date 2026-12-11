@@ -1,0 +1,190 @@
+@layer nothing.components {
+  .nt-dialog-overlay {
+    --nt-dialog-overlay-bg: var(--nt-overlay);
+    /* Same level as the window: DOM order stacks nested dialogs, each backdrop covering the dialog below it. */
+    --nt-dialog-overlay-z-index: var(--nt-z-modal);
+    --nt-dialog-overlay-enter-duration: var(--nt-duration-normal);
+    --nt-dialog-overlay-exit-duration: var(--nt-duration-fast);
+
+    position: fixed;
+    inset: 0;
+    z-index: var(--nt-dialog-overlay-z-index);
+    background-color: var(--nt-dialog-overlay-bg);
+  }
+
+  .nt-dialog-content {
+    /* Component tokens: override on any ancestor, a class, or inline style. */
+    --nt-dialog-bg: var(--nt-surface-raised);
+    --nt-dialog-fg: var(--nt-text);
+    --nt-dialog-border-color: var(--nt-border);
+    --nt-dialog-border-width: var(--nt-border-width);
+    --nt-dialog-radius: var(--nt-radius-surface);
+    --nt-dialog-shadow: var(--nt-shadow-dialog);
+    --nt-dialog-padding: var(--nt-space-6);
+    --nt-dialog-gap: var(--nt-space-4);
+    --nt-dialog-width: 32rem;
+    --nt-dialog-margin: var(--nt-space-4);
+    --nt-dialog-z-index: var(--nt-z-modal);
+    --nt-dialog-title-size: var(--nt-text-lg);
+    --nt-dialog-title-weight: var(--nt-font-weight-heading);
+    --nt-dialog-description-color: var(--nt-text-muted);
+    --nt-dialog-enter-duration: var(--nt-duration-normal);
+    --nt-dialog-exit-duration: var(--nt-duration-fast);
+    --nt-dialog-slide: 8px;
+
+    /* Centered without a transform (left free for the animations): fixed to the viewport, auto margins. */
+    position: fixed;
+    inset: 0;
+    z-index: var(--nt-dialog-z-index);
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    gap: var(--nt-dialog-gap);
+    width: min(var(--nt-dialog-width), 100% - var(--nt-dialog-margin) * 2);
+    height: fit-content;
+    max-height: calc(100dvh - var(--nt-dialog-margin) * 2);
+    margin: auto;
+    overflow: auto;
+    overscroll-behavior: contain;
+    padding: var(--nt-dialog-padding);
+    border: var(--nt-dialog-border-width) solid var(--nt-dialog-border-color);
+    border-radius: var(--nt-dialog-radius);
+    background-color: var(--nt-dialog-bg);
+    color: var(--nt-dialog-fg);
+    box-shadow: var(--nt-dialog-shadow);
+    font-size: var(--nt-text-md);
+    line-height: var(--nt-leading-normal);
+  }
+
+  .nt-dialog-content:focus-visible {
+    outline: var(--nt-focus-ring);
+    outline-offset: var(--nt-focus-ring-offset);
+  }
+
+  .nt-dialog-content[data-size='sm'] {
+    --nt-dialog-width: 24rem;
+  }
+
+  .nt-dialog-content[data-size='lg'] {
+    --nt-dialog-width: 44rem;
+  }
+
+  .nt-dialog-content[data-size='xl'] {
+    --nt-dialog-width: 56rem;
+  }
+
+  .nt-dialog-content[data-size='full'] {
+    --nt-dialog-width: 100%;
+
+    height: calc(100dvh - var(--nt-dialog-margin) * 2);
+  }
+
+  /* Narrow viewports: the window becomes the screen, clear of notches and home indicators. */
+  @media (max-width: 40rem) {
+    .nt-dialog-content[data-mobile-layout='fullscreen'] {
+      width: 100%;
+      height: 100%;
+      max-height: none;
+      margin: 0;
+      border-width: 0;
+      border-radius: 0;
+      padding-block: max(var(--nt-dialog-padding), env(safe-area-inset-top))
+        max(var(--nt-dialog-padding), env(safe-area-inset-bottom));
+      padding-inline: max(var(--nt-dialog-padding), env(safe-area-inset-left))
+        max(var(--nt-dialog-padding), env(safe-area-inset-right));
+    }
+
+    .nt-dialog-footer {
+      flex-direction: column-reverse;
+      align-items: stretch;
+    }
+  }
+
+  .nt-dialog-header {
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+    gap: var(--nt-space-1-5);
+  }
+
+  .nt-dialog-title {
+    margin: 0;
+    font-family: var(--nt-font-family-display);
+    font-size: var(--nt-dialog-title-size);
+    font-weight: var(--nt-dialog-title-weight);
+    line-height: var(--nt-leading-snug);
+  }
+
+  .nt-dialog-description {
+    margin: 0;
+    color: var(--nt-dialog-description-color);
+    font-size: var(--nt-text-sm);
+  }
+
+  /* Scrolls instead of the window; bleeds into the padding so focus rings inside are not clipped. */
+  .nt-dialog-body {
+    flex: 1 1 auto;
+    min-height: 0;
+    margin-inline: calc(var(--nt-dialog-padding) * -1);
+    padding-inline: var(--nt-dialog-padding);
+    overflow: auto;
+    overscroll-behavior: contain;
+  }
+
+  .nt-dialog-footer {
+    display: flex;
+    flex-shrink: 0;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: var(--nt-space-2);
+  }
+
+  /* Durations come from motion tokens: reduced motion removes the animations (and the exit wait). */
+  .nt-dialog-overlay[data-state='open'] {
+    animation: nt-dialog-fade-in var(--nt-dialog-overlay-enter-duration) var(--nt-ease-out);
+  }
+
+  .nt-dialog-overlay[data-state='closed'] {
+    animation: nt-dialog-fade-out var(--nt-dialog-overlay-exit-duration) var(--nt-ease-in) forwards;
+  }
+
+  .nt-dialog-content[data-state='open'] {
+    animation: nt-dialog-in var(--nt-dialog-enter-duration) var(--nt-ease-out);
+  }
+
+  .nt-dialog-content[data-state='closed'] {
+    animation: nt-dialog-out var(--nt-dialog-exit-duration) var(--nt-ease-in) forwards;
+  }
+
+  @media (forced-colors: active) {
+    .nt-dialog-content {
+      border-color: CanvasText;
+    }
+  }
+
+  @keyframes nt-dialog-fade-in {
+    from {
+      opacity: 0;
+    }
+  }
+
+  @keyframes nt-dialog-fade-out {
+    to {
+      opacity: 0;
+    }
+  }
+
+  @keyframes nt-dialog-in {
+    from {
+      opacity: 0;
+      transform: translateY(var(--nt-dialog-slide)) scale(0.98);
+    }
+  }
+
+  @keyframes nt-dialog-out {
+    to {
+      opacity: 0;
+      transform: scale(0.98);
+    }
+  }
+}

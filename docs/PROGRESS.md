@@ -5,6 +5,11 @@ pick up the thread.
 
 ## 2026-12-11
 
+- Dialog (0.11.0): modal by default, focus trap and restore, scroll lock, `aria-hidden` siblings, backdrop click and
+  Escape (both preventable), nested dialogs, console error when untitled; sizes `sm`–`full`, full screen under 40rem.
+- Repository split (ADR-017) followed up: the shared release workflow no longer formats changelogs in its dependency-free
+  checkout, Pages builds run turbo from the monorepo root, and the icons build no longer races with its own tests.
+- Released so far: Button 0.1.0 → Popover 0.10.0 (one minor per component), 0.10.1 for the standalone repository.
 - Founding session: scope, stack, naming and process settled (see [DECISIONS.md](./DECISIONS.md) ADR-001 to ADR-014).
 - Monorepo scaffolded and pushed to `getnothing/ui`.
 - Foundation docs written: architecture, decisions, roadmap, components inventory, contributor and agent guides.
