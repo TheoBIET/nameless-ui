@@ -1,0 +1,94 @@
+@layer nothing.components {
+  .nt-tooltip-content {
+    /* Component tokens: override on any ancestor, a class, or inline style. */
+    --nt-tooltip-bg: var(--nt-neutral);
+    --nt-tooltip-fg: var(--nt-neutral-foreground);
+    --nt-tooltip-radius: var(--nt-radius-sm);
+    --nt-tooltip-padding-y: var(--nt-space-1);
+    --nt-tooltip-padding-x: var(--nt-space-2);
+    --nt-tooltip-font-size: var(--nt-text-xs);
+    --nt-tooltip-font-weight: var(--nt-weight-medium);
+    --nt-tooltip-max-width: 20rem;
+    --nt-tooltip-shadow: var(--nt-shadow-popover);
+    --nt-tooltip-z-index: var(--nt-z-tooltip);
+    --nt-tooltip-enter-duration: var(--nt-duration-normal);
+    --nt-tooltip-exit-duration: var(--nt-duration-fast);
+    --nt-tooltip-slide: 4px;
+
+    /* Direction of the enter slide, set per side below: from the trigger outwards. */
+    --nt-tooltip-slide-x: 0px;
+    --nt-tooltip-slide-y: 0px;
+
+    z-index: var(--nt-tooltip-z-index);
+    box-sizing: border-box;
+    max-width: min(var(--nt-tooltip-max-width), var(--nt-popper-available-width, 100vw));
+    padding: var(--nt-tooltip-padding-y) var(--nt-tooltip-padding-x);
+    border-radius: var(--nt-tooltip-radius);
+    background-color: var(--nt-tooltip-bg);
+    color: var(--nt-tooltip-fg);
+    box-shadow: var(--nt-tooltip-shadow);
+    font-family: inherit;
+    font-size: var(--nt-tooltip-font-size);
+    font-weight: var(--nt-tooltip-font-weight);
+    line-height: var(--nt-leading-snug);
+    overflow-wrap: break-word;
+    user-select: none;
+    transform-origin: var(--nt-popper-transform-origin);
+  }
+
+  .nt-tooltip-content[data-side='top'] {
+    --nt-tooltip-slide-y: var(--nt-tooltip-slide);
+  }
+
+  .nt-tooltip-content[data-side='bottom'] {
+    --nt-tooltip-slide-y: calc(var(--nt-tooltip-slide) * -1);
+  }
+
+  .nt-tooltip-content[data-side='left'] {
+    --nt-tooltip-slide-x: var(--nt-tooltip-slide);
+  }
+
+  .nt-tooltip-content[data-side='right'] {
+    --nt-tooltip-slide-x: calc(var(--nt-tooltip-slide) * -1);
+  }
+
+  /*
+   * Only the first tooltip of a hover sequence animates in; moving to the next trigger (instant-open) swaps without
+   * motion. Durations come from motion tokens, so reduced motion disables both animations.
+   */
+  .nt-tooltip-content[data-state='delayed-open'] {
+    animation: nt-tooltip-in var(--nt-tooltip-enter-duration) var(--nt-ease-out);
+  }
+
+  .nt-tooltip-content[data-state='closed'] {
+    animation: nt-tooltip-out var(--nt-tooltip-exit-duration) var(--nt-ease-in) forwards;
+  }
+
+  .nt-tooltip-arrow {
+    fill: var(--nt-tooltip-bg);
+  }
+
+  @media (forced-colors: active) {
+    .nt-tooltip-content {
+      border: 1px solid CanvasText;
+    }
+
+    .nt-tooltip-arrow {
+      fill: CanvasText;
+    }
+  }
+
+  @keyframes nt-tooltip-in {
+    from {
+      opacity: 0;
+      transform: translate(var(--nt-tooltip-slide-x), var(--nt-tooltip-slide-y)) scale(0.96);
+    }
+  }
+
+  @keyframes nt-tooltip-out {
+    to {
+      opacity: 0;
+      transform: scale(0.96);
+    }
+  }
+}
