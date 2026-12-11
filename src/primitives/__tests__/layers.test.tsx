@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { describe, expect, it, vi } from 'vitest';
 
 import { hideOthers } from '../../utils/hide-others.ts';
+import { useScrollLock } from '../../utils/scroll-lock.ts';
 import { DismissableLayer } from '../dismissable-layer/dismissable-layer.tsx';
 import { FocusScope } from '../focus-scope/focus-scope.tsx';
 
@@ -109,5 +110,90 @@ describe('hideOthers', () => {
     expect(screen.getByTestId('live')).not.toHaveAttribute('aria-hidden');
     undo();
     expect(screen.getByTestId('main').closest('[aria-hidden="true"]')).toBeNull();
+  });
+});
+
+// A docs site renders stories from the source next to its own UI from the built package: two copies of the library on
+// one page. Their focus traps, layers and locks must coordinate as if they were one.
+describe('two copies of the library on one page', () => {
+  async function secondCopy() {
+    vi.resetModules();
+    const [focus, layer, scroll] = await Promise.all([
+      import('../focus-scope/focus-scope.tsx'),
+      import('../dismissable-layer/dismissable-layer.tsx'),
+      import('../../utils/scroll-lock.ts'),
+    ]);
+    return {
+      FocusScope: focus.FocusScope,
+      DismissableLayer: layer.DismissableLayer,
+      useScrollLock: scroll.useScrollLock,
+    };
+  }
+
+  it('a trap from the other copy, outside the first one, takes over focus, then gives it back', async () => {
+    const other = await secondCopy();
+    function Harness() {
+      const [inner, setInner] = useState(false);
+      return (
+        <>
+          <FocusScope trapped loop>
+            <button type="button" onClick={() => setInner(true)}>
+              outer
+            </button>
+          </FocusScope>
+          {/* A sibling, as a portaled dialog is: outside the first trap. */}
+          {inner && (
+            <other.FocusScope trapped loop>
+              <input aria-label="search" />
+              <button type="button" onClick={() => setInner(false)}>
+                close
+              </button>
+            </other.FocusScope>
+          )}
+        </>
+      );
+    }
+    const user = userEvent.setup();
+    render(<Harness />);
+    await tick();
+    await user.click(screen.getByRole('button', { name: 'outer' }));
+    await tick();
+    expect(screen.getByRole('textbox', { name: 'search' })).toHaveFocus();
+    await user.tab();
+    expect(screen.getByRole('button', { name: 'close' })).toHaveFocus();
+    await user.click(screen.getByRole('button', { name: 'close' }));
+    await tick();
+    expect(screen.getByRole('button', { name: 'outer' })).toHaveFocus();
+  });
+
+  it('Escape closes only the top layer, whichever copy it comes from', async () => {
+    const other = await secondCopy();
+    const bottom = vi.fn();
+    const top = vi.fn();
+    render(
+      <DismissableLayer onEscapeKeyDown={bottom}>
+        bottom
+        <other.DismissableLayer onEscapeKeyDown={top}>top</other.DismissableLayer>
+      </DismissableLayer>,
+    );
+    await tick();
+    await userEvent.setup().keyboard('{Escape}');
+    expect(top).toHaveBeenCalledTimes(1);
+    expect(bottom).not.toHaveBeenCalled();
+  });
+
+  it('scroll locks are counted together', async () => {
+    const other = await secondCopy();
+    function Lock({ copy }: { copy: 'this' | 'other' }) {
+      (copy === 'this' ? useScrollLock : other.useScrollLock)(true);
+      return null;
+    }
+    const a = render(<Lock copy="this" />);
+    const b = render(<Lock copy="other" />);
+    expect(document.body.style.overflow).toBe('hidden');
+    a.unmount();
+    expect(document.body.style.overflow).toBe('hidden');
+    b.unmount();
+    expect(document.body.style.overflow).not.toBe('hidden');
   });
 });
