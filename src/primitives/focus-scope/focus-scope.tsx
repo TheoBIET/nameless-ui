@@ -4,6 +4,7 @@ import { useEffect, useRef, useState, type KeyboardEvent } from 'react';
 
 import { composeEventHandlers } from '../../utils/compose-event-handlers.ts';
 import { useComposedRefs } from '../../utils/compose-refs.ts';
+import { shared } from '../../utils/shared.ts';
 import { focusElement, getTabbables } from '../../utils/tabbable.ts';
 import { useCallbackRef } from '../../utils/use-callback-ref.ts';
 import { Primitive, type PrimitiveProps } from '../primitive/primitive.tsx';
@@ -28,7 +29,7 @@ interface ScopeEntry {
 }
 
 /** Only the most recently mounted trapped scope is active; the ones below it pause. */
-const scopeStack: ScopeEntry[] = [];
+const scopeStack = shared('focus-scopes.v1', (): ScopeEntry[] => []);
 
 function activate(scope: ScopeEntry) {
   const top = scopeStack.at(-1);

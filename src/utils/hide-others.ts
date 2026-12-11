@@ -1,10 +1,12 @@
+import { shared } from './shared.ts';
+
 /**
  * Hides everything outside `targets` from assistive technology (`aria-hidden="true"` on the siblings of each
  * ancestor, up to <body>). Nested calls are ref-counted. Returns an undo function. Elements added to the DOM later
  * (e.g. a popover portaled from inside a modal) are left untouched.
  */
-const counts = new WeakMap<Element, number>();
-const original = new WeakMap<Element, string | null>();
+const counts = shared('hide-others-counts.v1', () => new WeakMap<Element, number>());
+const original = shared('hide-others-original.v1', () => new WeakMap<Element, string | null>());
 
 export function hideOthers(...targets: Element[]): () => void {
   const keep = new Set<Element>();

@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react';
 
 import { useComposedRefs } from '../../utils/compose-refs.ts';
+import { shared } from '../../utils/shared.ts';
 import { useCallbackRef } from '../../utils/use-callback-ref.ts';
 import { Primitive, type PrimitiveProps } from '../primitive/primitive.tsx';
 
@@ -29,17 +30,17 @@ interface Layer {
 }
 
 /** Mounted layers, bottom to top. Only the top layer reacts to Escape; outside clicks ignore layers above. */
-const layers: Layer[] = [];
-let originalBodyPointerEvents: string | null = null;
+const layers = shared('layers.v1', (): Layer[] => []);
+const body = shared('body-pointer-events.v1', () => ({ original: null as string | null }));
 
 function syncBodyPointerEvents() {
   const blocking = layers.some((layer) => layer.disableOutsidePointerEvents);
-  if (blocking && originalBodyPointerEvents === null) {
-    originalBodyPointerEvents = document.body.style.pointerEvents;
+  if (blocking && body.original === null) {
+    body.original = document.body.style.pointerEvents;
     document.body.style.pointerEvents = 'none';
-  } else if (!blocking && originalBodyPointerEvents !== null) {
-    document.body.style.pointerEvents = originalBodyPointerEvents;
-    originalBodyPointerEvents = null;
+  } else if (!blocking && body.original !== null) {
+    document.body.style.pointerEvents = body.original;
+    body.original = null;
   }
 }
 
