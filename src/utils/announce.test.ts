@@ -10,7 +10,7 @@ import {
   configureAnnouncer,
   mountAnnouncer,
 } from './announce.ts';
-import { hideOthers } from './hide-others.ts';
+import { hideOthers, isAlwaysVisible } from './hide-others.ts';
 
 const containers = () => document.querySelectorAll(`[${ANNOUNCER_ATTRIBUTE}]`);
 const region = (politeness: 'polite' | 'assertive') =>
@@ -292,6 +292,25 @@ describe('hideOthers and the announcer', () => {
     const undo = hideOthers(dialog);
     expect(main).toHaveAttribute('aria-hidden', 'true');
     expect(containers()[0]).not.toHaveAttribute('aria-hidden');
+    undo();
+    main.remove();
+    dialog.remove();
+  });
+
+  it('leaves alone an announcer inserted while a modal is already open, and every way of hiding skips it', async () => {
+    const dialog = document.createElement('div');
+    const main = document.createElement('main');
+    document.body.append(main, dialog);
+    const undo = hideOthers(dialog);
+    announce('Saved');
+    const [container] = containers();
+    expect(container).not.toHaveAttribute('aria-hidden');
+    expect(container).not.toHaveAttribute('inert');
+    // The one rule an `inert` mode, or the hiding of nodes added later, must also follow.
+    expect(isAlwaysVisible(container!)).toBe(true);
+    expect(isAlwaysVisible(main)).toBe(false);
+    await vi.advanceTimersByTimeAsync(FIRST_MESSAGE_DELAY + CLEAR_TO_SET_DELAY);
+    expect(region('polite')).toHaveTextContent('Saved');
     undo();
     main.remove();
     dialog.remove();

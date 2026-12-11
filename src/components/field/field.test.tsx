@@ -5,7 +5,6 @@ import { renderToString } from 'react-dom/server';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { ANNOUNCER_ATTRIBUTE, clearAnnouncer } from '../../utils/announce.ts';
-
 import {
   Field,
   FieldDescription,

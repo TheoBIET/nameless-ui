@@ -227,7 +227,8 @@ export function announce(message: string, options: AnnounceOptions = {}): void {
   const { id } = options;
   if (id !== undefined) {
     // The newest unspoken message with this id: queued, or else cleared and about to be set.
-    const unspoken = region.queue.find((item) => item.id === id) ?? (region.pending?.id === id ? region.pending : undefined);
+    const unspoken =
+      region.queue.find((item) => item.id === id) ?? (region.pending?.id === id ? region.pending : undefined);
     if (unspoken) {
       unspoken.message = text;
       return;
