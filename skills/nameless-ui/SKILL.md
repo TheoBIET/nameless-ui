@@ -23,15 +23,15 @@ RovingFocusGroup, Popper) rather than from scratch.
 
 The authoritative list is generated from the code: fetch `llms.txt` (index) or `llms-full.txt` (props, keyboard,
 examples, theming in one file), or `r/<slug>.json` for one component.
-Base URL: https://theobiet.github.io/nameless-ui/
+Base URL: https://getnothing.github.io/ui/
 
 ## Install
 
 Until the package is on npm, install the tarball attached to the latest GitHub Release
-(https://github.com/TheoBIET/nameless-ui/releases):
+(https://github.com/getnothing/ui/releases):
 
 ```sh
-pnpm add https://github.com/TheoBIET/nameless-ui/releases/download/v<version>/theobiet-nameless-ui-<version>.tgz
+pnpm add https://github.com/getnothing/ui/releases/download/v<version>/theobiet-nameless-ui-<version>.tgz
 ```
 
 Then import the stylesheet once at the app root and use the components:
@@ -80,6 +80,6 @@ Not built yet; do not rely on them, use the registry JSON and `llms-full.txt` in
 
 ## References
 
-- Full reference for agents: https://theobiet.github.io/nameless-ui/llms-full.txt
-- Registry index: https://theobiet.github.io/nameless-ui/r/index.json
-- Live examples: https://theobiet.github.io/nameless-ui/storybook/
+- Full reference for agents: https://getnothing.github.io/ui/llms-full.txt
+- Registry index: https://getnothing.github.io/ui/r/index.json
+- Live examples: https://getnothing.github.io/ui/storybook/

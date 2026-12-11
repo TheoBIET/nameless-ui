@@ -8,7 +8,8 @@ settled with the project owner in the founding session of 2026-12-11.
 - **Context:** "Slate UI" collides with the `@slate-ui` npm scope, the `slate-ui` GitHub org and the Slate.js editor;
   "Untitled UI" is an established commercial design system.
 - **Decision:** work under the placeholder **Nameless UI**. Packages `@theobiet/nameless-ui` and
-  `@theobiet/nameless-ui-cli`, binary `nameless`, CSS prefix `nl`, repo `TheoBIET/nameless-ui`.
+  `@theobiet/nameless-ui-cli`, binary `nameless`, CSS prefix `nl`, repo `TheoBIET/nameless-ui` (moved to
+  `getnothing/ui` on 2026-12-11; site at https://getnothing.github.io/ui/).
 - **Consequences:** the final rename is planned work: the prefix lives in one constant for generated files and the CLI
   can rewrite it in installed source.
 

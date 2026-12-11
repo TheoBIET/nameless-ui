@@ -28,7 +28,7 @@
   "scripts": {
     "build": "node scripts/build.ts",
     "check-types": "node scripts/build.ts && tsc -p tsconfig.json",
-    "test": "node scripts/build.ts && vitest run"
+    "test": "vitest run"
   },
   "devDependencies": {
     "@nameless-ui/typescript": "workspace:*",
