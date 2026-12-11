@@ -82,8 +82,8 @@ Status: `planned` · `in progress` · `released (version)`.
 | --------- | ---------- | ----- | ----------------- |
 | Card      | Slot       | 5     | released (0.12.0) |
 
-Table · DataTable · List · TreeView · Timeline · Carousel · Progress · EmptyState · Stat · Collapsible · ScrollArea ·
-AspectRatio — all Phase 5, planned.
+Table · DataTable · List · TreeView · Timeline · Carousel · Progress · Meter · EmptyState · Stat · Collapsible ·
+ScrollArea · AspectRatio · Feed (primitive) — all Phase 5, planned.
 
 ## Feedback
 
@@ -93,3 +93,9 @@ Alert · Toast · Notification · LoadingState · ErrorState · SuccessState —
 
 ResizablePanels · SplitView · VirtualList · Search · FilterPanel · Rating · TagInput · CodeBlock · CopyButton ·
 RichTextEditor · Kanban · DragAndDrop · Charts · FileTree — Phase 5, after their primitives are stable.
+
+## AI (experimental)
+
+StreamingText · Conversation and ChatMessage · ThinkingIndicator · Reasoning · ToolCall · ToolApproval · Citation and
+SourceList · ContextMeter · PromptInput — Phase 5, planned, `meta.status: 'experimental'`. Scope, announcement policy
+and dependencies: [research/ai-interface-components.md](./research/ai-interface-components.md) (UIL-149, epic UIL-161).
