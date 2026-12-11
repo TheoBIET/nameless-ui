@@ -19,6 +19,7 @@
     "switch": 2700,
     "tabs": 4100,
     "text": 1000,
+    "textarea": 2800,
     "tooltip": 14900
   },
   "entries": {
@@ -27,8 +28,8 @@
     "@getnothing/ui/tokens": 3800
   },
   "css": {
-    "@getnothing/ui/styles.css": 11300,
-    "@getnothing/ui/tailwind.css": 12100,
+    "@getnothing/ui/styles.css": 12700,
+    "@getnothing/ui/tailwind.css": 13400,
     "@getnothing/ui/tokens.css": 2200,
     "@getnothing/ui/themes/editorial.css": 1100,
     "@getnothing/ui/themes/neo-brutalist.css": 1000,

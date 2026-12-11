@@ -74,6 +74,10 @@
       "kind": "component",
       "status": "stable"
     },
+    "component textarea": {
+      "kind": "component",
+      "status": "stable"
+    },
     "component tooltip": {
       "kind": "component",
       "status": "stable"
@@ -1088,6 +1092,76 @@
       "status": "stable",
       "parent": "component text"
     },
+    "component-token textarea --nt-textarea-bg": {
+      "kind": "component-token",
+      "status": "stable",
+      "parent": "component textarea"
+    },
+    "component-token textarea --nt-textarea-border-color": {
+      "kind": "component-token",
+      "status": "stable",
+      "parent": "component textarea"
+    },
+    "component-token textarea --nt-textarea-border-color-hover": {
+      "kind": "component-token",
+      "status": "stable",
+      "parent": "component textarea"
+    },
+    "component-token textarea --nt-textarea-border-width": {
+      "kind": "component-token",
+      "status": "stable",
+      "parent": "component textarea"
+    },
+    "component-token textarea --nt-textarea-count-color": {
+      "kind": "component-token",
+      "status": "stable",
+      "parent": "component textarea"
+    },
+    "component-token textarea --nt-textarea-count-font-size": {
+      "kind": "component-token",
+      "status": "stable",
+      "parent": "component textarea"
+    },
+    "component-token textarea --nt-textarea-fg": {
+      "kind": "component-token",
+      "status": "stable",
+      "parent": "component textarea"
+    },
+    "component-token textarea --nt-textarea-font-size": {
+      "kind": "component-token",
+      "status": "stable",
+      "parent": "component textarea"
+    },
+    "component-token textarea --nt-textarea-line-height": {
+      "kind": "component-token",
+      "status": "stable",
+      "parent": "component textarea"
+    },
+    "component-token textarea --nt-textarea-padding-x": {
+      "kind": "component-token",
+      "status": "stable",
+      "parent": "component textarea"
+    },
+    "component-token textarea --nt-textarea-padding-y": {
+      "kind": "component-token",
+      "status": "stable",
+      "parent": "component textarea"
+    },
+    "component-token textarea --nt-textarea-placeholder-color": {
+      "kind": "component-token",
+      "status": "stable",
+      "parent": "component textarea"
+    },
+    "component-token textarea --nt-textarea-radius": {
+      "kind": "component-token",
+      "status": "stable",
+      "parent": "component textarea"
+    },
+    "component-token textarea --nt-textarea-shadow": {
+      "kind": "component-token",
+      "status": "stable",
+      "parent": "component textarea"
+    },
     "component-token tooltip --nt-tooltip-bg": {
       "kind": "component-token",
       "status": "stable",
@@ -1527,6 +1601,36 @@
       "kind": "data",
       "status": "stable",
       "parent": "part text/Text"
+    },
+    "data textarea/Textarea[data-auto-resize]": {
+      "kind": "data",
+      "status": "stable",
+      "parent": "part textarea/Textarea"
+    },
+    "data textarea/Textarea[data-disabled]": {
+      "kind": "data",
+      "status": "stable",
+      "parent": "part textarea/Textarea"
+    },
+    "data textarea/Textarea[data-invalid]": {
+      "kind": "data",
+      "status": "stable",
+      "parent": "part textarea/Textarea"
+    },
+    "data textarea/Textarea[data-readonly]": {
+      "kind": "data",
+      "status": "stable",
+      "parent": "part textarea/Textarea"
+    },
+    "data textarea/Textarea[data-size]": {
+      "kind": "data",
+      "status": "stable",
+      "parent": "part textarea/Textarea"
+    },
+    "data textarea/Textarea[data-state]": {
+      "kind": "data",
+      "status": "stable",
+      "parent": "part textarea/Textarea"
     },
     "data tooltip/TooltipContent[data-align]": {
       "kind": "data",
@@ -2378,6 +2482,36 @@
       "status": "stable",
       "parent": "data text/Text[data-weight]"
     },
+    "data-value textarea/Textarea[data-size=lg]": {
+      "kind": "data-value",
+      "status": "stable",
+      "parent": "data textarea/Textarea[data-size]"
+    },
+    "data-value textarea/Textarea[data-size=md]": {
+      "kind": "data-value",
+      "status": "stable",
+      "parent": "data textarea/Textarea[data-size]"
+    },
+    "data-value textarea/Textarea[data-size=sm]": {
+      "kind": "data-value",
+      "status": "stable",
+      "parent": "data textarea/Textarea[data-size]"
+    },
+    "data-value textarea/Textarea[data-state=exceeded]": {
+      "kind": "data-value",
+      "status": "stable",
+      "parent": "data textarea/Textarea[data-state]"
+    },
+    "data-value textarea/Textarea[data-state=reached]": {
+      "kind": "data-value",
+      "status": "stable",
+      "parent": "data textarea/Textarea[data-state]"
+    },
+    "data-value textarea/Textarea[data-state=within]": {
+      "kind": "data-value",
+      "status": "stable",
+      "parent": "data textarea/Textarea[data-state]"
+    },
     "data-value tooltip/TooltipContent[data-align=center]": {
       "kind": "data-value",
       "status": "stable",
@@ -3172,6 +3306,21 @@
       "status": "stable",
       "parent": "component text"
     },
+    "export @getnothing/ui#Textarea": {
+      "kind": "export",
+      "status": "stable",
+      "parent": "part textarea/Textarea"
+    },
+    "export @getnothing/ui#TextareaProps": {
+      "kind": "export",
+      "status": "stable",
+      "parent": "component textarea"
+    },
+    "export @getnothing/ui#TextareaSize": {
+      "kind": "export",
+      "status": "stable",
+      "parent": "component textarea"
+    },
     "export @getnothing/ui#Tooltip": {
       "kind": "export",
       "status": "stable",
@@ -3845,6 +3994,11 @@
       "kind": "part",
       "status": "stable",
       "parent": "component text"
+    },
+    "part textarea/Textarea": {
+      "kind": "part",
+      "status": "stable",
+      "parent": "component textarea"
     },
     "part tooltip/Tooltip": {
       "kind": "part",
@@ -5597,6 +5751,93 @@
         "required": false
       }
     },
+    "prop textarea/Textarea.autoResize": {
+      "kind": "prop",
+      "status": "stable",
+      "parent": "part textarea/Textarea",
+      "detail": {
+        "type": "boolean",
+        "default": "false",
+        "required": false
+      }
+    },
+    "prop textarea/Textarea.className": {
+      "kind": "prop",
+      "status": "stable",
+      "parent": "part textarea/Textarea",
+      "detail": {
+        "type": "string",
+        "required": false
+      }
+    },
+    "prop textarea/Textarea.formatCount": {
+      "kind": "prop",
+      "status": "stable",
+      "parent": "part textarea/Textarea",
+      "detail": {
+        "type": "(count: number, maxLength: number | undefined) => string",
+        "default": "“12 characters left” / “12 characters”",
+        "required": false
+      }
+    },
+    "prop textarea/Textarea.invalid": {
+      "kind": "prop",
+      "status": "stable",
+      "parent": "part textarea/Textarea",
+      "detail": {
+        "type": "boolean",
+        "default": "false",
+        "required": false
+      }
+    },
+    "prop textarea/Textarea.maxRows": {
+      "kind": "prop",
+      "status": "stable",
+      "parent": "part textarea/Textarea",
+      "detail": {
+        "type": "number",
+        "required": false
+      }
+    },
+    "prop textarea/Textarea.rows": {
+      "kind": "prop",
+      "status": "stable",
+      "parent": "part textarea/Textarea",
+      "detail": {
+        "type": "number",
+        "default": "3",
+        "required": false
+      }
+    },
+    "prop textarea/Textarea.showCount": {
+      "kind": "prop",
+      "status": "stable",
+      "parent": "part textarea/Textarea",
+      "detail": {
+        "type": "boolean",
+        "default": "false",
+        "required": false
+      }
+    },
+    "prop textarea/Textarea.size": {
+      "kind": "prop",
+      "status": "stable",
+      "parent": "part textarea/Textarea",
+      "detail": {
+        "type": "'sm' | 'md' | 'lg'",
+        "default": "'md'",
+        "required": false
+      }
+    },
+    "prop textarea/Textarea.style": {
+      "kind": "prop",
+      "status": "stable",
+      "parent": "part textarea/Textarea",
+      "detail": {
+        "type": "CSSProperties",
+        "required": false
+      }
+    },
     "prop tooltip/Tooltip.align": {
       "kind": "prop",
       "status": "stable",
@@ -6135,6 +6376,11 @@
       "kind": "registry",
       "status": "stable",
       "parent": "component text"
+    },
+    "registry textarea": {
+      "kind": "registry",
+      "status": "stable",
+      "parent": "component textarea"
     },
     "registry tooltip": {
       "kind": "registry",

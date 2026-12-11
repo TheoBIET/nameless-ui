@@ -22,6 +22,9 @@ pick up the thread.
   (named after `alt`), optional fallback delay, six sizes, circle or square, a presence dot with one shape per status;
   the group overlaps avatars and counts the rest ("+N", named "N more"). Headless parts as `AvatarPrimitive`
   (Radix model; the first render is always `idle`, so SSR hydrates without a mismatch).
+- Textarea (0.14.0): same contract as Input (Field, invalid, disabled, read-only, sizes); `autoResize` between `rows`
+  and `maxRows` with `field-sizing: content`, measured in script where unsupported; `showCount` with an accessible
+  description and a polite announcement once typing pauses.
 - The site moved to @getnothing/docs: Getting started, Installation, Theming (the four themes live), Tokens (from
   `tokens.json`), Primitives, and one page per component generated from its `*.meta.ts` and stories; changelog,
   registry and Storybook at the same URLs. Found on the way: an overflowing `DialogBody` is now focusable (0.11.1), and
