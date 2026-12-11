@@ -31,7 +31,8 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-const page = within(document.body);
+// A function: stories are also rendered on the server (docs site), where there is no document.
+const page = () => within(document.body);
 
 /** Portals open tooltips into the story (inside its theme scope) so the accessibility checks see them. */
 function Scope({ children, style }: { children: (container: HTMLElement | null) => ReactNode; style?: CSSProperties }) {
@@ -57,13 +58,13 @@ export const Default: Story = {
   play: async ({ canvasElement, args }) => {
     const trigger = within(canvasElement).getByRole('button', { name: 'Save' });
     await userEvent.hover(trigger);
-    const tooltip = await page.findByRole('tooltip', {}, { timeout: 2000 });
+    const tooltip = await page().findByRole('tooltip', {}, { timeout: 2000 });
     await expect(tooltip).toHaveTextContent('Save changes');
     await expect(trigger).toHaveAccessibleDescription('Save changes');
     await expect(args.onOpenChange).toHaveBeenCalledWith(true);
     await userEvent.unhover(trigger);
     await userEvent.pointer({ coords: { clientX: 0, clientY: 0 }, target: document.body });
-    await waitFor(() => expect(page.queryByRole('tooltip')).toBeNull());
+    await waitFor(() => expect(page().queryByRole('tooltip')).toBeNull());
   },
 };
 
@@ -149,7 +150,7 @@ export const Disabled: Story = {
     const button = within(canvasElement).getByRole('button', { name: 'Publish' });
     await userEvent.tab();
     await expect(button).toHaveFocus();
-    await expect(await page.findByRole('tooltip')).toHaveTextContent('You need edit rights to publish');
+    await expect(await page().findByRole('tooltip')).toHaveTextContent('You need edit rights to publish');
     await expect(button).toHaveAttribute('aria-disabled', 'true');
   },
 };
@@ -210,12 +211,12 @@ export const Accessibility: Story = {
     await expect(button).not.toHaveAttribute('aria-describedby');
     // Keyboard focus opens without delay.
     await userEvent.tab();
-    const tooltip = page.getByRole('tooltip');
+    const tooltip = page().getByRole('tooltip');
     await expect(button).toHaveAttribute('aria-describedby', tooltip.id);
     await expect(button).toHaveAccessibleName('Delete');
     await expect(button).toHaveAccessibleDescription('Delete the selected rows');
     await userEvent.keyboard('{Escape}');
-    await waitFor(() => expect(page.queryByRole('tooltip')).toBeNull());
+    await waitFor(() => expect(page().queryByRole('tooltip')).toBeNull());
     await expect(button).toHaveFocus();
     await expect(button).not.toHaveAttribute('aria-describedby');
   },
@@ -257,11 +258,11 @@ export const Composition: Story = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     await userEvent.hover(canvas.getByRole('button', { name: 'Save' }));
-    await expect(await page.findByRole('tooltip', {}, { timeout: 2000 })).toHaveTextContent('Save (⌘S)');
+    await expect(await page().findByRole('tooltip', {}, { timeout: 2000 })).toHaveTextContent('Save (⌘S)');
     await userEvent.hover(canvas.getByRole('button', { name: 'Copy' }));
     // Skip delay: no waiting, and only one tooltip at a time.
-    await waitFor(() => expect(page.getAllByRole('tooltip')).toHaveLength(1), { timeout: 200 });
-    await expect(page.getByRole('tooltip')).toHaveTextContent('Copy');
+    await waitFor(() => expect(page().getAllByRole('tooltip')).toHaveLength(1), { timeout: 200 });
+    await expect(page().getByRole('tooltip')).toHaveTextContent('Copy');
   },
 };
 
@@ -331,10 +332,10 @@ export const EdgeCases: Story = {
     const empty = canvas.getByRole('button', { name: /Empty content/ });
     await userEvent.hover(empty);
     await new Promise((resolve) => setTimeout(resolve, 700));
-    await expect(page.queryByRole('tooltip')).toBeNull();
+    await expect(page().queryByRole('tooltip')).toBeNull();
     await expect(empty).not.toHaveAttribute('aria-describedby');
     await userEvent.hover(canvas.getByRole('button', { name: 'No delay' }));
-    await expect(await page.findByRole('tooltip')).toHaveTextContent('Instant');
+    await expect(await page().findByRole('tooltip')).toHaveTextContent('Instant');
   },
 };
 

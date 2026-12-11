@@ -1,0 +1,56 @@
+---
+title: Tokens
+description: Every design token of nothing ui, in two tiers, from the generated tokens.json.
+order: 4
+---
+
+import tokenFile from '../../src/tokens/tokens.json';
+
+export const tiers = [
+  {
+    id: 'foundation',
+    title: 'Foundation',
+    lead: 'The knobs: a theme re-declares some of these, and everything else follows.',
+  },
+  {
+    id: 'semantic',
+    title: 'Semantic',
+    lead: 'Derived from the foundation with calc(), color-mix() and light-dark(). Components read only these.',
+  },
+];
+
+Tokens are CSS custom properties with the `--nt-` prefix, in three tiers. The two global tiers are listed here, from
+[`tokens.json`](https://github.com/getnothing/ui/blob/main/src/tokens/tokens.json) (also published as
+`@getnothing/ui/tokens.json`). The third tier, component tokens, is on each component's page.
+
+{tiers.map((tier) => (
+
+  <section key={tier.id} aria-labelledby={tier.id}>
+    <h2 id={tier.id}>{tier.title}</h2>
+    <p>{tier.lead}</p>
+    <div className="nd-table-scroll">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Token</th>
+            <th scope="col">Category</th>
+            <th scope="col">Default</th>
+            <th scope="col">Description</th>
+          </tr>
+        </thead>
+        <tbody>
+          {tokenFile.tokens
+            .filter((token) => token.tier === tier.id)
+            .map((token) => (
+              <tr key={token.name}>
+                <td><code>{token.cssVar}</code></td>
+                <td>{token.category}</td>
+                <td><code>{token.value}</code></td>
+                <td>{token.description}</td>
+              </tr>
+            ))}
+        </tbody>
+      </table>
+    </div>
+  </section>
+))}

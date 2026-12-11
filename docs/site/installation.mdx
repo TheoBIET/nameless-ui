@@ -1,0 +1,55 @@
+---
+title: Installation
+description: The package, its entry points, Tailwind v4, server rendering, and installing components as source.
+order: 2
+---
+
+## The package
+
+<PackageManagerTabs command="add" args="@getnothing/ui" />
+
+React 19 is the only peer dependency. The single runtime dependency is
+[`@floating-ui/dom`](https://floating-ui.com), for positioning popovers and tooltips.
+
+| Entry point                   | What it holds                                                    |
+| ----------------------------- | ---------------------------------------------------------------- |
+| `@getnothing/ui`              | Styled components: `Button`, `Dialog`, `Tabs`…                   |
+| `@getnothing/ui/primitives`   | Headless primitives: `FocusScope`, `DismissableLayer`, `Popper`… |
+| `@getnothing/ui/styles.css`   | Tokens, base styles and every component, in cascade layers       |
+| `@getnothing/ui/themes/*.css` | One file per theme                                               |
+| `@getnothing/ui/tailwind.css` | The Tailwind v4 bridge, instead of `styles.css`                  |
+| `@getnothing/ui/tokens.json`  | Every token with its tier, category, value and description       |
+
+## Tailwind v4
+
+Import the bridge **after** Tailwind and **instead of** `styles.css`:
+
+```css
+@import 'tailwindcss';
+@import '@getnothing/ui/tailwind.css';
+```
+
+It loads the library inside Tailwind's `components` layer, so utilities always win, and exposes the tokens as
+utilities: `bg-nt-primary`, `text-nt-primary-foreground`, `rounded-nt-md`, `shadow-nt-lg`.
+
+## Server rendering
+
+Every component renders on the server. Files that use state, effects or event handlers carry `'use client'`; the
+stateless parts stay server-safe, so they work in React Server Components as they are.
+
+## Components as source
+
+The [`nothing` CLI](https://github.com/getnothing/cli) copies a component's source into your project, with its CSS and
+the primitives it needs, and updates it later without losing your edits:
+
+```sh
+pnpm dlx @getnothing/cli add dialog
+```
+
+It reads the [registry](/r/index.json): one `r/<slug>.json` per component with its metadata, sources and dependencies.
+The [MCP server](https://github.com/getnothing/mcp) serves the same registry to coding agents.
+
+## Icons
+
+Icons come from [`@getnothing/icons`](https://github.com/getnothing/icons): 1,500 icons in six styles, as React
+components.

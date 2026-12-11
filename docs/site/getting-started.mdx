@@ -1,0 +1,67 @@
+---
+title: Getting started
+description: Install nothing ui, import one stylesheet and render your first component.
+order: 1
+---
+
+nothing ui is an open-source design system for React 19. It ships as one package with three layers you can stop at:
+headless **primitives**, styled **components** built on them, and **tokens and themes** made of plain CSS custom
+properties.
+
+<Steps>
+
+### Install
+
+<PackageManagerTabs command="add" args="@getnothing/ui" />
+
+Until the package is on the npm registry, install the tarball attached to the latest
+[GitHub Release](https://github.com/getnothing/ui/releases/latest): each release notes the exact command.
+
+### Import the stylesheet
+
+Once, at the root of your app:
+
+```tsx
+import '@getnothing/ui/styles.css';
+```
+
+### Render a component
+
+```tsx
+import { Button } from '@getnothing/ui';
+
+export function Save() {
+  return <Button>Save changes</Button>;
+}
+```
+
+</Steps>
+
+<Button>Save changes</Button>
+
+## Make it yours
+
+Your identity is one `:root` block. Each colour is a light and dark pair; hover states, soft backgrounds, borders, the
+type scale, spacing and shadows derive from these.
+
+```css
+:root {
+  --nt-background: light-dark(#fbfaf7, #131416);
+  --nt-foreground: light-dark(#1d1b18, #ecebe7);
+  --nt-primary: light-dark(#0e5a85, #8ccfe8);
+  --nt-primary-foreground: light-dark(#ffffff, #0b2532);
+  --nt-font-family: 'Inter Variable', system-ui, sans-serif;
+  --nt-radius: 0.75rem;
+  --nt-density: 0.9;
+  --nt-motion-scale: 0.8;
+}
+```
+
+The mode follows the system; force it with `data-nt-mode="light"` or `"dark"` on any element. More in
+[Theming](./theming.mdx).
+
+## Next
+
+- [Installation](./installation.mdx): Tailwind v4, server rendering, the CLI.
+- [Components](/components/button/): every component with live examples, props and keyboard support.
+- [Storybook](/storybook/): every state of every component, in every theme.

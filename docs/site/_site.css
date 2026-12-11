@@ -1,0 +1,33 @@
+@layer nothing.docs {
+  .site-themes {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(14rem, 100%), 1fr));
+    gap: var(--nt-space-3);
+    margin-block: var(--nt-space-4);
+  }
+
+  .site-theme {
+    display: grid;
+    gap: var(--nt-space-3);
+    padding: var(--nt-space-4);
+    border: var(--nt-border-width) solid var(--nt-border);
+    border-radius: 9px;
+    background: var(--nt-background);
+    color: var(--nt-text);
+    font-family: var(--nt-font-family);
+  }
+
+  .site-theme-name {
+    margin: 0;
+    color: var(--nt-text-muted);
+    font-family: var(--nt-font-family-mono);
+    font-size: var(--nt-text-xs);
+  }
+
+  .site-theme-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--nt-space-2);
+  }
+}

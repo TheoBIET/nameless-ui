@@ -1,0 +1,90 @@
+---
+title: Theming
+description: A theme is one CSS file of custom properties. Four ship with the library; yours is a dozen values.
+order: 3
+---
+
+import '../../dist/themes/neutral.css';
+import '../../dist/themes/neo-brutalist.css';
+import '../../dist/themes/editorial.css';
+import './_site.css';
+
+A theme is one CSS file that re-declares some foundation tokens, applied with an attribute on any element. Several
+themes can live on the same page, and light and dark come from `light-dark()` in the same declaration.
+
+```tsx
+import '@getnothing/ui/themes/editorial.css';
+
+<html data-nt-theme="editorial">…</html>;
+```
+
+## The four themes
+
+The same markup, four files of CSS:
+
+<div className="site-themes">
+  {['neutral', 'neo-brutalist', 'editorial', 'site'].map((theme) => (
+    <div key={theme} data-nt-theme={theme} className="site-theme">
+      <p className="site-theme-name">{theme}</p>
+      <div className="site-theme-row">
+        <Button>Save</Button>
+        <Button variant="outline">Cancel</Button>
+        <Badge>New</Badge>
+      </div>
+      <Switch aria-label={`Notifications (${theme})`} defaultChecked />
+    </div>
+  ))}
+</div>
+
+| Theme           | Character                                                                       |
+| --------------- | ------------------------------------------------------------------------------- |
+| `neutral`       | The default, applied on `:root`: sober ink on paper, system fonts, soft radius. |
+| `neo-brutalist` | Square corners, thick ink borders, hard offset shadows and a vermilion primary. |
+| `editorial`     | Serif type on warm paper, hairline borders, generous density and calm motion.   |
+| `site`          | The theme of this site: primer grey, graphite ink and a non-photo-blue accent.  |
+
+Every theme passes a WCAG contrast test in light and dark mode in CI.
+
+## Your own theme
+
+Re-declare the foundation tokens on `:root`, or on any element with `data-nt-scope` to theme a subtree:
+
+```css
+[data-nt-scope='checkout'] {
+  --nt-primary: light-dark(#5b2bd6, #c4b1ff);
+  --nt-radius: 0;
+}
+```
+
+Semantic tokens are re-declared on `:root`, `[data-nt-theme]` and `[data-nt-scope]`: a custom property substitutes
+`var()` where it is declared, so a foundation override only reaches the semantic tokens on those scopes. Every theme
+file declares the full foundation set, so themes nest: `data-nt-theme="neutral"` inside another theme resets the
+subtree.
+
+## Modes
+
+The mode follows `color-scheme`: the system by default, forced with `data-nt-mode="light"` or `"dark"` on any element.
+
+<div className="site-themes">
+  {['light', 'dark'].map((mode) => (
+    <div key={mode} data-nt-mode={mode} className="site-theme">
+      <p className="site-theme-name">{mode}</p>
+      <div className="site-theme-row">
+        <Button>Save</Button>
+        <Button variant="outline">Cancel</Button>
+      </div>
+    </div>
+  ))}
+</div>
+
+## Cascade layers
+
+Every rule of the library lives in a layer:
+
+```css
+@layer nothing.reset, nothing.tokens, nothing.theme, nothing.base, nothing.components;
+```
+
+Unlayered CSS, including Tailwind utilities, always wins over the library without `!important`. Variants and states are
+data attributes (`data-variant`, `data-size`, `data-state`), so any styling tool can target them. The full list of
+tokens is on the [Tokens](./tokens.mdx) page.

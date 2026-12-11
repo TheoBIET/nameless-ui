@@ -1,0 +1,17 @@
+@layer nothing.docs {
+  /* A live specimen: the component on the page canvas, framed by a hairline (DESIGN.md: depth by tone). */
+  .site-preview {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: var(--nt-space-3);
+    min-height: 8rem;
+    margin-block: var(--nt-space-4);
+    padding: var(--nt-space-8) var(--nt-space-4);
+    overflow-x: auto;
+    border: var(--nt-border-width) solid var(--nt-border);
+    border-radius: 9px;
+    background: var(--nt-background);
+  }
+}

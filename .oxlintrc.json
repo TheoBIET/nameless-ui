@@ -8,5 +8,5 @@
       }
     }
   ],
-  "ignorePatterns": [".agents/**", ".claude/**"]
+  "ignorePatterns": [".agents/**", ".claude/**", "docs.config.ts", "docs/site/**"]
 }
