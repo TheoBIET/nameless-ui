@@ -312,14 +312,15 @@ the sources fall short on accessibility, Nothing's ground rules ("accessibility 
   - Recharts, a peer dependency, like Evil Charts and BoardUI.
   - Own SVG with d3-scale and d3-shape, like beUI's custom SVG.
   - ECharts, a canvas engine, which is harder to make accessible.
-- **Recommendation:** Recharts as a peer dependency for the first release, because Evil Charts' MIT parts can then be
-  ported with notice. The decision is still open to the ADR.
+- **Decided in ADR-022:** our own SVG with d3-scale and d3-shape, not the Recharts recommended here. Recharts is 6×
+  larger and client-only, and its API would enter our contract; what Evil Charts gives us is values, which may be cited.
 
 **Colour.**
 
 - Series colours are tokens, `--nt-chart-1…5`, in `light-dark()`.
-- They are derived from the accent with OKLCH relative colour (Arc): series 1 is the accent, the next series step hue
-  and lightness.
+- They are derived from the accent (Arc): series 1 is the accent, the next series step hue and lightness. ADR-022 does
+  this at build time, not with relative colour: Neutral's accent is grey, and no single formula passes the gate for
+  every hue.
 - A sequential variant uses one hue with a lightness ramp (Kobra: hue 262.9, L 36% to 64.5%, re-tuned for dark).
 - `contrast.test.ts` checks two things:
   - Every series against the surface at 3:1, the non-text contrast criterion of WCAG 1.4.11.

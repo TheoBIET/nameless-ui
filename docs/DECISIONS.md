@@ -367,3 +367,211 @@ Markers: `**Breaking:**`, `**Deprecated:**`. `Migration:` is required after eith
 - **Consequences:** a dependency's minor release no longer requires a pull request in each dependent. Raising the
   floor is a deliberate change made when a dependent starts using something newer. When the Node LTS moves, every
   `engines.node` moves with it, with a changeset for published packages.
+
+## ADR-022 — Charts: `@getnothing/charts` on its own SVG, build-time chart colours in `ui` (Proposed)
+
+- **Status:** Proposed on 2026-12-11 (UIL-147). The implementation tasks are sub-tasks of UIL-147 and start once this
+  is approved.
+- **Context:** COMPONENTS.md lists Charts, and the dashboard block (UIL-100) needs at least a sparkline. The research in
+  [research/anti-slop-references.md](research/anti-slop-references.md) §7 sets the look (axes, marks, tooltip, motion)
+  from Evil Charts (MIT), Arc (palette), Kobra (single-hue ramp) and BoardUI (chart cards). It also lists what every
+  source leaves out: patterns assigned to series, a keyboard legend, keyboard data points, a data table and reduced
+  motion on every type. Every chart engine is a runtime dependency, and `ui` allows only `@floating-ui/dom` (ADR-005).
+  The research left three questions open: the package, the engine and the chart tokens.
+
+### 1. Package
+
+- Charts ship as **`@getnothing/charts`**, in its own repository `getnothing/charts`. ADR-017 gives it its own CI,
+  Changesets and docs site (`charts.getnothing.dev`, ADR-019). It is a submodule at `packages/charts` in the monorepo.
+- **Peer dependencies:** `react@^19` and `@getnothing/ui@>=X.Y.Z <1` (ADR-021), where X.Y.Z is the first ui release
+  with the chart tokens.
+  - Charts reuse ui's primitives: `Popper` for the tooltip, `RovingFocus` for data points, `VisuallyHidden` and
+    `Presence`.
+  - They also reuse ui's tokens and its EmptyState and Skeleton components.
+  - Charts never get a second copy of any of these.
+- **Dependencies:** `d3-scale@^4` and `d3-shape@^3` (ISC). They are installed, not bundled: ADR-007 applies here too
+  (`tsc` emit, one module per file), so no third-party notice is needed.
+- **CSS:** plain CSS in a new layer, `nothing.charts`, which comes after `nothing.components`. The charts stylesheet
+  repeats ui's layer statement with `nothing.charts` appended, so the order holds whichever file loads first. App
+  utilities still win (UIL-118).
+- **Who owns which tokens:**
+  - `ui` owns the colour tokens of charts (§3), because themes must set them and `contrast.test.ts` must gate them.
+  - The charts package owns its geometry tokens: `--nt-chart-stroke-width`, `--nt-chart-grid-dash`,
+    `--nt-chart-bar-radius`.
+  - No name is declared by both packages.
+- **Contract:** charts gets its own contract snapshot and deprecation policy, as in ADR-020.
+  - Every chart starts `experimental`.
+  - Its public API is our props only. No engine type or prop is part of it.
+
+### 2. Engine: our own SVG, with d3-scale and d3-shape
+
+Measured on 2026-12-11 with esbuild (minified and gzipped, React external) for the five first types:
+
+| Option                                     | Size, 5 types         | Runtime dependencies                                                    | Server render                          | Styling                                    | Accessibility we would still build                                                            |
+| ------------------------------------------ | --------------------- | ----------------------------------------------------------------------- | -------------------------------------- | ------------------------------------------ | --------------------------------------------------------------------------------------------- |
+| **Own SVG + d3-scale + d3-shape (chosen)** | **22 KB**             | d3-scale, d3-shape (and their d3 dependencies)                          | yes: a Sparkline is a server component | our classes, `data-*` and tokens (ADR-002) | all of it (it is the contract below)                                                          |
+| Recharts 3.11 (peer)                       | 144 KB (Line: 105 KB) | Redux Toolkit, react-redux, immer, reselect, es-toolkit, victory-vendor | no: client only                        | props per element, `recharts-*` classes    | patterns, legend buttons, data table, series navigation; we would override its keyboard layer |
+| ECharts 6 (SVG renderer)                   | 196 KB                | zrender                                                                 | partial                                | an imperative options object               | everything; its `aria` module only writes a description                                       |
+
+- **Recharts would leak into our contract.** A wrapper must either expose Recharts' composition API, which puts its
+  props in our ADR-020 contract, or hide it and rebuild an API anyway. Its 2→3 major changed that API. As a peer
+  dependency, every Recharts major would also become a breaking change for our users.
+- **Evil Charts gains nothing from Recharts for us.** What we take from Evil Charts is values: the dash `3 3`, radii,
+  stroke widths and timings. Values are facts and may be cited (§9 of the research). Its code is shadcn-style Recharts
+  composition with none of the accessibility contract. We would rewrite most of it either way.
+- **The cost of our own SVG** is the build: the axes, ticks, stacking, sizing and tooltip placement. d3-scale covers
+  ticks and time scales, and d3-shape covers the paths, arcs and stacks. The five types share one cartesian frame,
+  except Donut and Sparkline. visx was considered too: it wraps the same d3 modules in React components, which is one
+  more layer for what we use.
+- **Sizing.**
+  - A Sparkline has no axes. It is a `viewBox` SVG with `preserveAspectRatio="none"` and
+    `vector-effect: non-scaling-stroke`: no JavaScript, and it renders on the server.
+  - Charts with axes render on the server at a default width. They measure their container with `ResizeObserver`
+    after hydration, so tick text never stretches.
+
+### 3. Chart colours: generated at build time from the accent, gated by `contrast.test.ts`
+
+Tokens, all in the semantic tier, category `color`:
+
+- **`--nt-chart-1` … `--nt-chart-5`**, the categorical series.
+- **`--nt-chart-sequential-1` … `--nt-chart-sequential-5`**, one hue on a lightness ramp (Kobra's idea), for
+  heatmaps and magnitude.
+- Each is a `light-dark()` of two `oklch()` literals. The literals are inside the sRGB gamut by construction: the
+  generator lowers chroma until they are. So browsers never gamut-map them differently, and they stay within the
+  current floor (ADR-003).
+
+**Why they are not a CSS formula on the accent.** The research expected relative colour
+(`oklch(from var(--nt-primary) …)`). Two facts rule it out:
+
+1. **Neutral's accent is achromatic.** `--nt-primary` is `#18181b` / `#f4f4f5`, and relative colour cannot read a hue
+   from grey: every series would come out grey.
+2. **No fixed formula passes the gate for every hue.** A prototype tried formulas of the form
+   `oklch(Lᵢ Cᵢ calc(h + oᵢ))`, with fixed lightness, chroma and hue offset per series, optimised for the worst case
+   over every hue.
+   - Five series reach at best a minimum ΔE2000 of **5.4** (light) and **7.0** (dark) under colour-vision-deficiency
+     simulation, below the gate of 9.
+   - A palette chosen per hue reaches **13.5 or more** for every hue (the prototype's method is described below).
+
+**Decision.** A pure function, `chartPalette({ anchor, hue?, surfaces })`, in `src/tokens`, runs inside
+`scripts/generate.ts` and writes each theme's chart tokens.
+
+- **Series 1 is the accent** (`--nt-primary` of the theme): the ink in Neutral, the accent elsewhere. If the accent is
+  under 3:1 on a surface, its lightness moves until it passes.
+- **Series 2 to 5** are picked from a fixed grid, in a fixed order:
+  - hues: the seed hue + k·30°;
+  - eight lightness steps per mode;
+  - three chroma levels.
+  - Each step takes the candidate that keeps the smallest colour-vision ΔE to the series already chosen as large as
+    possible.
+- **The seed hue** is the accent's hue when its chroma is 0.03 or more. Otherwise it is the theme's `chartHue`, a new
+  optional field of `ThemeDefinition`: Neutral sets one.
+- **The sequential ramp** uses the seed hue with lightness 0.92 → 0.40 in light mode and 0.30 → 0.82 in dark mode,
+  with chroma rising with the step.
+- `generate --check` keeps the committed CSS in step. The accent stays the single input.
+- The function is exported from `./tokens`, so a theme builder (the CLI, UIL-110 tooling) can generate chart colours
+  for a custom accent.
+
+**Gate.** `contrast.test.ts` learns `oklch()`; it still throws on any syntax it does not know. It checks, for every
+shipped theme and both modes:
+
+- **Contrast:** every series is at least 3:1 on `background`, `surface-subtle` and `surface-raised` (WCAG 1.4.11).
+- **Pairs of series:** the ΔE2000 of every pair is at least 9, with normal vision and under the Machado 2009
+  simulations of protanopia, deuteranopia and tritanopia at full severity.
+- **Sequential ramp:** lightness is monotonic, and adjacent steps have a ΔE2000 of 8 or more under the same four
+  simulations. The strongest step is at least 3:1 on the surfaces.
+- **Every hue:** a sweep runs `chartPalette` over hues 0 to 355° in 5° steps, on the worst surfaces of the shipped
+  themes. It fails if any hue breaks a rule. That makes "accessible by construction" a test, not a claim.
+
+**The prototype behind these numbers** worked on the worst surfaces of the four shipped themes, from `#ffffff` to
+`#e9ebea` in light and from `#0a0a0b` to `#25282b` in dark. The greedy grid method reached:
+
+- for every seed hue, a worst-case pair ΔE of **13.5** (light) and **13.9** (dark), with the series at 3:1 or more;
+- for the sequential ramp, adjacent ΔE of at least **8.4** (light) and **9.7** (dark) over every hue.
+
+The token task recomputes these numbers in the test.
+
+**Trade-off accepted.** An app that overrides `--nt-primary` at runtime does not recolour its charts. It must also set
+`--nt-chart-*`, from `chartPalette` or by hand. The docs say so. Patterns (§4) keep charts readable when someone picks
+poor colours.
+
+### 4. The accessibility contract
+
+Every chart type meets this before it leaves `experimental`. These are the gaps the sources leave.
+
+- **Name.**
+  - A `title` is required, and a `description` is optional.
+  - Interactive charts render a `figure` with `role="group"`, labelled by the title and described by the description.
+  - A Sparkline renders `role="img"` with a generated `aria-label`: the first, last, minimum and maximum values,
+    formatted with `Intl`. A `label` prop can replace it.
+- **Patterns.**
+  - With more than one series, each series gets a pattern by default (`patterns="auto"`, or `"always"` or
+    `"never"`), so colour is never the only cue (WCAG 1.4.1).
+  - Fills use five patterns: solid, diagonal hatch, dots, cross-hatch and vertical lines.
+  - Lines use dash arrays and marker shapes: circle, square, triangle, diamond and cross.
+  - A series toggled off in the legend dims to 30%.
+  - Under `forced-colors: active`, series take system colours and patterns carry the distinction.
+- **Legend.**
+  - A list with one `button` per series and `aria-pressed`, toggled with Enter or Space.
+  - The last visible series cannot be toggled off: it is `aria-disabled`, with the reason in its description.
+- **Data points.**
+  - The plot is one tab stop, using roving focus.
+    - Left and Right move along the x axis; Home and End go to the first and last point.
+    - Up and Down move between the series at that x.
+    - Donut: the arrow keys move between slices.
+    - Escape hides the tooltip.
+  - The focused point's accessible name holds the x value and every visible series' value, for example
+    "March: Revenue 1,200; Costs 800". The tooltip shows the same content and is `aria-hidden`.
+  - The focus ring uses ui's focus tokens.
+  - Hover and focus open the same tooltip.
+- **Data table.** A "Show data" disclosure (`button` with `aria-expanded`) renders a real `table` of the same data,
+  formatted the same way: a caption, x values as row headers and one column per series. It is off by default, so a
+  large series does not put thousands of cells in the DOM. A Sparkline has no table: its label holds the summary.
+- **Reduced motion.**
+  - Every type takes its durations from ui's motion tokens, so the reduced-motion switch of UIL-141 removes the mount
+    reveal, the bar stagger, the donut sweep and tooltip movement: data appears at once.
+  - A style test fails on any `transition` or `animation` in the charts CSS that uses a literal duration.
+  - Each type has a test under reduced motion.
+- **Text and reflow.**
+  - Ticks use `--nt-text-subtle`, which is already gated at 4.5:1, with `tabular-nums`.
+  - Ticks drop out before they collide (a minimum gap of 8px).
+  - The legend wraps.
+  - Charts pass the 320px reflow and zoom stories (UIL-124).
+- **States.**
+  - **Loading:** a skeleton series uses ui's Skeleton sweep. Axes and tooltip are hidden, and a polite live region says
+    "Loading chart", then the title once the data is in.
+  - **Empty:** ui's EmptyState sits inside the plot area.
+  - **Error:** the same slot shows an error message and a retry action.
+
+### 5. Look (from the research, §7)
+
+- **Axes and grid:**
+  - no axis lines and no tick lines;
+  - a horizontal grid only, dashed `3 3`, in `--nt-border` at half strength.
+- **Marks:**
+  - lines 1.5px;
+  - area fills from the series colour at 10% down to 0%;
+  - bars with a `--nt-radius-sm` radius.
+- **Tooltip:** the Popover surface, with values right-aligned in tabular numbers.
+- **Motion:**
+  - one mount reveal at `--nt-duration-slower`;
+  - bars grow with a `--nt-motion-stagger` delay between them, capped at 400ms in total;
+  - nothing loops, and there is no glow.
+
+### 6. First types and order
+
+1. Sparkline, needed by the dashboard block.
+2. Line, which also builds the cartesian frame and the interaction layer.
+3. Area, Bar (grouped, stacked, horizontal) and Donut.
+
+Heatmap and Radial come next. Sankey and Radar wait for demand.
+
+### Consequences
+
+- More code is ours: axes, stacking and sizing. In exchange, the bundle is about 6× smaller than Recharts, the
+  Sparkline renders on the server, and no third-party API enters our contract.
+- `ui` gains chart colour tokens in a minor (ADR-008), with `chartPalette` and `chartHue`. `contrast.test.ts` gains an
+  `oklch()` parser and a colour-vision gate. The research's relative-colour formula is replaced by the generator.
+- A new repository and package need CI, release, site and monorepo wiring.
+- Chart animation waits for motion v2 (UIL-141). Until then, charts render without animation, which is the
+  reduced-motion behaviour anyway. The empty state waits for EmptyState (UIL-144), and loading waits for Skeleton
+  (UIL-91).
