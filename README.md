@@ -50,6 +50,9 @@ over the library without `!important`.
 pnpm add @theobiet/nameless-ui
 ```
 
+Until the package is on the npm registry, install the tarball attached to the latest
+[GitHub Release](https://github.com/TheoBIET/nameless-ui/releases/latest) — each release notes the exact command.
+
 Import the stylesheet once, at the root of your app:
 
 ```tsx
@@ -61,8 +64,7 @@ export function Save() {
 }
 ```
 
-`Button` is the first component on the roadmap (0.1.0). Until it lands, the package exposes the tokens, the themes and
-the `cx` utility; the primitives are being wired into the `./primitives` entry.
+The headless primitives live at `@theobiet/nameless-ui/primitives`.
 
 ### Theming
 
@@ -130,8 +132,7 @@ import { GearIcon, IconProvider } from '@theobiet/nameless-ui/icons';
 </IconProvider>;
 ```
 
-The `./icons` entry is being wired into the published package; the icons live in [`packages/icons`](packages/icons)
-today. Licences are listed in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+Icons live in [`packages/icons`](packages/icons) and ship as the `./icons` entry. Licences are listed in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
 ## Packages and project layout
 
