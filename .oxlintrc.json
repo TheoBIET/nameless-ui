@@ -7,5 +7,6 @@
         "typescript/no-unsafe-type-assertion": "off"
       }
     }
-  ]
+  ],
+  "ignorePatterns": [".agents/**", ".claude/**"]
 }

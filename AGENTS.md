@@ -83,7 +83,13 @@ A component is done only when all of this is true — working visually is not en
 ## Workflow
 
 - One branch and one PR per task: `feat/<component>`, `fix/<topic>`, `docs/<topic>`, `chore/<topic>`.
-- Conventional commits (`feat(button): add loading state`), atomic, explicit.
+- **Gitmoji commits** (the `gitmoji` skill in `.agents/skills`): `<emoji> <subject>`, unicode emoji, lowercase imperative
+  English, at most 50 characters, no period, e.g. `✨ add loading state to button`. One logical change per commit; a
+  short body only when the why is not obvious. No `Co-Authored-By` trailer or AI attribution. Pull request titles
+  follow the same rule (they become the squash commit). Release commits are `🔖 version packages`.
+- **Agent skills** live in `.agents/skills` (linked from `.claude/skills`, sources in `skills-lock.json`): `impeccable`
+  for UI design and polish, `vercel-react-best-practices` and `react-doctor` for React code, `vitest` for tests,
+  `frontend-design`, and `gitmoji`.
 - The AVA board (project UI-Lib) is the live task state: move your task (`inProgress` → `inReview` with the PR URL →
   `done` when merged) and keep its checklist ticked.
 - **File ownership**: parallel agents never edit the same files. Icons are another repository

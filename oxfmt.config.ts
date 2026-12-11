@@ -10,4 +10,4 @@ const generated = [
   'src/styles.css',
 ];
 
-export default { ...base, ignorePatterns: [...base.ignorePatterns, ...generated] };
+export default { ...base, ignorePatterns: [...base.ignorePatterns, ...generated, '.agents/**'] };
