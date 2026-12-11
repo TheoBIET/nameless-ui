@@ -6,6 +6,10 @@
       "kind": "component",
       "status": "stable"
     },
+    "component breadcrumb": {
+      "kind": "component",
+      "status": "stable"
+    },
     "component button": {
       "kind": "component",
       "status": "stable"
@@ -31,6 +35,10 @@
       "status": "stable"
     },
     "component input": {
+      "kind": "component",
+      "status": "stable"
+    },
+    "component pagination": {
       "kind": "component",
       "status": "stable"
     },
@@ -103,6 +111,56 @@
       "kind": "component-token",
       "status": "stable",
       "parent": "component badge"
+    },
+    "component-token breadcrumb --nt-breadcrumb-color": {
+      "kind": "component-token",
+      "status": "stable",
+      "parent": "component breadcrumb"
+    },
+    "component-token breadcrumb --nt-breadcrumb-color-hover": {
+      "kind": "component-token",
+      "status": "stable",
+      "parent": "component breadcrumb"
+    },
+    "component-token breadcrumb --nt-breadcrumb-current-color": {
+      "kind": "component-token",
+      "status": "stable",
+      "parent": "component breadcrumb"
+    },
+    "component-token breadcrumb --nt-breadcrumb-current-weight": {
+      "kind": "component-token",
+      "status": "stable",
+      "parent": "component breadcrumb"
+    },
+    "component-token breadcrumb --nt-breadcrumb-font-size": {
+      "kind": "component-token",
+      "status": "stable",
+      "parent": "component breadcrumb"
+    },
+    "component-token breadcrumb --nt-breadcrumb-gap": {
+      "kind": "component-token",
+      "status": "stable",
+      "parent": "component breadcrumb"
+    },
+    "component-token breadcrumb --nt-breadcrumb-icon-size": {
+      "kind": "component-token",
+      "status": "stable",
+      "parent": "component breadcrumb"
+    },
+    "component-token breadcrumb --nt-breadcrumb-item-max-width": {
+      "kind": "component-token",
+      "status": "stable",
+      "parent": "component breadcrumb"
+    },
+    "component-token breadcrumb --nt-breadcrumb-radius": {
+      "kind": "component-token",
+      "status": "stable",
+      "parent": "component breadcrumb"
+    },
+    "component-token breadcrumb --nt-breadcrumb-separator-color": {
+      "kind": "component-token",
+      "status": "stable",
+      "parent": "component breadcrumb"
     },
     "component-token button --nt-button-bg": {
       "kind": "component-token",
@@ -518,6 +576,66 @@
       "kind": "component-token",
       "status": "stable",
       "parent": "component input"
+    },
+    "component-token pagination --nt-pagination-bg-hover": {
+      "kind": "component-token",
+      "status": "stable",
+      "parent": "component pagination"
+    },
+    "component-token pagination --nt-pagination-color": {
+      "kind": "component-token",
+      "status": "stable",
+      "parent": "component pagination"
+    },
+    "component-token pagination --nt-pagination-current-bg": {
+      "kind": "component-token",
+      "status": "stable",
+      "parent": "component pagination"
+    },
+    "component-token pagination --nt-pagination-current-border": {
+      "kind": "component-token",
+      "status": "stable",
+      "parent": "component pagination"
+    },
+    "component-token pagination --nt-pagination-current-color": {
+      "kind": "component-token",
+      "status": "stable",
+      "parent": "component pagination"
+    },
+    "component-token pagination --nt-pagination-font-size": {
+      "kind": "component-token",
+      "status": "stable",
+      "parent": "component pagination"
+    },
+    "component-token pagination --nt-pagination-font-weight": {
+      "kind": "component-token",
+      "status": "stable",
+      "parent": "component pagination"
+    },
+    "component-token pagination --nt-pagination-gap": {
+      "kind": "component-token",
+      "status": "stable",
+      "parent": "component pagination"
+    },
+    "component-token pagination --nt-pagination-height": {
+      "kind": "component-token",
+      "status": "stable",
+      "parent": "component pagination"
+    },
+    "component-token pagination --nt-pagination-icon-size": {
+      "kind": "component-token",
+      "status": "stable",
+      "parent": "component pagination"
+    },
+    "component-token pagination --nt-pagination-padding-x": {
+      "kind": "component-token",
+      "status": "stable",
+      "parent": "component pagination"
+    },
+    "component-token pagination --nt-pagination-radius": {
+      "kind": "component-token",
+      "status": "stable",
+      "parent": "component pagination"
     },
     "component-token popover --nt-popover-bg": {
       "kind": "component-token",
@@ -1024,6 +1142,31 @@
       "status": "stable",
       "parent": "part input/Input"
     },
+    "data pagination/PaginationLink[data-current]": {
+      "kind": "data",
+      "status": "stable",
+      "parent": "part pagination/PaginationLink"
+    },
+    "data pagination/PaginationLink[data-disabled]": {
+      "kind": "data",
+      "status": "stable",
+      "parent": "part pagination/PaginationLink"
+    },
+    "data pagination/PaginationNext[data-step]": {
+      "kind": "data",
+      "status": "stable",
+      "parent": "part pagination/PaginationNext"
+    },
+    "data pagination/PaginationPrevious[data-step]": {
+      "kind": "data",
+      "status": "stable",
+      "parent": "part pagination/PaginationPrevious"
+    },
+    "data pagination/Pagination[data-size]": {
+      "kind": "data",
+      "status": "stable",
+      "parent": "part pagination/Pagination"
+    },
     "data popover/PopoverContent[data-align]": {
       "kind": "data",
       "status": "stable",
@@ -1414,6 +1557,41 @@
       "status": "stable",
       "parent": "data input/Input[data-size]"
     },
+    "data-value pagination/PaginationLink[data-current=present]": {
+      "kind": "data-value",
+      "status": "stable",
+      "parent": "data pagination/PaginationLink[data-current]"
+    },
+    "data-value pagination/PaginationLink[data-disabled=present]": {
+      "kind": "data-value",
+      "status": "stable",
+      "parent": "data pagination/PaginationLink[data-disabled]"
+    },
+    "data-value pagination/PaginationNext[data-step=next]": {
+      "kind": "data-value",
+      "status": "stable",
+      "parent": "data pagination/PaginationNext[data-step]"
+    },
+    "data-value pagination/PaginationPrevious[data-step=previous]": {
+      "kind": "data-value",
+      "status": "stable",
+      "parent": "data pagination/PaginationPrevious[data-step]"
+    },
+    "data-value pagination/Pagination[data-size=lg]": {
+      "kind": "data-value",
+      "status": "stable",
+      "parent": "data pagination/Pagination[data-size]"
+    },
+    "data-value pagination/Pagination[data-size=md]": {
+      "kind": "data-value",
+      "status": "stable",
+      "parent": "data pagination/Pagination[data-size]"
+    },
+    "data-value pagination/Pagination[data-size=sm]": {
+      "kind": "data-value",
+      "status": "stable",
+      "parent": "data pagination/Pagination[data-size]"
+    },
     "data-value popover/PopoverContent[data-align=center]": {
       "kind": "data-value",
       "status": "stable",
@@ -1663,6 +1841,76 @@
       "kind": "export",
       "status": "stable",
       "parent": "component badge"
+    },
+    "export @getnothing/ui#Breadcrumb": {
+      "kind": "export",
+      "status": "stable",
+      "parent": "part breadcrumb/Breadcrumb"
+    },
+    "export @getnothing/ui#BreadcrumbEllipsis": {
+      "kind": "export",
+      "status": "stable",
+      "parent": "part breadcrumb/BreadcrumbEllipsis"
+    },
+    "export @getnothing/ui#BreadcrumbEllipsisProps": {
+      "kind": "export",
+      "status": "stable",
+      "parent": "component breadcrumb"
+    },
+    "export @getnothing/ui#BreadcrumbItem": {
+      "kind": "export",
+      "status": "stable",
+      "parent": "part breadcrumb/BreadcrumbItem"
+    },
+    "export @getnothing/ui#BreadcrumbItemProps": {
+      "kind": "export",
+      "status": "stable",
+      "parent": "component breadcrumb"
+    },
+    "export @getnothing/ui#BreadcrumbLink": {
+      "kind": "export",
+      "status": "stable",
+      "parent": "part breadcrumb/BreadcrumbLink"
+    },
+    "export @getnothing/ui#BreadcrumbLinkProps": {
+      "kind": "export",
+      "status": "stable",
+      "parent": "component breadcrumb"
+    },
+    "export @getnothing/ui#BreadcrumbList": {
+      "kind": "export",
+      "status": "stable",
+      "parent": "part breadcrumb/BreadcrumbList"
+    },
+    "export @getnothing/ui#BreadcrumbListProps": {
+      "kind": "export",
+      "status": "stable",
+      "parent": "component breadcrumb"
+    },
+    "export @getnothing/ui#BreadcrumbPage": {
+      "kind": "export",
+      "status": "stable",
+      "parent": "part breadcrumb/BreadcrumbPage"
+    },
+    "export @getnothing/ui#BreadcrumbPageProps": {
+      "kind": "export",
+      "status": "stable",
+      "parent": "component breadcrumb"
+    },
+    "export @getnothing/ui#BreadcrumbProps": {
+      "kind": "export",
+      "status": "stable",
+      "parent": "component breadcrumb"
+    },
+    "export @getnothing/ui#BreadcrumbSeparator": {
+      "kind": "export",
+      "status": "stable",
+      "parent": "part breadcrumb/BreadcrumbSeparator"
+    },
+    "export @getnothing/ui#BreadcrumbSeparatorProps": {
+      "kind": "export",
+      "status": "stable",
+      "parent": "component breadcrumb"
     },
     "export @getnothing/ui#Button": {
       "kind": "export",
@@ -1958,6 +2206,91 @@
       "status": "stable",
       "parent": "component field"
     },
+    "export @getnothing/ui#Pagination": {
+      "kind": "export",
+      "status": "stable",
+      "parent": "part pagination/Pagination"
+    },
+    "export @getnothing/ui#PaginationEllipsis": {
+      "kind": "export",
+      "status": "stable",
+      "parent": "part pagination/PaginationEllipsis"
+    },
+    "export @getnothing/ui#PaginationEllipsisProps": {
+      "kind": "export",
+      "status": "stable",
+      "parent": "component pagination"
+    },
+    "export @getnothing/ui#PaginationItem": {
+      "kind": "export",
+      "status": "stable",
+      "parent": "part pagination/PaginationItem"
+    },
+    "export @getnothing/ui#PaginationItemProps": {
+      "kind": "export",
+      "status": "stable",
+      "parent": "component pagination"
+    },
+    "export @getnothing/ui#PaginationLink": {
+      "kind": "export",
+      "status": "stable",
+      "parent": "part pagination/PaginationLink"
+    },
+    "export @getnothing/ui#PaginationLinkProps": {
+      "kind": "export",
+      "status": "stable",
+      "parent": "component pagination"
+    },
+    "export @getnothing/ui#PaginationList": {
+      "kind": "export",
+      "status": "stable",
+      "parent": "part pagination/PaginationList"
+    },
+    "export @getnothing/ui#PaginationListProps": {
+      "kind": "export",
+      "status": "stable",
+      "parent": "component pagination"
+    },
+    "export @getnothing/ui#PaginationNext": {
+      "kind": "export",
+      "status": "stable",
+      "parent": "part pagination/PaginationNext"
+    },
+    "export @getnothing/ui#PaginationNextProps": {
+      "kind": "export",
+      "status": "stable",
+      "parent": "component pagination"
+    },
+    "export @getnothing/ui#PaginationPrevious": {
+      "kind": "export",
+      "status": "stable",
+      "parent": "part pagination/PaginationPrevious"
+    },
+    "export @getnothing/ui#PaginationPreviousProps": {
+      "kind": "export",
+      "status": "stable",
+      "parent": "component pagination"
+    },
+    "export @getnothing/ui#PaginationProps": {
+      "kind": "export",
+      "status": "stable",
+      "parent": "component pagination"
+    },
+    "export @getnothing/ui#PaginationRangeItem": {
+      "kind": "export",
+      "status": "stable",
+      "parent": "component pagination"
+    },
+    "export @getnothing/ui#PaginationRangeOptions": {
+      "kind": "export",
+      "status": "stable",
+      "parent": "component pagination"
+    },
+    "export @getnothing/ui#PaginationSize": {
+      "kind": "export",
+      "status": "stable",
+      "parent": "component pagination"
+    },
     "export @getnothing/ui#Popover": {
       "kind": "export",
       "status": "stable",
@@ -2161,6 +2494,11 @@
     "export @getnothing/ui#cx": {
       "kind": "export",
       "status": "stable"
+    },
+    "export @getnothing/ui#getPaginationRange": {
+      "kind": "export",
+      "status": "stable",
+      "parent": "component pagination"
     },
     "export @getnothing/ui/primitives#Align": {
       "kind": "export",
@@ -2487,6 +2825,41 @@
       "status": "stable",
       "parent": "component badge"
     },
+    "part breadcrumb/Breadcrumb": {
+      "kind": "part",
+      "status": "stable",
+      "parent": "component breadcrumb"
+    },
+    "part breadcrumb/BreadcrumbEllipsis": {
+      "kind": "part",
+      "status": "stable",
+      "parent": "component breadcrumb"
+    },
+    "part breadcrumb/BreadcrumbItem": {
+      "kind": "part",
+      "status": "stable",
+      "parent": "component breadcrumb"
+    },
+    "part breadcrumb/BreadcrumbLink": {
+      "kind": "part",
+      "status": "stable",
+      "parent": "component breadcrumb"
+    },
+    "part breadcrumb/BreadcrumbList": {
+      "kind": "part",
+      "status": "stable",
+      "parent": "component breadcrumb"
+    },
+    "part breadcrumb/BreadcrumbPage": {
+      "kind": "part",
+      "status": "stable",
+      "parent": "component breadcrumb"
+    },
+    "part breadcrumb/BreadcrumbSeparator": {
+      "kind": "part",
+      "status": "stable",
+      "parent": "component breadcrumb"
+    },
     "part button/Button": {
       "kind": "part",
       "status": "stable",
@@ -2611,6 +2984,41 @@
       "kind": "part",
       "status": "stable",
       "parent": "component input"
+    },
+    "part pagination/Pagination": {
+      "kind": "part",
+      "status": "stable",
+      "parent": "component pagination"
+    },
+    "part pagination/PaginationEllipsis": {
+      "kind": "part",
+      "status": "stable",
+      "parent": "component pagination"
+    },
+    "part pagination/PaginationItem": {
+      "kind": "part",
+      "status": "stable",
+      "parent": "component pagination"
+    },
+    "part pagination/PaginationLink": {
+      "kind": "part",
+      "status": "stable",
+      "parent": "component pagination"
+    },
+    "part pagination/PaginationList": {
+      "kind": "part",
+      "status": "stable",
+      "parent": "component pagination"
+    },
+    "part pagination/PaginationNext": {
+      "kind": "part",
+      "status": "stable",
+      "parent": "component pagination"
+    },
+    "part pagination/PaginationPrevious": {
+      "kind": "part",
+      "status": "stable",
+      "parent": "component pagination"
     },
     "part popover/Popover": {
       "kind": "part",
@@ -2749,6 +3157,55 @@
       "detail": {
         "type": "'solid' | 'soft' | 'outline'",
         "default": "'soft'",
+        "required": false
+      }
+    },
+    "prop breadcrumb/Breadcrumb.aria-label": {
+      "kind": "prop",
+      "status": "stable",
+      "parent": "part breadcrumb/Breadcrumb",
+      "detail": {
+        "type": "string",
+        "default": "'Breadcrumb'",
+        "required": false
+      }
+    },
+    "prop breadcrumb/BreadcrumbEllipsis.label": {
+      "kind": "prop",
+      "status": "stable",
+      "parent": "part breadcrumb/BreadcrumbEllipsis",
+      "detail": {
+        "type": "string",
+        "default": "'More pages'",
+        "required": false
+      }
+    },
+    "prop breadcrumb/BreadcrumbLink.asChild": {
+      "kind": "prop",
+      "status": "stable",
+      "parent": "part breadcrumb/BreadcrumbLink",
+      "detail": {
+        "type": "boolean",
+        "default": "false",
+        "required": false
+      }
+    },
+    "prop breadcrumb/BreadcrumbPage.asChild": {
+      "kind": "prop",
+      "status": "stable",
+      "parent": "part breadcrumb/BreadcrumbPage",
+      "detail": {
+        "type": "boolean",
+        "default": "false",
+        "required": false
+      }
+    },
+    "prop breadcrumb/BreadcrumbSeparator.children": {
+      "kind": "prop",
+      "status": "stable",
+      "parent": "part breadcrumb/BreadcrumbSeparator",
+      "detail": {
+        "type": "ReactNode",
         "required": false
       }
     },
@@ -3385,6 +3842,106 @@
       "parent": "part input/Input",
       "detail": {
         "type": "CSSProperties",
+        "required": false
+      }
+    },
+    "prop pagination/Pagination.aria-label": {
+      "kind": "prop",
+      "status": "stable",
+      "parent": "part pagination/Pagination",
+      "detail": {
+        "type": "string",
+        "default": "'Pagination'",
+        "required": false
+      }
+    },
+    "prop pagination/Pagination.size": {
+      "kind": "prop",
+      "status": "stable",
+      "parent": "part pagination/Pagination",
+      "detail": {
+        "type": "'sm' | 'md' | 'lg'",
+        "default": "'md'",
+        "required": false
+      }
+    },
+    "prop pagination/PaginationEllipsis.label": {
+      "kind": "prop",
+      "status": "stable",
+      "parent": "part pagination/PaginationEllipsis",
+      "detail": {
+        "type": "string",
+        "default": "'More pages'",
+        "required": false
+      }
+    },
+    "prop pagination/PaginationLink.asChild": {
+      "kind": "prop",
+      "status": "stable",
+      "parent": "part pagination/PaginationLink",
+      "detail": {
+        "type": "boolean",
+        "default": "false",
+        "required": false
+      }
+    },
+    "prop pagination/PaginationLink.current": {
+      "kind": "prop",
+      "status": "stable",
+      "parent": "part pagination/PaginationLink",
+      "detail": {
+        "type": "boolean",
+        "default": "false",
+        "required": false
+      }
+    },
+    "prop pagination/PaginationLink.disabled": {
+      "kind": "prop",
+      "status": "stable",
+      "parent": "part pagination/PaginationLink",
+      "detail": {
+        "type": "boolean",
+        "default": "false",
+        "required": false
+      }
+    },
+    "prop pagination/PaginationNext.asChild": {
+      "kind": "prop",
+      "status": "stable",
+      "parent": "part pagination/PaginationNext",
+      "detail": {
+        "type": "boolean",
+        "default": "false",
+        "required": false
+      }
+    },
+    "prop pagination/PaginationNext.children": {
+      "kind": "prop",
+      "status": "stable",
+      "parent": "part pagination/PaginationNext",
+      "detail": {
+        "type": "ReactNode",
+        "default": "'Next'",
+        "required": false
+      }
+    },
+    "prop pagination/PaginationPrevious.asChild": {
+      "kind": "prop",
+      "status": "stable",
+      "parent": "part pagination/PaginationPrevious",
+      "detail": {
+        "type": "boolean",
+        "default": "false",
+        "required": false
+      }
+    },
+    "prop pagination/PaginationPrevious.children": {
+      "kind": "prop",
+      "status": "stable",
+      "parent": "part pagination/PaginationPrevious",
+      "detail": {
+        "type": "ReactNode",
+        "default": "'Previous'",
         "required": false
       }
     },
@@ -4311,6 +4868,11 @@
       "status": "stable",
       "parent": "component badge"
     },
+    "registry breadcrumb": {
+      "kind": "registry",
+      "status": "stable",
+      "parent": "component breadcrumb"
+    },
     "registry button": {
       "kind": "registry",
       "status": "stable",
@@ -4345,6 +4907,11 @@
       "kind": "registry",
       "status": "stable",
       "parent": "component input"
+    },
+    "registry pagination": {
+      "kind": "registry",
+      "status": "stable",
+      "parent": "component pagination"
     },
     "registry popover": {
       "kind": "registry",

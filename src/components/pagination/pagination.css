@@ -1,0 +1,159 @@
+@layer nothing.components {
+  .nt-pagination {
+    /* Component tokens: override on any ancestor, a class, or inline style. */
+    --nt-pagination-height: var(--nt-control-height-md);
+    --nt-pagination-padding-x: var(--nt-space-2);
+    --nt-pagination-gap: var(--nt-space-1);
+    --nt-pagination-radius: var(--nt-radius-control);
+    --nt-pagination-font-size: var(--nt-text-md);
+    --nt-pagination-font-weight: var(--nt-weight-medium);
+    --nt-pagination-icon-size: 1.15em;
+
+    --nt-pagination-color: var(--nt-text-muted);
+    --nt-pagination-bg-hover: var(--nt-surface-hover);
+    --nt-pagination-current-bg: var(--nt-primary-soft);
+    --nt-pagination-current-color: var(--nt-primary-text);
+    --nt-pagination-current-border: var(--nt-primary-border);
+
+    display: flex;
+    justify-content: center;
+    font-size: var(--nt-pagination-font-size);
+    line-height: var(--nt-leading-snug);
+  }
+
+  .nt-pagination[data-size='sm'] {
+    --nt-pagination-height: var(--nt-control-height-sm);
+    --nt-pagination-padding-x: var(--nt-space-1-5);
+    --nt-pagination-font-size: var(--nt-text-sm);
+  }
+
+  .nt-pagination[data-size='lg'] {
+    --nt-pagination-height: var(--nt-control-height-lg);
+    --nt-pagination-padding-x: var(--nt-space-3);
+    --nt-pagination-font-size: var(--nt-text-lg);
+  }
+
+  .nt-pagination-list {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: var(--nt-pagination-gap);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .nt-pagination-item {
+    display: flex;
+  }
+
+  .nt-pagination-link,
+  .nt-pagination-ellipsis {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: var(--nt-pagination-height);
+    min-height: var(--nt-pagination-height);
+    padding: 0 var(--nt-pagination-padding-x);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .nt-pagination-link {
+    gap: var(--nt-space-1-5);
+    border: var(--nt-border-width) solid transparent;
+    border-radius: var(--nt-pagination-radius);
+    background-color: transparent;
+    color: var(--nt-pagination-color);
+    font-weight: var(--nt-pagination-font-weight);
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+    transition-property: background-color, border-color, color;
+    transition-duration: var(--nt-duration-fast);
+    transition-timing-function: var(--nt-ease-standard);
+  }
+
+  @media (hover: hover) {
+    .nt-pagination-link:hover:not([data-disabled], [data-current]) {
+      background-color: var(--nt-pagination-bg-hover);
+      color: var(--nt-text);
+    }
+  }
+
+  .nt-pagination-link:active:not([data-disabled], [data-current]) {
+    background-color: var(--nt-surface-active);
+    color: var(--nt-text);
+  }
+
+  .nt-pagination-link:focus-visible {
+    outline: var(--nt-focus-ring);
+    outline-offset: var(--nt-focus-ring-offset);
+  }
+
+  .nt-pagination-link[data-current] {
+    border-color: var(--nt-pagination-current-border);
+    background-color: var(--nt-pagination-current-bg);
+    color: var(--nt-pagination-current-color);
+    cursor: default;
+  }
+
+  .nt-pagination-link[data-disabled] {
+    color: var(--nt-text-disabled);
+    cursor: not-allowed;
+    pointer-events: none;
+  }
+
+  .nt-pagination-step[data-step='previous'] {
+    padding-inline-start: calc(var(--nt-pagination-padding-x) * 0.75);
+  }
+
+  .nt-pagination-step[data-step='next'] {
+    padding-inline-end: calc(var(--nt-pagination-padding-x) * 0.75);
+  }
+
+  .nt-pagination-step-icon,
+  .nt-pagination-ellipsis > svg {
+    flex-shrink: 0;
+    width: var(--nt-pagination-icon-size);
+    height: var(--nt-pagination-icon-size);
+  }
+
+  /* Arrows point along the reading direction: previous points back, next points forward. */
+  .nt-pagination-step[data-step='previous'] .nt-pagination-step-icon {
+    transform: scaleX(-1);
+  }
+
+  .nt-pagination-step[data-step='previous']:dir(rtl) .nt-pagination-step-icon {
+    transform: none;
+  }
+
+  .nt-pagination-step[data-step='next']:dir(rtl) .nt-pagination-step-icon {
+    transform: scaleX(-1);
+  }
+
+  .nt-pagination-ellipsis {
+    color: var(--nt-text-subtle);
+  }
+
+  @media (forced-colors: active) {
+    .nt-pagination-link {
+      color: LinkText;
+    }
+
+    .nt-pagination-link[data-current] {
+      border-color: CanvasText;
+      color: CanvasText;
+    }
+
+    .nt-pagination-link[data-disabled] {
+      color: GrayText;
+    }
+
+    .nt-pagination-ellipsis {
+      color: CanvasText;
+    }
+  }
+}
