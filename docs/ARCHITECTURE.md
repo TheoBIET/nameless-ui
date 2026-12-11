@@ -139,9 +139,23 @@ graph LR
 Each component folder holds a `*.meta.ts` file (description, props, examples, a11y notes, dependencies, tokens). The
 registry package validates it against the component types and generates, from that single source:
 
-- `registry/*.json` consumed by the CLI (`nameless add`) and the MCP server,
+- `r/index.json` and `r/<id>.json` items consumed by the CLI (`nameless add`) and the MCP server,
 - the props tables and examples of the site,
 - `llms.txt` and `llms-full.txt`.
+
+Registry layout (`packages/registry/dist/public`, served at the Pages root):
+
+| Path                                                             | Content                                                                                                  |
+| ---------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
+| `r/index.json`                                                   | version, components (slug, name, category, status, since, description), themes, primitives               |
+| `r/<slug>.json`                                                  | `RegistryItem`: meta, source files (paths relative to `packages/nameless-ui/src`), registry and npm deps |
+| `r/primitive-<name>.json`, `r/util-<name>.json`                  | the same shape for the transitive closure (ids `primitive:<name>`, `util:<name>`)                        |
+| `r/tokens.json`, `r/themes/<name>.json` + `.css`, `r/icons.json` | design tokens, themes, compact icon index                                                                |
+| `llms.txt`, `llms-full.txt`                                      | agent entry points; `llms-full.txt` has a size budget enforced by a test                                 |
+
+Dependencies are computed by walking relative imports, then cross-checked against `meta.dependencies`; the build fails
+on any mismatch, missing meta, undocumented part or documented prop missing from the props type. The installable agent
+skill lives in `skills/nameless-ui/SKILL.md`.
 
 ## Distribution
 
