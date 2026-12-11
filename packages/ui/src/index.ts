@@ -7,6 +7,16 @@ export { Badge } from './components/badge/index.ts';
 export type { BadgeProps, BadgeSize, BadgeTone, BadgeVariant } from './components/badge/index.ts';
 export { Separator } from './components/separator/index.ts';
 export type { SeparatorOrientation, SeparatorProps } from './components/separator/index.ts';
+export { Field, FieldDescription, FieldError, FieldLabel, Label } from './components/field/index.ts';
+export type {
+  FieldDescriptionProps,
+  FieldErrorProps,
+  FieldLabelProps,
+  FieldProps,
+  LabelProps,
+} from './components/field/index.ts';
+export { Input } from './components/input/index.ts';
+export type { InputProps, InputSize } from './components/input/index.ts';
 
 export { cx } from './utils/cx.ts';
 export type { ClassValue } from './utils/cx.ts';
