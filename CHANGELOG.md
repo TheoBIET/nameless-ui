@@ -1,5 +1,11 @@
 # @getnothing/ui
 
+## 0.11.3
+
+### Patch Changes
+
+- a3640ae: Fix the documented examples that did not compile (missing icon and `useState` imports, undeclared state, an undefined `Toolbar`) and type-check every example in `check-types` and the registry build
+
 ## 0.11.2
 
 ### Patch Changes
