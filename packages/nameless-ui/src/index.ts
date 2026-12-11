@@ -3,6 +3,8 @@ export { Button } from './components/button/index.ts';
 export type { ButtonProps, ButtonSize, ButtonTone, ButtonVariant } from './components/button/index.ts';
 export { IconButton } from './components/icon-button/index.ts';
 export type { IconButtonProps } from './components/icon-button/index.ts';
+export { Badge } from './components/badge/index.ts';
+export type { BadgeProps, BadgeSize, BadgeTone, BadgeVariant } from './components/badge/index.ts';
 
 export { cx } from './utils/cx.ts';
 export type { ClassValue } from './utils/cx.ts';
