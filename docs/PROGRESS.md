@@ -5,7 +5,16 @@ pick up the thread.
 
 ## 2026-12-11
 
-- Text, Heading and Link (0.12.0), server-safe typography on the type-scale tokens. Text: size, weight, tone,
+- Card (0.12.0): server-safe parts (`Card`, `CardHeader`, `CardTitle`, `CardDescription`, `CardContent`,
+  `CardFooter`), each with `asChild`; `outline`, `elevated` and `filled` variants, three sizes. `CardLink` makes the
+  whole card clickable with one stretched link (no nested interactive elements, short link name), the focus ring drawn
+  around the card and other actions lifted above the hit area.
+- Breadcrumb and Pagination (0.14.0): server-safe navigation landmarks, link-agnostic through `asChild`.
+  Breadcrumb marks the current page with `aria-current="page"`, hides its separators and reads its ellipsis; the
+  collapse menu waits for Menu (UIL-80). Pagination has previous/next with visible labels, `current` and `disabled`
+  links (no `href`, `aria-disabled`, out of the tab order), ellipses, three sizes, and `getPaginationRange` for a
+  stable-length page window.
+- Text, Heading and Link (0.14.0), server-safe typography on the type-scale tokens. Text: size, weight, tone,
   `truncate` and `lineClamp`, inheriting until set. Heading: `level` (the `<h1>`…`<h6>` in the outline) apart from
   `size` (the look). Link: underlined by default, `asChild` for router links, `external` opens a new tab with an
   `aria-hidden` icon and a hidden "(opens in a new tab)"; the icon never wraps alone onto a line.

@@ -1,6 +1,6 @@
-import type { ComponentMeta } from '../../src/meta/types.ts';
+import type { ComponentMeta, Deprecation } from '../../src/meta/types.ts';
 
-export type { ComponentMeta };
+export type { ComponentMeta, Deprecation };
 
 export type RegistryFileType = 'component' | 'style' | 'primitive' | 'util';
 export type RegistryItemType = 'component' | 'primitive' | 'util';
@@ -39,6 +39,8 @@ export interface RegistryIndexComponent {
   status: ComponentMeta['status'];
   since: string;
   description: string;
+  /** Present when `status` is `deprecated`: agents and the CLI offer the replacement instead (ADR-020). */
+  deprecated?: Deprecation;
 }
 
 export interface RegistryIndex {

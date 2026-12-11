@@ -13,9 +13,9 @@ Status: `planned` · `in progress` · `released (version)`.
 | IconButton     | Button                     | 1     | released (0.2.0)  |
 | Badge          | Slot                       | 1     | released (0.3.0)  |
 | Separator      | Primitive                  | 1     | released (0.4.0)  |
-| Text           | Slot                       | 5     | released (0.12.0) |
-| Heading        | Slot                       | 5     | released (0.12.0) |
-| Link           | Slot, VisuallyHidden       | 5     | released (0.12.0) |
+| Text           | Slot                       | 5     | released (0.14.0) |
+| Heading        | Slot                       | 5     | released (0.14.0) |
+| Link           | Slot, VisuallyHidden       | 5     | released (0.14.0) |
 | Avatar         | Primitive                  | 5     | planned           |
 | Spinner        | —                          | 5     | planned           |
 | Skeleton       | —                          | 5     | planned           |
@@ -64,22 +64,26 @@ Status: `planned` · `in progress` · `released (version)`.
 
 ## Navigation
 
-| Component        | Primitives                 | Phase | Status           |
-| ---------------- | -------------------------- | ----- | ---------------- |
-| Tabs             | RovingFocusGroup, Presence | 1     | released (0.8.0) |
-| Accordion        | Collapsible, Collection    | 5     | planned          |
-| Breadcrumb       | —                          | 5     | planned          |
-| Pagination       | —                          | 5     | planned          |
-| NavigationMenu   | Popper, RovingFocusGroup   | 5     | planned          |
-| Sidebar          | Collapsible, Sheet         | 5     | planned          |
-| Menubar          | Menu                       | 5     | planned          |
-| Stepper          | RovingFocusGroup           | 5     | planned          |
-| BottomNavigation | —                          | 5     | planned          |
+| Component        | Primitives                 | Phase | Status            |
+| ---------------- | -------------------------- | ----- | ----------------- |
+| Tabs             | RovingFocusGroup, Presence | 1     | released (0.8.0)  |
+| Accordion        | Collapsible, Collection    | 5     | planned           |
+| Breadcrumb       | Slot, VisuallyHidden       | 5     | released (0.14.0) |
+| Pagination       | Slot, VisuallyHidden       | 5     | released (0.14.0) |
+| NavigationMenu   | Popper, RovingFocusGroup   | 5     | planned           |
+| Sidebar          | Collapsible, Sheet         | 5     | planned           |
+| Menubar          | Menu                       | 5     | planned           |
+| Stepper          | RovingFocusGroup           | 5     | planned           |
+| BottomNavigation | —                          | 5     | planned           |
 
 ## Data display
 
-Card · Table · DataTable · List · TreeView · Timeline · Carousel · Progress · EmptyState · Stat · Collapsible ·
-ScrollArea · AspectRatio — all Phase 5.
+| Component | Primitives | Phase | Status            |
+| --------- | ---------- | ----- | ----------------- |
+| Card      | Slot       | 5     | released (0.12.0) |
+
+Table · DataTable · List · TreeView · Timeline · Carousel · Progress · EmptyState · Stat · Collapsible · ScrollArea ·
+AspectRatio — all Phase 5, planned.
 
 ## Feedback
 

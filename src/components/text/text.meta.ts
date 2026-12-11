@@ -5,7 +5,7 @@ export const meta: ComponentMeta = {
   slug: 'text',
   category: 'foundations',
   status: 'stable',
-  since: '0.12.0',
+  since: '0.14.0',
   description:
     'Body text on the type scale: nine sizes, four weights, eight tones, single-line truncation and line clamping. Every style inherits from the surrounding text until set.',
   whenToUse: [

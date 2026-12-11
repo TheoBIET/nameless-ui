@@ -1,3 +1,5 @@
+import type { Deprecation } from '../utils/deprecation.ts';
+
 export type TokenTier = 'foundation' | 'semantic';
 
 export type TokenCategory =
@@ -20,6 +22,11 @@ export interface TokenDefinition {
   /** CSS value. May reference other tokens with `ref()`. */
   value: string;
   description: string;
+  /**
+   * Deprecated token (ADR-020). With a `replacement`, the old name is no longer declared: the replacement reads it
+   * first (`--nt-new: var(--nt-old, <value>)`) so overrides of the old name keep working, and `value` is unused.
+   */
+  deprecated?: Deprecation;
 }
 
 /** A theme overrides token values (foundation or semantic) by name. */

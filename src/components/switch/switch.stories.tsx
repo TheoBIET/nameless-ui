@@ -310,7 +310,7 @@ const MODES = ['light', 'dark'] as const;
 export const ThemeMatrix: Story = {
   parameters: { layout: 'fullscreen' },
   render: (args) => (
-    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))' }}>
+    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(260px, 100%), 1fr))' }}>
       {THEMES.flatMap((theme) =>
         MODES.map((mode) => (
           <section

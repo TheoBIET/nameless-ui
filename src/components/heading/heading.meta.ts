@@ -5,7 +5,7 @@ export const meta: ComponentMeta = {
   slug: 'heading',
   category: 'foundations',
   status: 'stable',
-  since: '0.12.0',
+  since: '0.14.0',
   description:
     'A section heading whose level (`<h1>`…`<h6>`) and visual size are set apart, so the document outline stays right whatever the design asks for.',
   whenToUse: [

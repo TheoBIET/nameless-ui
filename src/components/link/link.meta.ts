@@ -5,7 +5,7 @@ export const meta: ComponentMeta = {
   slug: 'link',
   category: 'foundations',
   status: 'stable',
-  since: '0.12.0',
+  since: '0.14.0',
   description:
     "A text link on a native `<a>`, or on the router's own link with `asChild`. Underlined by default, three tones, and an `external` mode that opens a new tab and says so.",
   whenToUse: [
