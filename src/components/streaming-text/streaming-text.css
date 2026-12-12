@@ -4,7 +4,7 @@
     --nt-streaming-text-gap: var(--nt-space-3);
     --nt-streaming-text-caret-color: var(--nt-text-muted);
     --nt-streaming-text-caret-width: 0.5em;
-    --nt-streaming-text-caret-blink: 1.1s;
+    --nt-streaming-text-caret-blink: var(--nt-duration-blink);
 
     display: flow-root;
     min-inline-size: 0;

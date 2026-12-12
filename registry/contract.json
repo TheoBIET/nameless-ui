@@ -331,6 +331,11 @@
       "status": "stable",
       "parent": "component button"
     },
+    "component-token button --nt-button-press-scale": {
+      "kind": "component-token",
+      "status": "stable",
+      "parent": "component button"
+    },
     "component-token button --nt-button-press-transform": {
       "kind": "component-token",
       "status": "stable",
@@ -7999,6 +8004,30 @@
         "category": "spacing"
       }
     },
+    "token --nt-duration-blink": {
+      "kind": "token",
+      "status": "stable",
+      "detail": {
+        "tier": "semantic",
+        "category": "motion"
+      }
+    },
+    "token --nt-duration-enter": {
+      "kind": "token",
+      "status": "stable",
+      "detail": {
+        "tier": "semantic",
+        "category": "motion"
+      }
+    },
+    "token --nt-duration-exit": {
+      "kind": "token",
+      "status": "stable",
+      "detail": {
+        "tier": "semantic",
+        "category": "motion"
+      }
+    },
     "token --nt-duration-fast": {
       "kind": "token",
       "status": "stable",
@@ -8015,6 +8044,14 @@
         "category": "motion"
       }
     },
+    "token --nt-duration-pulse": {
+      "kind": "token",
+      "status": "stable",
+      "detail": {
+        "tier": "semantic",
+        "category": "motion"
+      }
+    },
     "token --nt-duration-slow": {
       "kind": "token",
       "status": "stable",
@@ -8024,6 +8061,22 @@
       }
     },
     "token --nt-duration-slower": {
+      "kind": "token",
+      "status": "stable",
+      "detail": {
+        "tier": "semantic",
+        "category": "motion"
+      }
+    },
+    "token --nt-duration-spin": {
+      "kind": "token",
+      "status": "stable",
+      "detail": {
+        "tier": "semantic",
+        "category": "motion"
+      }
+    },
+    "token --nt-ease-drawer": {
       "kind": "token",
       "status": "stable",
       "detail": {
@@ -8055,7 +8108,47 @@
         "category": "motion"
       }
     },
+    "token --nt-ease-overshoot": {
+      "kind": "token",
+      "status": "stable",
+      "detail": {
+        "tier": "semantic",
+        "category": "motion"
+      }
+    },
     "token --nt-ease-standard": {
+      "kind": "token",
+      "status": "stable",
+      "detail": {
+        "tier": "semantic",
+        "category": "motion"
+      }
+    },
+    "token --nt-enter-distance": {
+      "kind": "token",
+      "status": "stable",
+      "detail": {
+        "tier": "semantic",
+        "category": "motion"
+      }
+    },
+    "token --nt-enter-scale": {
+      "kind": "token",
+      "status": "stable",
+      "detail": {
+        "tier": "semantic",
+        "category": "motion"
+      }
+    },
+    "token --nt-exit-distance": {
+      "kind": "token",
+      "status": "stable",
+      "detail": {
+        "tier": "semantic",
+        "category": "motion"
+      }
+    },
+    "token --nt-exit-scale": {
       "kind": "token",
       "status": "stable",
       "detail": {
@@ -8287,6 +8380,22 @@
         "category": "typography"
       }
     },
+    "token --nt-motion-blur": {
+      "kind": "token",
+      "status": "stable",
+      "detail": {
+        "tier": "foundation",
+        "category": "motion"
+      }
+    },
+    "token --nt-motion-distance": {
+      "kind": "token",
+      "status": "stable",
+      "detail": {
+        "tier": "foundation",
+        "category": "motion"
+      }
+    },
     "token --nt-motion-duration": {
       "kind": "token",
       "status": "stable",
@@ -8312,6 +8421,30 @@
       }
     },
     "token --nt-motion-scale": {
+      "kind": "token",
+      "status": "stable",
+      "detail": {
+        "tier": "foundation",
+        "category": "motion"
+      }
+    },
+    "token --nt-motion-scale-enter": {
+      "kind": "token",
+      "status": "stable",
+      "detail": {
+        "tier": "foundation",
+        "category": "motion"
+      }
+    },
+    "token --nt-motion-scale-exit": {
+      "kind": "token",
+      "status": "stable",
+      "detail": {
+        "tier": "foundation",
+        "category": "motion"
+      }
+    },
+    "token --nt-motion-stagger": {
       "kind": "token",
       "status": "stable",
       "detail": {
@@ -8389,6 +8522,38 @@
       "detail": {
         "tier": "semantic",
         "category": "color"
+      }
+    },
+    "token --nt-press-scale": {
+      "kind": "token",
+      "status": "stable",
+      "detail": {
+        "tier": "foundation",
+        "category": "motion"
+      }
+    },
+    "token --nt-press-scale-control": {
+      "kind": "token",
+      "status": "stable",
+      "detail": {
+        "tier": "semantic",
+        "category": "motion"
+      }
+    },
+    "token --nt-press-scale-icon": {
+      "kind": "token",
+      "status": "stable",
+      "detail": {
+        "tier": "semantic",
+        "category": "motion"
+      }
+    },
+    "token --nt-press-scale-wide": {
+      "kind": "token",
+      "status": "stable",
+      "detail": {
+        "tier": "semantic",
+        "category": "motion"
       }
     },
     "token --nt-primary": {
@@ -8727,6 +8892,14 @@
         "category": "spacing"
       }
     },
+    "token --nt-stagger": {
+      "kind": "token",
+      "status": "stable",
+      "detail": {
+        "tier": "semantic",
+        "category": "motion"
+      }
+    },
     "token --nt-success": {
       "kind": "token",
       "status": "stable",
@@ -8837,6 +9010,14 @@
       "detail": {
         "tier": "semantic",
         "category": "color"
+      }
+    },
+    "token --nt-swap-blur": {
+      "kind": "token",
+      "status": "stable",
+      "detail": {
+        "tier": "semantic",
+        "category": "motion"
       }
     },
     "token --nt-text": {

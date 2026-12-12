@@ -6,7 +6,7 @@
     --nt-skeleton-width: 100%;
     --nt-skeleton-height: 1rem;
     --nt-skeleton-circle-size: 2.5rem;
-    --nt-skeleton-duration: 1.6s;
+    --nt-skeleton-duration: var(--nt-duration-pulse);
 
     border-radius: var(--nt-skeleton-radius);
     background-color: var(--nt-skeleton-bg);

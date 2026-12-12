@@ -3,6 +3,13 @@
 Short, dated entries. Newest first. The AVA board holds task-level state; this file is the narrative an agent reads to
 pick up the thread.
 
+## 2026-12-12
+
+- Motion v2 (UIL-141, ADR-023): theme-level motion tokens and the enter, exit, press and loop tokens resolved from them.
+  Under reduced motion movement stops and fades stay (Avatar, Checkbox). Buttons press by size, not at all on layer
+  triggers, and keep their hit area while pressed. `styles.test.ts` lints motion in component CSS; the rules are in
+  DESIGN.md (Component motion). Left: asymmetric exits for Popover, Tooltip and Dialog, after UIL-37 and UIL-40.
+
 ## 2026-12-11
 
 - StreamingText (0.22.0, experimental), first component of the new `ai` category (UIL-166, scope in

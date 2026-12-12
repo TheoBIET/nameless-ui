@@ -5,7 +5,7 @@
     --nt-spinner-thickness: 2px;
     --nt-spinner-color: currentColor;
     --nt-spinner-track: color-mix(in oklab, currentColor 20%, transparent);
-    --nt-spinner-duration: 700ms;
+    --nt-spinner-duration: var(--nt-duration-spin);
 
     position: relative;
     display: inline-block;
@@ -44,7 +44,7 @@
   /* Loading feedback must not disappear with reduced motion: the ring turns slowly instead of stopping. */
   @media (prefers-reduced-motion: reduce) {
     .nt-spinner-ring {
-      animation-duration: 2.4s;
+      animation-duration: calc(var(--nt-spinner-duration) * 3.5);
     }
   }
 

@@ -33,6 +33,12 @@
     --nt-motion-duration: 180ms;
     --nt-motion-scale: 1;
     --nt-motion-easing: cubic-bezier(0.2, 0, 0, 1);
+    --nt-motion-distance: 8px;
+    --nt-motion-scale-enter: 0.97;
+    --nt-motion-scale-exit: 0.99;
+    --nt-motion-blur: 2px;
+    --nt-motion-stagger: 40ms;
+    --nt-press-scale: 0.97;
     --nt-focus-ring-width: 2px;
     --nt-focus-ring-offset: 2px;
     --nt-surface-raised: light-dark(#f7f8f7, #25282b);

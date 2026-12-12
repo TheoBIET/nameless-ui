@@ -87,8 +87,8 @@
     height: 100%;
     border-radius: inherit;
     object-fit: cover;
-    /* Durations come from the motion tokens: no fade under prefers-reduced-motion. */
-    animation: nt-avatar-in var(--nt-duration-fast) var(--nt-ease-out);
+    /* Only fades, so it stays under prefers-reduced-motion, at the fast duration. */
+    animation: nt-avatar-in var(--nt-duration-enter) var(--nt-ease-out);
   }
 
   .nt-avatar-fallback {

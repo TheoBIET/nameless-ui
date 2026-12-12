@@ -69,8 +69,29 @@ export const foundationTokens: TokenDefinition[] = [
 
   // Motion
   foundation('motion-duration', 'motion', '160ms', 'Base duration of transitions.'),
-  foundation('motion-scale', 'motion', '1', 'Multiplies every duration: 0 disables motion, 2 slows it down.'),
+  foundation(
+    'motion-scale',
+    'motion',
+    '1',
+    'Multiplies every duration but loops (spinners): 0 disables motion, 2 slows it down.',
+  ),
   foundation('motion-easing', 'motion', 'cubic-bezier(0.2, 0, 0, 1)', 'Default easing curve.'),
+  foundation('motion-distance', 'motion', '8px', 'How far an element travels as it enters; exits travel half as far.'),
+  foundation('motion-scale-enter', 'motion', '0.97', 'Scale an element grows from as it enters.'),
+  foundation(
+    'motion-scale-exit',
+    'motion',
+    '0.99',
+    'Scale an element shrinks to as it leaves: less than it enters from.',
+  ),
+  foundation('motion-blur', 'motion', '2px', 'Blur of a content swap (a label or an icon that changes); 4px at most.'),
+  foundation('motion-stagger', 'motion', '40ms', 'Delay between two items that enter in sequence.'),
+  foundation(
+    'press-scale',
+    'motion',
+    '0.97',
+    'Scale of a pressed control; wide controls press half as deep, icon buttons a third deeper.',
+  ),
 
   // Focus
   foundation('focus-ring-width', 'focus', '2px', 'Width of the keyboard focus outline.'),
@@ -115,6 +136,12 @@ function shadowColor(factor: number): string {
 
 function duration(factor: number): string {
   return `calc(${ref('motion-duration')} * ${factor} * ${ref('motion-scale')} * ${ref('motion-reduce')})`;
+}
+
+/** A scale that moves `factor` times as far from 1 as the foundation one, and stays at 1 under reduced motion. */
+function reducedScale(name: string, factor = 1): string {
+  const depth = factor === 1 ? `(1 - ${ref(name)})` : `(1 - ${ref(name)}) * ${factor}`;
+  return `calc(1 - ${depth} * ${ref('motion-reduce')})`;
 }
 
 const SPACE_STEPS: Array<[string, number]> = [
@@ -272,7 +299,12 @@ export const semanticTokens: TokenDefinition[] = [
   semantic('shadow-dialog', 'shadow', ref('shadow-xl'), 'Elevation of dialogs and drawers.'),
 
   // Motion
-  semantic('motion-reduce', 'motion', '1', 'Set to 0 automatically under prefers-reduced-motion.'),
+  semantic(
+    'motion-reduce',
+    'motion',
+    '1',
+    'Set to 0 under prefers-reduced-motion: zeroes the duration steps and every movement token.',
+  ),
   semantic('duration-fast', 'motion', duration(0.6), 'Micro-interactions (hover, press).'),
   semantic('duration-normal', 'motion', duration(1), 'Default transitions.'),
   semantic('duration-slow', 'motion', duration(1.6), 'Enter/exit of overlays.'),
@@ -281,6 +313,71 @@ export const semanticTokens: TokenDefinition[] = [
   semantic('ease-out', 'motion', 'cubic-bezier(0.16, 1, 0.3, 1)', 'Entering elements.'),
   semantic('ease-in', 'motion', 'cubic-bezier(0.7, 0, 0.84, 0)', 'Exiting elements.'),
   semantic('ease-in-out', 'motion', 'cubic-bezier(0.65, 0, 0.35, 1)', 'Elements moving on screen.'),
+  semantic(
+    'ease-overshoot',
+    'motion',
+    ref('ease-out'),
+    'Playful feedback only, never state (checkbox, switch, progress): equals ease-out unless a theme opts in.',
+  ),
+  semantic('ease-drawer', 'motion', 'cubic-bezier(0.32, 0.72, 0, 1)', 'Surfaces that slide their full size (drawers).'),
+  // Enter and exit (ADR-023): exits are faster and travel less. Under reduced motion the movement tokens below drop to
+  // nothing and the fade stays, at the fast duration.
+  semantic(
+    'duration-enter',
+    'motion',
+    `calc(${ref('motion-duration')} * ${ref('motion-scale')} * (0.6 + 0.4 * ${ref('motion-reduce')}))`,
+    'An element appearing: the normal duration, the fast one under reduced motion (it only fades then).',
+  ),
+  semantic(
+    'duration-exit',
+    'motion',
+    `calc(${ref('motion-duration')} * 0.6 * ${ref('motion-scale')})`,
+    'An element leaving: the fast duration, kept under reduced motion (it only fades then).',
+  ),
+  semantic(
+    'enter-distance',
+    'motion',
+    `calc(${ref('motion-distance')} * ${ref('motion-reduce')})`,
+    'Distance an entering element travels; 0 under reduced motion.',
+  ),
+  semantic(
+    'exit-distance',
+    'motion',
+    `calc(${ref('motion-distance')} * 0.5 * ${ref('motion-reduce')})`,
+    'Distance a leaving element travels; 0 under reduced motion.',
+  ),
+  semantic(
+    'enter-scale',
+    'motion',
+    reducedScale('motion-scale-enter'),
+    'Scale an entering element grows from; 1 under reduced motion.',
+  ),
+  semantic(
+    'exit-scale',
+    'motion',
+    reducedScale('motion-scale-exit'),
+    'Scale a leaving element shrinks to; 1 under reduced motion.',
+  ),
+  semantic(
+    'swap-blur',
+    'motion',
+    `calc(${ref('motion-blur')} * ${ref('motion-reduce')})`,
+    'Blur of a content swap; 0 under reduced motion.',
+  ),
+  semantic(
+    'stagger',
+    'motion',
+    `calc(${ref('motion-stagger')} * ${ref('motion-scale')} * ${ref('motion-reduce')})`,
+    'Delay between items entering in sequence; 0 under reduced motion. No stagger past ten items.',
+  ),
+  semantic('press-scale-control', 'motion', reducedScale('press-scale'), 'Pressed control; 1 under reduced motion.'),
+  semantic('press-scale-wide', 'motion', reducedScale('press-scale', 0.5), 'Pressed wide or full-width control.'),
+  semantic('press-scale-icon', 'motion', reducedScale('press-scale', 1.33), 'Pressed icon button.'),
+  // Loops report that work goes on, so neither the motion scale nor reduced motion touches them: at 0 an indeterminate
+  // bar would freeze and read as a value. Components choose a calmer loop under reduced motion.
+  semantic('duration-spin', 'motion', '700ms', 'One turn of a spinner.'),
+  semantic('duration-pulse', 'motion', '1600ms', 'One pass of a pulse or an indeterminate sweep.'),
+  semantic('duration-blink', 'motion', '1100ms', 'One blink of a text caret.'),
 
   // Layers
   semantic('z-sticky', 'z-index', '1100', 'Sticky headers.'),

@@ -70,6 +70,24 @@ describe('rendering', () => {
     expect(renderTokensCss()).toMatch(/prefers-reduced-motion: reduce\)[\s\S]*--nt-motion-reduce: 0;/);
   });
 
+  it('drops movement but keeps fades under reduced motion', () => {
+    const value = (name: string) => allTokens.find((token) => token.name === name)?.value ?? '';
+    const movement = allTokens.filter((token) =>
+      /^(enter|exit)-(distance|scale)$|^swap-blur$|^stagger$|^press-scale-/.test(token.name),
+    );
+    expect(movement).toHaveLength(9);
+    for (const token of movement) expect(token.value, token.name).toContain('* var(--nt-motion-reduce))');
+    // At 0 the enter duration is the fast one (0.6); the exit duration does not depend on the factor.
+    expect(value('duration-enter')).toContain('(0.6 + 0.4 * var(--nt-motion-reduce))');
+    expect(value('duration-exit')).not.toContain('--nt-motion-reduce');
+  });
+
+  it('keeps loops running whatever the motion scale: a frozen loop reads as a value', () => {
+    for (const name of ['duration-spin', 'duration-pulse', 'duration-blink']) {
+      expect(allTokens.find((token) => token.name === name)?.value).toMatch(/^\d+ms$/);
+    }
+  });
+
   it('makes themes self-contained and rejects unknown tokens', () => {
     const css = renderThemeCss({ name: 'test', label: 'Test', description: 'Test theme', tokens: { radius: '0' } });
     expect(css).toContain("[data-nt-theme='test']");

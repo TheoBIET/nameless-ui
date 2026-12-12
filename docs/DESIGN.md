@@ -405,8 +405,39 @@ quietest proof of the promise, repeated wherever a theme is named.
   colour transition on every element. Without support, or under reduced motion, the switch is instant.
 - Motion answers the visitor: menus, dialogs, tooltips, tab indicators, copy confirmation. No scroll-triggered entrance
   animations, no parallax, no cursor followers, no looping decoration.
-- `prefers-reduced-motion: reduce` sets `--nt-motion-reduce` to 0 (the tokens already do it). Anything the site animates
-  outside tokens (the Seam sweep, view transitions) checks the media query itself.
+- `prefers-reduced-motion: reduce` sets `--nt-motion-reduce` to 0 (the tokens already do it): movement, scale and blur
+  stop, fades stay at the fast duration. Anything the site animates outside tokens (the Seam sweep, view transitions)
+  checks the media query itself.
+
+### Component motion
+
+The rules for every component of the library (ADR-023; sources in
+[research/anti-slop-references.md](research/anti-slop-references.md) §6). `styles.test.ts` enforces 2 and 3.
+
+1. **Motion explains cause and effect.** If removing an animation loses no information, remove it.
+2. **Name what moves.** Prefer `transform`, `opacity` and `filter`, each listed in `transition-property`. Never
+   `transition: all`.
+3. **Durations and curves come from tokens.** No literal `ms`, `s` or `cubic-bezier()` in component CSS.
+4. **Exits are faster and smaller than entrances.**
+
+   |          | Enter                            | Exit                          |
+   | -------- | -------------------------------- | ----------------------------- |
+   | Duration | `--nt-duration-enter` (normal)   | `--nt-duration-exit` (fast)   |
+   | Curve    | `--nt-ease-out`                  | `--nt-ease-in`                |
+   | Scale    | from `--nt-enter-scale` (0.97)   | to `--nt-exit-scale` (0.99)   |
+   | Distance | from `--nt-enter-distance` (8px) | to `--nt-exit-distance` (4px) |
+
+5. **Presses depend on size.** 0.97 by default, 0.985 at full width, 0.96 for icon buttons. A trigger that opens a layer
+   (`aria-haspopup`, `aria-expanded`) does not scale: it answers with colour. A pressed control keeps its resting hit
+   area.
+6. **No overshoot on anything that reports state**: checkbox, switch, progress, validation. `--nt-ease-overshoot` is for
+   playful feedback, and equals `--nt-ease-out` until a theme opts in.
+7. **Content swaps cross-fade** with `--nt-swap-blur` (2px, 4px at most). Never blur a large surface.
+8. **Stagger is short**: `--nt-stagger` (40ms) per item, 400ms in total, none past ten items.
+9. **Reduced motion keeps the meaning.** Read the resolved tokens above, never the theme-level `--nt-motion-distance`,
+   `--nt-motion-scale-*`, `--nt-motion-blur`, `--nt-motion-stagger` or `--nt-press-scale`: those ignore the preference.
+   Use `--nt-duration-enter` and `--nt-duration-exit` only for what fades; `--nt-duration-fast` to `-slower` are 0.
+10. **Nothing depends on motion alone.** Every animated change also changes text, an icon, a colour or `data-state`.
 
 ## Iconography
 

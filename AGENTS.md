@@ -57,8 +57,13 @@ src/
   `data-align`, `data-highlighted`, `data-placeholder`. Styling hooks go through `data-variant`, `data-size`,
   `data-tone`.
 - CSS: classes `nt-<component>` and `nt-<component>-<part>`; component tokens `--nt-<component>-<property>`;
-  only semantic tokens inside component rules, never raw colours. Respect `prefers-reduced-motion` (motion tokens
-  handle it) and `forced-colors`.
+  only semantic tokens inside component rules, never raw colours. Respect `prefers-reduced-motion` and
+  `forced-colors`.
+- Motion (rules in [docs/DESIGN.md](docs/DESIGN.md#component-motion), enforced by `styles.test.ts`): name every
+  transitioned property, never `transition: all`; durations and curves come from tokens, never a literal `ms`, `s` or
+  `cubic-bezier()`. Exits are faster and smaller than entrances (`--nt-duration-exit`, `--nt-exit-scale`). Under reduced
+  motion movement stops and fades stay: use `--nt-duration-enter` / `--nt-duration-exit` for opacity, and the resolved
+  movement tokens (`--nt-enter-distance`, `--nt-press-scale-control`…), not the theme-level ones they derive from.
 - Focus: `:focus-visible` with the shared focus-ring tokens. Never remove an outline without a replacement.
 - Tests: Testing Library queries by role and name; keyboard paths tested with `user-event`.
 

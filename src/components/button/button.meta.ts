@@ -114,7 +114,11 @@ export const meta: ComponentMeta = {
     { name: '--nt-button-font-weight', description: 'Label weight.' },
     { name: '--nt-button-border-width', description: 'Border width (visible on outline).' },
     { name: '--nt-button-shadow', description: 'Elevation (solid variant uses `--nt-shadow-control`).' },
-    { name: '--nt-button-press-transform', description: 'Transform applied while pressed.' },
+    {
+      name: '--nt-button-press-scale',
+      description: 'Scale while pressed: shallower at full width, 1 on a trigger that opens a layer.',
+    },
+    { name: '--nt-button-press-transform', description: 'Transform applied while pressed (the press scale).' },
     { name: '--nt-button-icon-size', description: 'Size of icons inside the button.' },
     { name: '--nt-button-bg', description: 'Resolved background (set by variant and tone).' },
     { name: '--nt-button-fg', description: 'Resolved text colour (set by variant and tone).' },
