@@ -1,0 +1,219 @@
+@layer nothing.components {
+  .nt-accordion {
+    /* Component tokens: override on any ancestor, a class, or inline style. They cascade to every part. */
+    --nt-accordion-bg: transparent;
+    --nt-accordion-border-color: var(--nt-border);
+    --nt-accordion-border-width: var(--nt-border-width);
+    --nt-accordion-radius: 0;
+    --nt-accordion-padding-x: var(--nt-space-1);
+    --nt-accordion-trigger-height: var(--nt-control-height-lg);
+    --nt-accordion-trigger-padding-y: var(--nt-space-3);
+    --nt-accordion-trigger-gap: var(--nt-space-3);
+    --nt-accordion-trigger-bg-hover: var(--nt-surface-hover);
+    --nt-accordion-trigger-fg: var(--nt-text);
+    --nt-accordion-font-size: var(--nt-text-md);
+    --nt-accordion-font-weight: var(--nt-weight-medium);
+    --nt-accordion-chevron-color: var(--nt-text-muted);
+    --nt-accordion-content-fg: var(--nt-text-muted);
+    --nt-accordion-content-padding-y: var(--nt-space-1) var(--nt-space-4);
+    --nt-accordion-open-duration: var(--nt-duration-normal);
+    --nt-accordion-close-duration: var(--nt-duration-fast);
+
+    min-width: 0;
+    border-radius: var(--nt-accordion-radius);
+    background-color: var(--nt-accordion-bg);
+    font-size: var(--nt-accordion-font-size);
+    line-height: var(--nt-leading-normal);
+  }
+
+  .nt-accordion[data-size='sm'] {
+    --nt-accordion-trigger-height: var(--nt-control-height-md);
+    --nt-accordion-trigger-padding-y: var(--nt-space-2);
+    --nt-accordion-trigger-gap: var(--nt-space-2);
+    --nt-accordion-font-size: var(--nt-text-sm);
+    --nt-accordion-content-padding-y: var(--nt-space-1) var(--nt-space-3);
+  }
+
+  .nt-accordion[data-variant='enclosed'] {
+    --nt-accordion-bg: var(--nt-surface-raised);
+    --nt-accordion-radius: var(--nt-radius-surface);
+    --nt-accordion-padding-x: var(--nt-space-4);
+
+    border: var(--nt-accordion-border-width) solid var(--nt-accordion-border-color);
+  }
+
+  .nt-accordion[data-variant='enclosed'][data-size='sm'] {
+    --nt-accordion-padding-x: var(--nt-space-3);
+  }
+
+  /* ------------------------------------------------------------------------------------------ Item */
+
+  .nt-accordion-item {
+    min-width: 0;
+    border-block-end: var(--nt-accordion-border-width) solid var(--nt-accordion-border-color);
+  }
+
+  .nt-accordion[data-variant='enclosed'] > .nt-accordion-item:last-child {
+    border-block-end: 0;
+  }
+
+  /* ------------------------------------------------------------------------------------------ Trigger */
+
+  .nt-accordion-header {
+    margin: 0;
+    font: inherit;
+  }
+
+  .nt-accordion-trigger {
+    display: flex;
+    align-items: center;
+    gap: var(--nt-accordion-trigger-gap);
+    width: 100%;
+    min-height: var(--nt-accordion-trigger-height);
+    padding: var(--nt-accordion-trigger-padding-y) var(--nt-accordion-padding-x);
+    margin: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    color: var(--nt-accordion-trigger-fg);
+    font-family: inherit;
+    font-size: var(--nt-accordion-font-size);
+    font-weight: var(--nt-accordion-font-weight);
+    line-height: var(--nt-leading-snug);
+    text-align: start;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+    transition-property: background-color;
+    transition-duration: var(--nt-duration-fast);
+    transition-timing-function: var(--nt-ease-standard);
+  }
+
+  /* The hover background and the focus ring follow the rounded corners of the enclosed surface. */
+  .nt-accordion[data-variant='enclosed'] > .nt-accordion-item:first-child > .nt-accordion-header > * {
+    border-start-start-radius: calc(var(--nt-accordion-radius) - var(--nt-accordion-border-width));
+    border-start-end-radius: calc(var(--nt-accordion-radius) - var(--nt-accordion-border-width));
+  }
+
+  .nt-accordion[data-variant='enclosed']
+    > .nt-accordion-item[data-state='closed']:last-child
+    > .nt-accordion-header
+    > * {
+    border-end-start-radius: calc(var(--nt-accordion-radius) - var(--nt-accordion-border-width));
+    border-end-end-radius: calc(var(--nt-accordion-radius) - var(--nt-accordion-border-width));
+  }
+
+  .nt-accordion-trigger > svg {
+    flex-shrink: 0;
+    width: var(--nt-icon-size-md);
+    height: var(--nt-icon-size-md);
+  }
+
+  .nt-accordion-trigger > .nt-accordion-chevron {
+    margin-inline-start: auto;
+    color: var(--nt-accordion-chevron-color);
+    transition-property: transform;
+    transition-duration: var(--nt-accordion-open-duration);
+    transition-timing-function: var(--nt-ease-standard);
+  }
+
+  .nt-accordion-trigger[data-state='open'] > .nt-accordion-chevron {
+    transform: rotate(180deg);
+  }
+
+  @media (hover: hover) {
+    .nt-accordion-trigger:hover:not([data-disabled], [aria-disabled='true']) {
+      background-color: var(--nt-accordion-trigger-bg-hover);
+    }
+  }
+
+  /* Inset ring: the neighbouring items would cover an outer one. */
+  .nt-accordion-trigger:focus-visible {
+    outline: var(--nt-focus-ring);
+    outline-offset: calc(var(--nt-focus-ring-width) * -1);
+  }
+
+  .nt-accordion-trigger[data-disabled] {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  /* The open item of a non-collapsible accordion: nothing to do, but nothing is wrong either. */
+  .nt-accordion-trigger[aria-disabled='true'] {
+    cursor: default;
+  }
+
+  /* ------------------------------------------------------------------------------------------ Content */
+
+  .nt-accordion-content {
+    display: grid;
+    grid-template-rows: minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr);
+    color: var(--nt-accordion-content-fg);
+  }
+
+  /* `display: grid` above beats the browser's `[hidden]`; `until-found` hides the content without removing the box. */
+  .nt-accordion-content[hidden]:not([hidden='until-found']) {
+    display: none;
+  }
+
+  .nt-accordion-clip {
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  .nt-accordion-body {
+    padding-block: var(--nt-accordion-content-padding-y);
+    padding-inline: var(--nt-accordion-padding-x);
+    overflow-wrap: anywhere;
+  }
+
+  /*
+   * Durations come from motion tokens: reduced motion removes the animations (and the wait before hiding).
+   * `data-instant`: the first render and find-in-page, where the browser scrolls to the match at once.
+   */
+  .nt-accordion-content[data-state='open']:not([data-instant]) {
+    animation: nt-accordion-open var(--nt-accordion-open-duration) var(--nt-ease-out);
+  }
+
+  .nt-accordion-content[data-state='closed']:not([data-instant]) {
+    animation: nt-accordion-close var(--nt-accordion-close-duration) var(--nt-ease-in) forwards;
+  }
+
+  @media (forced-colors: active) {
+    .nt-accordion[data-variant='enclosed'],
+    .nt-accordion-item {
+      border-color: CanvasText;
+    }
+
+    .nt-accordion-trigger[data-disabled] {
+      color: GrayText;
+      opacity: 1;
+    }
+
+    .nt-accordion-trigger > .nt-accordion-chevron {
+      color: inherit;
+    }
+  }
+
+  /* The text fades in once there is room for it, a quarter of the way through. */
+  @keyframes nt-accordion-open {
+    from {
+      grid-template-rows: minmax(0, 0fr);
+      opacity: 0;
+    }
+
+    25% {
+      opacity: 0;
+    }
+  }
+
+  @keyframes nt-accordion-close {
+    to {
+      grid-template-rows: minmax(0, 0fr);
+      opacity: 0;
+    }
+  }
+}

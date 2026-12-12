@@ -50,6 +50,11 @@ const PAGE_WORDS = {
  * characters, by slug and locale.
  */
 const SEO_DESCRIPTIONS: Readonly<Record<string, Partial<Record<Locale, string>>>> = {
+  accordion: {
+    en: 'Stacked sections, each shown and hidden by its heading: one open at a time or several, an animated height, closed content that find-in-page still opens.',
+    fr: 'Des sections empilées, affichées et masquées par leur titre : une ou plusieurs ouvertes, hauteur animée, contenu fermé trouvé par la recherche dans la page.',
+    es: 'Secciones apiladas que su encabezado muestra u oculta: una o varias abiertas, altura animada y contenido cerrado que la búsqueda en la página encuentra.',
+  },
   dialog: {
     en: 'A modal window over the page for a task or a decision: focus is trapped and restored, Escape or the backdrop closes it, full screen on narrow viewports.',
     fr: 'Une fenêtre modale au-dessus de la page pour une tâche ou une décision : focus piégé puis restauré, fermée par Escape ou le voile, plein écran sur mobile.',

@@ -3,6 +3,18 @@
 Short, dated entries. Newest first. The AVA board holds task-level state; this file is the narrative an agent reads to
 pick up the thread.
 
+## 2026-12-12
+
+- Accordion (0.24.0) on two new headless primitives, `CollapsiblePrimitive` (APG Disclosure) and `AccordionPrimitive`
+  (UIL-84). `single` (closable unless `collapsible={false}`) or `multiple`; each trigger is alone in a heading
+  (`headingLevel`), arrows, Home and End move between triggers. Like `<details>`, closed content stays mounted, with
+  `hidden="until-found"` where supported (set in an effect: React 19 writes `hidden` as a boolean); `beforematch` opens
+  it synchronously and without animation, since the browser scrolls to the match right after. `unmountOnClose` opts out.
+  The `region` (`single`) or `group` (`multiple`) role exists only while open: `until-found` hides the children, not the
+  element, so closed items would list empty landmarks. Height animates with `grid-template-rows` `0fr` → `1fr`, no
+  measuring; `data-instant` marks the first render and find-in-page. Feeds Reasoning (UIL-167), ToolCall (UIL-168) and
+  Sidebar.
+
 ## 2026-12-11
 
 - StreamingText (0.22.0, experimental), first component of the new `ai` category (UIL-166, scope in

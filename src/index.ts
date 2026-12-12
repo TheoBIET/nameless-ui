@@ -94,6 +94,16 @@ export type {
   TabsTriggerProps,
   TabsVariant,
 } from './components/tabs/index.ts';
+export { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from './components/accordion/index.ts';
+export type {
+  AccordionContentProps,
+  AccordionHeadingLevel,
+  AccordionItemProps,
+  AccordionProps,
+  AccordionSize,
+  AccordionTriggerProps,
+  AccordionVariant,
+} from './components/accordion/index.ts';
 export {
   Breadcrumb,
   BreadcrumbEllipsis,

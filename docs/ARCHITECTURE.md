@@ -84,6 +84,8 @@ graph LR
   Switch --> Field
   Tabs --> RovingFocusGroup
   Tabs --> Presence
+  Collapsible --> Presence
+  Accordion --> Collapsible & Collection
   Tooltip --> Popper & Portal & Presence & DismissableLayer
   Popover --> Popper & Portal & Presence & DismissableLayer & FocusScope
   Dialog --> Portal & Presence & DismissableLayer & FocusScope & ScrollLock
