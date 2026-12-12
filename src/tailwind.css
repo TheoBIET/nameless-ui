@@ -109,4 +109,6 @@
   --ease-nt-out: var(--nt-ease-out);
   --ease-nt-in: var(--nt-ease-in);
   --ease-nt-in-out: var(--nt-ease-in-out);
+  --ease-nt-overshoot: var(--nt-ease-overshoot);
+  --ease-nt-drawer: var(--nt-ease-drawer);
 }

@@ -35,6 +35,12 @@
     --nt-motion-duration: 160ms;
     --nt-motion-scale: 1;
     --nt-motion-easing: cubic-bezier(0.2, 0, 0, 1);
+    --nt-motion-distance: 8px;
+    --nt-motion-scale-enter: 0.97;
+    --nt-motion-scale-exit: 0.99;
+    --nt-motion-blur: 2px;
+    --nt-motion-stagger: 40ms;
+    --nt-press-scale: 0.97;
     --nt-focus-ring-width: 2px;
     --nt-focus-ring-offset: 2px;
   }
@@ -170,6 +176,22 @@
     --nt-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
     --nt-ease-in: cubic-bezier(0.7, 0, 0.84, 0);
     --nt-ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+    --nt-ease-overshoot: var(--nt-ease-out);
+    --nt-ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+    --nt-duration-enter: calc(var(--nt-motion-duration) * var(--nt-motion-scale) * (0.6 + 0.4 * var(--nt-motion-reduce)));
+    --nt-duration-exit: calc(var(--nt-motion-duration) * 0.6 * var(--nt-motion-scale));
+    --nt-enter-distance: calc(var(--nt-motion-distance) * var(--nt-motion-reduce));
+    --nt-exit-distance: calc(var(--nt-motion-distance) * 0.5 * var(--nt-motion-reduce));
+    --nt-enter-scale: calc(1 - (1 - var(--nt-motion-scale-enter)) * var(--nt-motion-reduce));
+    --nt-exit-scale: calc(1 - (1 - var(--nt-motion-scale-exit)) * var(--nt-motion-reduce));
+    --nt-swap-blur: calc(var(--nt-motion-blur) * var(--nt-motion-reduce));
+    --nt-stagger: calc(var(--nt-motion-stagger) * var(--nt-motion-scale) * var(--nt-motion-reduce));
+    --nt-press-scale-control: calc(1 - (1 - var(--nt-press-scale)) * var(--nt-motion-reduce));
+    --nt-press-scale-wide: calc(1 - (1 - var(--nt-press-scale)) * 0.5 * var(--nt-motion-reduce));
+    --nt-press-scale-icon: calc(1 - (1 - var(--nt-press-scale)) * 1.33 * var(--nt-motion-reduce));
+    --nt-duration-spin: 700ms;
+    --nt-duration-pulse: 1600ms;
+    --nt-duration-blink: 1100ms;
     --nt-z-sticky: 1100;
     --nt-z-overlay: 1200;
     --nt-z-modal: 1300;

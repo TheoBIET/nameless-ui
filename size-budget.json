@@ -31,14 +31,14 @@
   "entries": {
     "@getnothing/ui": 32200,
     "@getnothing/ui/primitives": 24000,
-    "@getnothing/ui/tokens": 7000
+    "@getnothing/ui/tokens": 8300
   },
   "css": {
-    "@getnothing/ui/styles.css": 14000,
-    "@getnothing/ui/tailwind.css": 14800,
-    "@getnothing/ui/tokens.css": 2200,
+    "@getnothing/ui/styles.css": 15600,
+    "@getnothing/ui/tailwind.css": 16500,
+    "@getnothing/ui/tokens.css": 2600,
     "@getnothing/ui/themes/editorial.css": 1200,
-    "@getnothing/ui/themes/neo-brutalist.css": 1100,
+    "@getnothing/ui/themes/neo-brutalist.css": 1300,
     "@getnothing/ui/themes/neutral.css": 700,
     "@getnothing/ui/themes/site.css": 1100
   }
