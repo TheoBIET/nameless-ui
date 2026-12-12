@@ -583,3 +583,25 @@ Heatmap and Radial come next. Sankey and Radar wait for demand.
 - Chart animation waits for motion v2 (UIL-141). Until then, charts render without animation, which is the
   reduced-motion behaviour anyway. The empty state waits for EmptyState (UIL-144), and loading waits for Skeleton
   (UIL-91).
+
+## ADR-023 — Motion v2: reduced motion drops movement and keeps fades
+
+- **Context:** `--nt-motion-reduce: 0` zeroed every duration, so under `prefers-reduced-motion` nothing faded either.
+  Fades are not vestibular triggers, and they help show what changed. Exits mirrored entrances, every button pressed by
+  the same half pixel, and loops carried literal durations. Research: [research/anti-slop-references.md](research/anti-slop-references.md) §6.
+- **Decision:**
+  - Themes set six foundation tokens (`--nt-motion-distance`, `--nt-motion-scale-enter`, `--nt-motion-scale-exit`,
+    `--nt-motion-blur`, `--nt-motion-stagger`, `--nt-press-scale`). Components read the semantic tokens resolved from
+    them, which include the motion scale and the reduced-motion factor.
+  - **Visible change under reduced motion:** movement, scale, blur and stagger go to nothing; opacity keeps running at
+    the fast duration through `--nt-duration-enter` and `--nt-duration-exit`. The existing steps (`--nt-duration-fast`
+    to `--nt-duration-slower`) stay at 0, so movement and colour changes built on them, ours or an application's, are
+    still instant.
+  - Loops have their own tokens (`--nt-duration-spin`, `-pulse`, `-blink`), which ignore `--nt-motion-scale`: at 0 an
+    indeterminate bar would freeze and read as a value. Each component picks a calmer loop under reduced motion.
+  - A button presses by its size: 0.97, 0.985 at full width, 0.96 for icon buttons, 1 on a trigger that opens a layer. An
+    `::after` keeps the resting hit area while pressed; without it Chromium drops clicks made on the edge.
+  - `styles.test.ts` rejects `transition: all` (also implied), literal durations and literal curves in component CSS.
+- **Consequences:** Avatar and Checkbox fade under reduced motion. Popover, Tooltip and Dialog keep their previous motion
+  until the overlay work (UIL-37, UIL-40) lands; their asymmetric exits follow in their own task. Charts (ADR-022)
+  should read `--nt-stagger`, which honours reduced motion, rather than `--nt-motion-stagger`.
