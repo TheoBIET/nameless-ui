@@ -67,7 +67,7 @@ Status: `planned` · `in progress` · `released (version)`.
 | Component        | Primitives                 | Phase | Status            |
 | ---------------- | -------------------------- | ----- | ----------------- |
 | Tabs             | RovingFocusGroup, Presence | 1     | released (0.8.0)  |
-| Accordion        | Collapsible, Collection    | 5     | planned           |
+| Accordion        | Collapsible, Collection    | 5     | released (0.24.0) |
 | Breadcrumb       | Slot, VisuallyHidden       | 5     | released (0.14.0) |
 | Pagination       | Slot, VisuallyHidden       | 5     | released (0.14.0) |
 | NavigationMenu   | Popper, RovingFocusGroup   | 5     | planned           |
@@ -84,8 +84,9 @@ Status: `planned` · `in progress` · `released (version)`.
 | EmptyState | Slot       | 5     | released (0.21.0)               |
 | Meter      | —          | 5     | released (0.19.0), experimental |
 
-Table · DataTable · List · TreeView · Timeline · Carousel · Stat · Collapsible ·
-ScrollArea · AspectRatio — all Phase 5, planned. The Feed primitive (APG feed) is released as `FeedPrimitive`.
+Table · DataTable · List · TreeView · Timeline · Carousel · Stat · ScrollArea · AspectRatio — all Phase 5, planned.
+Two headless primitives are released: Feed (APG feed) as `FeedPrimitive`, Collapsible (APG disclosure) as
+`CollapsiblePrimitive`.
 
 ## Feedback
 
