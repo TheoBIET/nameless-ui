@@ -33,7 +33,7 @@ export const translation: MetaTranslation = {
       'Una región `role="status"` (región live polite) cuyo único texto es la etiqueta oculta visualmente: los lectores de pantalla pueden encontrarla, y la mayoría la anuncian cuando aparece.',
       'El anillo es `aria-hidden`. Con `label={null}` todo el spinner es decorativo, para cuando un texto visible ya dice lo que está pasando.',
       'No recibe el foco. Define `aria-busy="true"` en la región que se está cargando y anuncia el resultado cuando llegue.',
-      'Movimiento reducido: el anillo sigue girando, pero despacio (2,4 s por vuelta), para que la espera siga visible sin movimiento rápido.',
+      'Movimiento reducido: el anillo sigue girando, pero 3,5 veces más despacio, para que la espera siga visible sin movimiento rápido.',
       'Modo de colores forzados: el arco se dibuja en CanvasText sobre una pista GrayText.',
     ],
   },

@@ -67,7 +67,9 @@ export const translation: MetaTranslation = {
     '--nt-button-font-weight': 'Peso de la etiqueta.',
     '--nt-button-border-width': 'Grosor del borde (visible en outline).',
     '--nt-button-shadow': 'Elevación (la variante solid usa `--nt-shadow-control`).',
-    '--nt-button-press-transform': 'Transformación aplicada mientras se pulsa.',
+    '--nt-button-press-scale':
+      'Escala mientras se pulsa: más leve a todo el ancho, 1 en un disparador que abre una capa.',
+    '--nt-button-press-transform': 'Transformación aplicada mientras se pulsa (la escala de pulsación).',
     '--nt-button-icon-size': 'Tamaño de los iconos dentro del botón.',
     '--nt-button-bg': 'Fondo resuelto (definido por la variante y el tono).',
     '--nt-button-fg': 'Color del texto resuelto (definido por la variante y el tono).',

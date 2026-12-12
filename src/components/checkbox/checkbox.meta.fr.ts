@@ -52,7 +52,7 @@ export const translation: MetaTranslation = {
       'Dans un formulaire, une case native masquée (`aria-hidden`, non focalisable) reflète l’état pour `FormData`, la validation `required` et la réinitialisation ; elle relance `click`, `input` et `change` pour que les écouteurs du formulaire voient les changements, et une réinitialisation reste silencieuse comme en natif.',
       'Quand la validation native tente de donner le focus à l’input masqué, le focus passe à la case visible.',
       'La zone de pointage déborde de la case pour le tactile ; l’indicateur est un SVG inline masqué aux technologies d’assistance.',
-      'Le mode couleurs forcées utilise les couleurs système (`Highlight` une fois cochée) ; les animations suivent les tokens de durée et s’arrêtent en mouvement réduit.',
+      'Le mode couleurs forcées utilise les couleurs système (`Highlight` une fois cochée) ; la coche se dessine selon les tokens de mouvement et se contente d’un fondu en mouvement réduit.',
     ],
   },
   tokens: {

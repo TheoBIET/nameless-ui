@@ -67,7 +67,9 @@ export const translation: MetaTranslation = {
     '--nt-button-font-weight': 'Graisse du libellé.',
     '--nt-button-border-width': 'Épaisseur de la bordure (visible en outline).',
     '--nt-button-shadow': 'Élévation (la variante solid utilise `--nt-shadow-control`).',
-    '--nt-button-press-transform': 'Transformation appliquée pendant l’appui.',
+    '--nt-button-press-scale':
+      'Échelle pendant l’appui : plus légère en pleine largeur, 1 sur un déclencheur qui ouvre un calque.',
+    '--nt-button-press-transform': 'Transformation appliquée pendant l’appui (l’échelle d’appui).',
     '--nt-button-icon-size': 'Taille des icônes dans le bouton.',
     '--nt-button-bg': 'Fond résolu (défini par la variante et le ton).',
     '--nt-button-fg': 'Couleur du texte résolue (définie par la variante et le ton).',

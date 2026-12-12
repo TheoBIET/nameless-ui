@@ -112,7 +112,7 @@ const some = selected.length > 0 && !all;
       'Inside a form, a hidden native checkbox (`aria-hidden`, not focusable) mirrors the state for `FormData`, `required` validation and reset; it re-dispatches `click`, `input` and `change` so form-level listeners see changes, and a reset stays silent like a native one.',
       'When native validation tries to focus the hidden input, focus moves to the visible checkbox.',
       'The pointer target extends beyond the box for touch; the indicator is an inline SVG hidden from assistive technology.',
-      'Forced-colors mode uses system colours (`Highlight` when checked); motion follows the duration tokens and stops under reduced motion.',
+      'Forced-colors mode uses system colours (`Highlight` when checked); the mark is drawn with the motion tokens and only fades under reduced motion.',
     ],
   },
   tokens: [

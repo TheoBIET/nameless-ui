@@ -33,7 +33,7 @@ export const translation: MetaTranslation = {
       'Une région `role="status"` (région live polite) dont le seul texte est le libellé masqué visuellement : les lecteurs d’écran peuvent la trouver, et la plupart l’annoncent quand elle apparaît.',
       'L’anneau est `aria-hidden`. Avec `label={null}`, tout le spinner est décoratif : utile quand un texte visible dit déjà ce qui se passe.',
       'Non focalisable. Définissez `aria-busy="true"` sur la région en cours de chargement, et annoncez le résultat quand il arrive.',
-      'Mouvement réduit : l’anneau continue de tourner, mais lentement (2,4 s par tour), pour que l’attente reste visible sans mouvement rapide.',
+      'Mouvement réduit : l’anneau continue de tourner, mais 3,5 fois plus lentement, pour que l’attente reste visible sans mouvement rapide.',
       'Mode couleurs forcées : l’arc est dessiné en CanvasText sur une piste GrayText.',
     ],
   },

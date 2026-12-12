@@ -53,7 +53,7 @@ export const translation: MetaTranslation = {
       'Dentro de un formulario, una casilla nativa oculta (`aria-hidden`, sin foco) refleja el estado para `FormData`, la validación `required` y el restablecimiento; vuelve a emitir `click`, `input` y `change` para que los listeners del formulario vean los cambios, y un restablecimiento no emite nada, como uno nativo.',
       'Cuando la validación nativa intenta dar el foco al input oculto, el foco pasa a la casilla visible.',
       'El área de pulsación se extiende más allá de la casilla para pantallas táctiles; el indicador es un SVG en línea oculto a las tecnologías de asistencia.',
-      'El modo de colores forzados usa los colores del sistema (`Highlight` cuando está marcada); el movimiento sigue los tokens de duración y se detiene con movimiento reducido.',
+      'El modo de colores forzados usa los colores del sistema (`Highlight` cuando está marcada); la marca se dibuja con los tokens de movimiento y solo se funde con movimiento reducido.',
     ],
   },
   tokens: {

@@ -6,7 +6,7 @@
     --nt-progress-track: var(--nt-surface-active);
     --nt-progress-indicator: var(--nt-primary);
     --nt-progress-indeterminate-width: 40%;
-    --nt-progress-indeterminate-duration: 1.6s;
+    --nt-progress-indeterminate-duration: var(--nt-duration-pulse);
 
     position: relative;
     display: block;
@@ -91,7 +91,7 @@
   @media (prefers-reduced-motion: reduce) {
     .nt-progress[data-state='indeterminate'] > .nt-progress-indicator {
       inline-size: 100%;
-      animation: nt-progress-pulse 1.6s ease-in-out infinite alternate;
+      animation: nt-progress-pulse var(--nt-progress-indeterminate-duration) ease-in-out infinite alternate;
     }
   }
 

@@ -4,6 +4,7 @@
     /* Component tokens: override on any ancestor, a class, or inline style. */
     --nt-icon-button-size: var(--nt-control-height-md);
     --nt-icon-button-icon-size: 1.25em;
+    --nt-button-press-scale: var(--nt-press-scale-icon);
 
     width: var(--nt-icon-button-size);
     height: var(--nt-icon-button-size);

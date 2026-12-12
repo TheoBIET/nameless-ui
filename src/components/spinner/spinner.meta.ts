@@ -64,7 +64,7 @@ export const meta: ComponentMeta = {
       'A `role="status"` region (polite live region) whose only text is the visually hidden label: screen readers can find it, and most announce it when it appears.',
       'The ring is `aria-hidden`. With `label={null}` the whole spinner is decorative, for when visible text already says what is happening.',
       'Not focusable. Set `aria-busy="true"` on the region being loaded, and announce the result when it arrives.',
-      'Reduced motion: the ring keeps turning, but slowly (2.4s a turn), so the wait stays visible without fast motion.',
+      'Reduced motion: the ring keeps turning, but 3.5 times slower, so the wait stays visible without fast motion.',
       'Forced-colors mode: the arc is drawn in CanvasText on a GrayText track.',
     ],
   },

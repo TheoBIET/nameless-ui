@@ -105,10 +105,11 @@
     stroke-linejoin: round;
     /* The paths use pathLength="1": an offset of 1 hides the stroke, 0 draws it. */
     stroke-dasharray: 1;
-    stroke-dashoffset: 1;
+    /* Under reduced motion the stroke stays drawn (offset 0) and the mark only fades. */
+    stroke-dashoffset: var(--nt-motion-reduce);
     opacity: 0;
     transition-property: stroke-dashoffset, opacity;
-    transition-duration: var(--nt-duration-fast);
+    transition-duration: var(--nt-duration-exit);
     transition-timing-function: var(--nt-ease-out);
   }
 
@@ -116,7 +117,7 @@
   .nt-checkbox-indicator[data-state='indeterminate'] .nt-checkbox-dash {
     stroke-dashoffset: 0;
     opacity: 1;
-    transition-duration: var(--nt-duration-normal);
+    transition-duration: var(--nt-duration-enter);
   }
 
   @media (forced-colors: active) {
